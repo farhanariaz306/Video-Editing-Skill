@@ -1,0 +1,6 @@
+projects/*/clips/
+projects/*/scenes/
+projects/*/voice/
+projects/*/*.mp4
+.assemble_work/
+__pycache__/
