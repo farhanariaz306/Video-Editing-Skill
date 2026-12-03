@@ -17,8 +17,17 @@ def main():
     ap.add_argument("--out", required=True)
     ap.add_argument("--rate", default="+0%", help='edge-tts rate, e.g. "-5%"')
     a = ap.parse_args()
+    # Cloud sessions re-terminate TLS at a proxy; edge-tts pins certifi's bundle,
+    # so point it at the proxy CA bundle when one is present.
+    proxy_ca = os.environ.get("SSL_CERT_FILE") or "/root/.ccr/ca-bundle.crt"
+    if os.path.isfile(proxy_ca) and os.path.isfile("/root/.ccr/ca-bundle.crt"):
+        import certifi
+        certifi.where = lambda: proxy_ca
     try:
         import edge_tts
+        import edge_tts.communicate as _comm
+        if hasattr(_comm, "certifi") and os.path.isfile("/root/.ccr/ca-bundle.crt"):
+            _comm.certifi.where = lambda: proxy_ca
     except ImportError:
         sys.exit("edge-tts not installed: pip3 install edge-tts")
     text = open(a.text, encoding="utf-8").read().strip()
