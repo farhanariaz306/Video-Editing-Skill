@@ -4,3 +4,13 @@ projects/*/voice/
 projects/*/*.mp4
 .assemble_work/
 __pycache__/
+# media files stay local (too big for git)
+raw/*
+references/*
+exports/*
+review/*
+!raw/.gitkeep
+!references/.gitkeep
+!exports/.gitkeep
+!review/.gitkeep
+.env

@@ -23,6 +23,29 @@ Live preview of all 20: `motion-styles-gallery/gallery.html`.
 
 **Environment note:** Python Playwright and Chromium are already set up by the environment's setup script. Do NOT run `playwright install` (the skills' quick-start says to) — it would download a mismatched browser.
 
+## Short-form editor (real footage)
+
+Role: expert short-form video editor. Turn raw talking-head footage into scroll-stopping vertical videos — **9:16, 1080×1920** — for TikTok, Instagram Reels and YouTube Shorts.
+
+| Folder | Holds |
+|---|---|
+| `raw/` | the user's raw footage (video-use writes its working files to `raw/edit/`) |
+| `references/` | reference videos to match (download with `yt-dlp`) |
+| `review/` | previews and drafts for the user to check |
+| `exports/` | finished, approved videos |
+
+Media in these folders is git-ignored (too big for the repo).
+
+Tools:
+- **`video-use`** skill (`.claude/skills/video-use/`) — transcribe, cut, grade, subtitles, overlays. Read its `SKILL.md`; helpers are in its `helpers/`. Transcription needs `ELEVENLABS_API_KEY` (not set up yet). `render.py` keeps vertical sources at 1080×1920 (tested).
+- **HyperFrames** and **Remotion** plugins (enabled in `.claude/settings.json`) — motion graphics. HyperFrames renders in slower screenshot mode in the cloud container; fine for normal overlays.
+- **earshot** (`earshot make "…" -o file.wav`) and the `earshot` / `real-sound` skills — sound effects.
+- **yt-dlp** — download reference videos into `references/`.
+- **ffmpeg 6.1** — has subtitles, drawtext, overlay, loudnorm, lut3d, x264/x265/ProRes/VP9.
+- The 20 `motion-*` styles above also work as overlays.
+
+Known quirk: `video-use/helpers/timeline_view.py` crashes if the range ends exactly at the clip's last frame — end the range slightly earlier (e.g. `duration - 0.1`).
+
 Video projects live under `projects/<slug>/`. Never submit paid generations to any platform; the user runs every generation.
 
 ## Adding a skill
