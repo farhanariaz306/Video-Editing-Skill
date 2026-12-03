@@ -9,8 +9,7 @@ description: >
   reference image — for any video generator that accepts reference images,
   and a final episode cut by Claude. Use whenever the user asks for a
   "cartoon", "animated series", "animated episode", "my character does…",
-  "next scene", "new episode", "make a scene where…", or greets / asks to
-  start inside this studio folder. Always runs as a staged guided flow; it
+  "next scene", "new episode", "make a scene where…". Always runs as a staged guided flow; it
   never spends anything.
 ---
 

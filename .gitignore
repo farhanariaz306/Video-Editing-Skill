@@ -14,3 +14,10 @@ review/*
 !exports/.gitkeep
 !review/.gitkeep
 .env
+# style library: commit profiles and numbers, never other creators' media
+styles/*/source.*
+styles/*/shots.jpg
+styles/*/hook.jpg
+styles/*/frames/
+styles/*/edit/
+styles/*/test/

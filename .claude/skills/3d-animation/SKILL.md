@@ -8,8 +8,8 @@ description: >
   reference images, free local narration, and a final 9:16 MP4 with zoom-ins
   and screen shakes cut by Claude. Use whenever the user asks for a "3D
   animated video", "3D short", "3D animation", a "what really happened" or
-  myth-busting short, "make a video about X" — or greets / asks to start
-  inside this studio folder. Always runs as a staged guided flow: it opens
+  myth-busting short made from AI-generated 3D clips. General "make a video
+  about X" requests go to the studio skill. Always runs as a staged guided flow: it opens
   with a short welcome + one question and waits; it never picks a topic on
   its own and never spends anything.
 ---

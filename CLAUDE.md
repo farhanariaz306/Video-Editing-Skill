@@ -1,52 +1,35 @@
-# Video generation & editing studio
+# Video studio
 
-This repo holds video skills in `.claude/skills/`. Each skill writes prompts the user runs in their own image/video generators; some also cut the final video locally with `ffmpeg` (and `edge-tts` for narration).
+Any video, any topic or industry: make it from scratch, edit real footage, match a reference, or learn a style. **Every video request goes through the `studio` skill** (`.claude/skills/studio/SKILL.md`) — it routes the job, picks the look, writes a SPEC, builds, and reviews before showing anything.
 
-| Skill | Use for |
+## Where things are
+| Path | What |
 |---|---|
-| `/3d-animation` | narrated 3D myth-busting shorts |
-| `/cartoon-episodes` | cartoon episodes with a consistent cast |
-| `/commercial-pipeline` | short AI commercials / product films |
-| `/documentary` | cinematic 3D "case file" documentaries |
-| `/motion-design` | paper-cut stop-motion from one image |
+| `.claude/skills/studio/` | the director: routing, look, SPEC, review gate; `scripts/analyze_reference.py`, `scripts/new_project.sh`; `references/` (modern-shortform, quality-bar, learn-style, spec-template) |
+| `styles/` | style library learned from the user's references (`styles/<slug>/STYLE.md`); `_TEMPLATE/` for new ones |
+| `.claude/skills/video-use/` | editing real footage: transcribe, cut, grade, captions, overlays |
+| HyperFrames plugin | the motion/composition engine (HTML + GSAP → MP4/WebM), registry of ~450 blocks, TTS, transcribe, audio checks |
+| Remotion plugin | React-based alternative when asked |
+| `earshot`, `real-sound` skills | sound effects, ambience, soundtrack sourcing |
+| `/commercial-pipeline` `/documentary` `/3d-animation` `/cartoon-episodes` `/motion-design` | prompt writers for AI generators the user runs themselves |
+| `archive/motion-styles/` | 20 old canned templates — parts bin only, never a whole video (preview: `motion-styles-gallery/gallery.html`) |
+| `projects/<slug>/` | one folder per video (HyperFrames project + BRIEF, SPEC, review/) |
+| `raw/` `references/` `review/` `exports/` | user footage · reference videos · drafts to check · approved finals (media git-ignored) |
 
-## Motion graphics styles (20)
+## Quality bar (always)
+- Default output 1080×1920, 30 fps; text and heroes inside y 288–1248, x 120–888; frame 0 is the hook.
+- One coherent look per video, from: a saved style → the brand → a reference → the subject's own medium. Never the generated defaults (dark void + glow, purple gradients, cream editorial, stitched stock templates, everything centred/fading up).
+- SPEC before building, style-frame check before the full build, `check` + `snapshot --review` + critic before showing. Full list: `.claude/skills/studio/references/quality-bar.md`.
+- Sound measured to -14 LUFS / TP ≤ -1 dBTP; say it was measured, not heard.
 
-Each `motion-*` skill is an animated `template.html` plus `render.py` that renders it to MP4, a transparent overlay (`--alpha` → `.mov`/`.webm`) or a PNG still. Use them for titles, hooks, intros and overlays inside the videos above.
+## Environment
+- Tools are reinstalled by the environment setup script: ffmpeg 6.1, Python Playwright (matched to the preinstalled Chromium — **never run `playwright install`**), yt-dlp, librosa, earshot, edge-tts, kokoro-onnx, HyperFrames + Remotion plugins (`.claude/settings.json`).
+- HyperFrames CLI: `node $(ls -d /root/.claude/plugins/cache/hyperframes/hyperframes/*/skills | tail -1)/hyperframes/scripts/plugin-cli.mjs <cmd>`.
+- ElevenLabs key lives in the environment's network secrets; run helpers with `ELEVENLABS_API_KEY=proxy-injected`. Never print a key or put one in a tracked file.
+- `video-use/helpers/timeline_view.py` crashes if the range ends exactly on the last frame — end at `duration - 0.1`.
+- edge-tts needs the proxy CA patch already in `.claude/skills/3d-animation/scripts/voice.py`.
 
-`motion-particles` · `motion-liquid-morph` · `motion-holographic` · `motion-neon-glow` · `motion-wireframe-3d` · `motion-glassmorphism` · `motion-kinetic-type` · `motion-isometric` · `motion-clay-3d` · `motion-ascii-art` · `motion-gradient-mesh` · `motion-comic-book` · `motion-split-flap` · `motion-retro-vhs` · `motion-halftone` · `motion-bauhaus` · `motion-pixel-art` · `motion-blueprint` · `motion-art-deco` · `motion-neo-brutalism`
-
-Run `render.py` with its path from the repo and write output into `projects/<slug>/`, e.g.
-`python3 .claude/skills/motion-neon-glow/render.py .claude/skills/motion-neon-glow/template.html projects/demo/neon.mp4 --text LIVE`
-
-Live preview of all 20: `motion-styles-gallery/gallery.html`.
-
-**Environment note:** Python Playwright and Chromium are already set up by the environment's setup script. Do NOT run `playwright install` (the skills' quick-start says to) — it would download a mismatched browser.
-
-## Short-form editor (real footage)
-
-Role: expert short-form video editor. Turn raw talking-head footage into scroll-stopping vertical videos — **9:16, 1080×1920** — for TikTok, Instagram Reels and YouTube Shorts.
-
-| Folder | Holds |
-|---|---|
-| `raw/` | the user's raw footage (video-use writes its working files to `raw/edit/`) |
-| `references/` | reference videos to match (download with `yt-dlp`) |
-| `review/` | previews and drafts for the user to check |
-| `exports/` | finished, approved videos |
-
-Media in these folders is git-ignored (too big for the repo).
-
-Tools:
-- **`video-use`** skill (`.claude/skills/video-use/`) — transcribe, cut, grade, subtitles, overlays. Read its `SKILL.md`; helpers are in its `helpers/`. Transcription uses ElevenLabs: the real key is stored in the environment's network secrets and added by the proxy, so the helpers only need a placeholder — run them with `ELEVENLABS_API_KEY=proxy-injected` (or write that line to `.claude/skills/video-use/.env`, which is git-ignored). Never put the real key in a file or the chat. `render.py` keeps vertical sources at 1080×1920 (tested).
-- **HyperFrames** and **Remotion** plugins (enabled in `.claude/settings.json`) — motion graphics. HyperFrames renders in slower screenshot mode in the cloud container; fine for normal overlays.
-- **earshot** (`earshot make "…" -o file.wav`) and the `earshot` / `real-sound` skills — sound effects.
-- **yt-dlp** — download reference videos into `references/`.
-- **ffmpeg 6.1** — has subtitles, drawtext, overlay, loudnorm, lut3d, x264/x265/ProRes/VP9.
-- The 20 `motion-*` styles above also work as overlays.
-
-Known quirk: `video-use/helpers/timeline_view.py` crashes if the range ends exactly at the clip's last frame — end the range slightly earlier (e.g. `duration - 0.1`).
-
-Video projects live under `projects/<slug>/`. Never submit paid generations to any platform; the user runs every generation.
-
-## Adding a skill
-Put the skill folder (with its `SKILL.md`) in `.claude/skills/<name>/` and add a row to the table above.
+## Rules
+- Never submit paid generations; the user runs them.
+- The repo is public: commit text only (skills, STYLE.md, analysis.json, SPEC, compositions) — no footage, references, renders or secrets.
+- Adding a skill: put it in `.claude/skills/<name>/SKILL.md` and add it to the table above.
