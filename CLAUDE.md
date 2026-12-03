@@ -37,7 +37,7 @@ Role: expert short-form video editor. Turn raw talking-head footage into scroll-
 Media in these folders is git-ignored (too big for the repo).
 
 Tools:
-- **`video-use`** skill (`.claude/skills/video-use/`) — transcribe, cut, grade, subtitles, overlays. Read its `SKILL.md`; helpers are in its `helpers/`. Transcription needs `ELEVENLABS_API_KEY` (not set up yet). `render.py` keeps vertical sources at 1080×1920 (tested).
+- **`video-use`** skill (`.claude/skills/video-use/`) — transcribe, cut, grade, subtitles, overlays. Read its `SKILL.md`; helpers are in its `helpers/`. Transcription uses ElevenLabs: the real key is stored in the environment's network secrets and added by the proxy, so the helpers only need a placeholder — run them with `ELEVENLABS_API_KEY=proxy-injected` (or write that line to `.claude/skills/video-use/.env`, which is git-ignored). Never put the real key in a file or the chat. `render.py` keeps vertical sources at 1080×1920 (tested).
 - **HyperFrames** and **Remotion** plugins (enabled in `.claude/settings.json`) — motion graphics. HyperFrames renders in slower screenshot mode in the cloud container; fine for normal overlays.
 - **earshot** (`earshot make "…" -o file.wav`) and the `earshot` / `real-sound` skills — sound effects.
 - **yt-dlp** — download reference videos into `references/`.
