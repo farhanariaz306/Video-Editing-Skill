@@ -10,6 +10,19 @@ This repo holds video skills in `.claude/skills/`. Each skill writes prompts the
 | `/documentary` | cinematic 3D "case file" documentaries |
 | `/motion-design` | paper-cut stop-motion from one image |
 
+## Motion graphics styles (20)
+
+Each `motion-*` skill is an animated `template.html` plus `render.py` that renders it to MP4, a transparent overlay (`--alpha` → `.mov`/`.webm`) or a PNG still. Use them for titles, hooks, intros and overlays inside the videos above.
+
+`motion-particles` · `motion-liquid-morph` · `motion-holographic` · `motion-neon-glow` · `motion-wireframe-3d` · `motion-glassmorphism` · `motion-kinetic-type` · `motion-isometric` · `motion-clay-3d` · `motion-ascii-art` · `motion-gradient-mesh` · `motion-comic-book` · `motion-split-flap` · `motion-retro-vhs` · `motion-halftone` · `motion-bauhaus` · `motion-pixel-art` · `motion-blueprint` · `motion-art-deco` · `motion-neo-brutalism`
+
+Run `render.py` with its path from the repo and write output into `projects/<slug>/`, e.g.
+`python3 .claude/skills/motion-neon-glow/render.py .claude/skills/motion-neon-glow/template.html projects/demo/neon.mp4 --text LIVE`
+
+Live preview of all 20: `motion-styles-gallery/gallery.html`.
+
+**Environment note:** Python Playwright and Chromium are already set up by the environment's setup script. Do NOT run `playwright install` (the skills' quick-start says to) — it would download a mismatched browser.
+
 Video projects live under `projects/<slug>/`. Never submit paid generations to any platform; the user runs every generation.
 
 ## Adding a skill
