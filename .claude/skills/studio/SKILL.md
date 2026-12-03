@@ -23,7 +23,7 @@ Read before building: `references/modern-shortform.md` (the baseline grammar), `
 Format defaults: 1080×1920, 30 fps, 15–45 s for social. 16:9 (1920×1080), 1:1, 4:5 when asked or when the platform needs it.
 
 ## 2. Decide the look (in this order — first hit wins)
-1. **A named or matching style** in `styles/` (`ls styles/`, read its `STYLE.md` — it overrides the baseline).
+1. **A named or matching style** in `styles/` — read `styles/INDEX.md` first (which style fits which request), then that style's `STYLE.md`; it overrides the baseline. Named moves (depth lockup, frame escape, zoom portal…) are in `styles/EFFECTS.md`.
 2. **The brand**: their logo, site, colours, fonts (ask for a site or brand kit; HyperFrames can capture a site).
 3. **A reference** they attached this time → run `scripts/analyze_reference.py` on it first.
 4. **The subject's own world**: pick a *medium* the subject lives in (a finance story → a trading terminal or a printed statement; cooking → a kitchen counter shot from above; a city → its signage and transit maps; skincare → glass, water, macro skin). Write it as rules of that medium, not a palette.
@@ -35,8 +35,12 @@ State the chosen look in one line to the user before building. Never fall back t
 - `bash .claude/skills/studio/scripts/new_project.sh <slug> [WxH]` → `projects/<slug>/` with `index.html`, `BRIEF.md`, `SPEC.md`.
 - Fill `SPEC.md` (template in `references/spec-template.md`): every adjective becomes a number. Script first when there is narration — the voice is the clock.
 
-## 4. Style frames gate (before the full build)
-Build the hook frame + 2 key beats as stills (`hf snapshot --at <t1>,<t2>,<t3>`), show them to the user with the one-line look. Proceed on "yes"; adjust on feedback. Skip only if the user asked for no check-ins — then self-review them against the quality bar instead.
+## 4. Gates before the full build (small tests are cheap, full rebuilds are not)
+1. **Rough cut first** (EDIT/HYBRID): cut list with flagged words, retakes, fillers and long pauses → user approves → render the rough cut. Graphics never go on an unapproved cut.
+2. **Style frames**: 3 stills using real lines — (a) the person/hero with captions, (b) one full-screen text scene, (c) one diagram/graphic — `hf snapshot --at …`. Judge them at phone size (360 px wide sheet). Proceed on "yes"; take specific feedback (font, colour, crop, spacing), never "make it better".
+3. **Motion sample**: 5–10 s with synced captions, one animation and sound. On approval it becomes **the standard**: write what was decided back into the style's `STYLE.md` (or the project SPEC) so later videos reuse it.
+4. **Scene plan** (`SPEC.md` SHOTS): per scene — time range · words said · person or full-screen visual · design · animation · asset needed · sound cue. Rules: keep the person on screen when they say something personal; switch to graphics for an idea, comparison, process or number; never change what is said to fit a design.
+Skip a gate only if the user asked for no check-ins — then self-review against the quality bar instead.
 
 ## 5. Build
 **MAKE** — follow the `hyperframes` skill contract (clips with `data-start/duration`, one paused GSAP timeline on `window.__timelines`, deterministic, fonts bundled or in `assets/fonts`). Start from registry blocks when they fit (`hf catalog --tag caption-style`, `hf add <block>`) **at their designed length**, then restyle them into the one look — never stitch stock blocks as the whole video and never squeeze a block shorter than designed. Build each beat as a scene in the same world; use the transitions and camera moves from `modern-shortform.md`. For 3+ independent scenes, build them with parallel sub-agents that share `SPEC.md`.

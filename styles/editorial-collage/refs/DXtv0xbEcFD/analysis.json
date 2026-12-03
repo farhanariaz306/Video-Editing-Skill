@@ -1,0 +1,107 @@
+{
+ "source": "references/ig/DXtv0xbEcFD.mp4",
+ "format": {
+  "width": 1080,
+  "height": 1920,
+  "fps": 60.0,
+  "duration": 18.694,
+  "has_audio": true
+ },
+ "aspect": "1080x1920",
+ "cuts": [
+  1.717,
+  4.117,
+  5.7,
+  7.667,
+  9.45,
+  11.733,
+  13.85,
+  16.667
+ ],
+ "shots": {
+  "count": 9,
+  "mean_s": 2.08,
+  "median_s": 2.03,
+  "min_s": 1.583,
+  "max_s": 2.817,
+  "cuts_per_sec": 0.43,
+  "cuts_per_sec_by_third": [
+   0.48,
+   0.48,
+   0.32
+  ],
+  "first_cut_at": 1.717,
+  "lengths": [
+   1.717,
+   2.4,
+   1.583,
+   1.967,
+   1.783,
+   2.283,
+   2.117,
+   2.817,
+   2.027
+  ]
+ },
+ "look": {
+  "palette": [
+   {
+    "hex": "#fcecd9",
+    "share": 0.519
+   },
+   {
+    "hex": "#0e0b13",
+    "share": 0.258
+   },
+   {
+    "hex": "#764836",
+    "share": 0.062
+   },
+   {
+    "hex": "#2d292d",
+    "share": 0.057
+   },
+   {
+    "hex": "#979086",
+    "share": 0.053
+   },
+   {
+    "hex": "#dbbea6",
+    "share": 0.051
+   }
+  ],
+  "accents": [
+   "#764836"
+  ],
+  "brightness": 0.647,
+  "saturation": 0.256
+ },
+ "motion_energy_per_sec": [
+  16.3,
+  28.9,
+  7.2,
+  15.0,
+  23.0,
+  21.4,
+  14.9,
+  17.2,
+  7.6,
+  39.8,
+  8.4,
+  38.9,
+  4.3,
+  25.5,
+  9.8,
+  0.3,
+  21.0,
+  0.1,
+  0.0
+ ],
+ "audio": {
+  "integrated_lufs": -14.2,
+  "true_peak_dbfs": "-0.5",
+  "tempo_bpm": 99.4,
+  "cuts_on_beat_pct": 50,
+  "quiet_fraction": 0.109
+ }
+}

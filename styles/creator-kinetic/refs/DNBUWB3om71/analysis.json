@@ -1,0 +1,104 @@
+{
+ "source": "references/ig/DNBUWB3om71.mp4",
+ "format": {
+  "width": 1080,
+  "height": 1920,
+  "fps": 30.0,
+  "duration": 22.678,
+  "has_audio": true
+ },
+ "aspect": "1080x1920",
+ "cuts": [
+  7.233,
+  9.167,
+  14.967,
+  15.9,
+  18.167
+ ],
+ "shots": {
+  "count": 6,
+  "mean_s": 3.78,
+  "median_s": 3.39,
+  "min_s": 0.933,
+  "max_s": 7.233,
+  "cuts_per_sec": 0.22,
+  "cuts_per_sec_by_third": [
+   0.13,
+   0.26,
+   0.26
+  ],
+  "first_cut_at": 7.233,
+  "lengths": [
+   7.233,
+   1.934,
+   5.8,
+   0.933,
+   2.267,
+   4.511
+  ]
+ },
+ "look": {
+  "palette": [
+   {
+    "hex": "#050403",
+    "share": 0.365
+   },
+   {
+    "hex": "#2e3030",
+    "share": 0.329
+   },
+   {
+    "hex": "#fdfdfd",
+    "share": 0.164
+   },
+   {
+    "hex": "#61584b",
+    "share": 0.073
+   },
+   {
+    "hex": "#a59a82",
+    "share": 0.069
+   }
+  ],
+  "accents": [],
+  "brightness": 0.319,
+  "saturation": 0.218
+ },
+ "motion_energy_per_sec": [
+  9.4,
+  8.5,
+  2.1,
+  2.0,
+  1.6,
+  4.9,
+  0.1,
+  11.7,
+  3.2,
+  15.1,
+  2.4,
+  1.6,
+  1.1,
+  28.9,
+  46.6,
+  42.9,
+  13.9,
+  20.3,
+  47.2,
+  20.9,
+  12.8,
+  7.7,
+  3.8
+ ],
+ "audio": {
+  "integrated_lufs": -14.3,
+  "true_peak_dbfs": "-0.5",
+  "tempo_bpm": 99.4,
+  "cuts_on_beat_pct": 40,
+  "quiet_fraction": 0.0
+ },
+ "speech": {
+  "words": 82,
+  "words_per_sec": 3.81,
+  "speech_starts_at": 0.14
+ }
+}

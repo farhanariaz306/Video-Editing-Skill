@@ -1,0 +1,103 @@
+{
+ "source": "references/ig/DfP57_npU3i.mp4",
+ "format": {
+  "width": 1080,
+  "height": 1920,
+  "fps": 30.0,
+  "duration": 23.404,
+  "has_audio": true
+ },
+ "aspect": "1080x1920",
+ "cuts": [
+  6.2,
+  8.1,
+  8.267
+ ],
+ "shots": {
+  "count": 4,
+  "mean_s": 5.85,
+  "median_s": 4.05,
+  "min_s": 0.167,
+  "max_s": 15.137,
+  "cuts_per_sec": 0.13,
+  "cuts_per_sec_by_third": [
+   0.13,
+   0.26,
+   0.0
+  ],
+  "first_cut_at": 6.2,
+  "lengths": [
+   6.2,
+   1.9,
+   0.167,
+   15.137
+  ]
+ },
+ "look": {
+  "palette": [
+   {
+    "hex": "#100f0c",
+    "share": 0.437
+   },
+   {
+    "hex": "#2b2725",
+    "share": 0.298
+   },
+   {
+    "hex": "#3d3e3d",
+    "share": 0.128
+   },
+   {
+    "hex": "#6a5850",
+    "share": 0.074
+   },
+   {
+    "hex": "#b48b66",
+    "share": 0.063
+   }
+  ],
+  "accents": [
+   "#b48b66"
+  ],
+  "brightness": 0.188,
+  "saturation": 0.393
+ },
+ "motion_energy_per_sec": [
+  13.4,
+  8.9,
+  4.2,
+  12.6,
+  46.6,
+  7.9,
+  20.9,
+  5.5,
+  10.6,
+  4.0,
+  4.6,
+  5.4,
+  4.1,
+  3.1,
+  4.3,
+  8.7,
+  7.7,
+  8.4,
+  9.3,
+  5.8,
+  55.4,
+  2.2,
+  5.4,
+  2.8
+ ],
+ "audio": {
+  "integrated_lufs": -14.9,
+  "true_peak_dbfs": "-0.7",
+  "tempo_bpm": 99.4,
+  "cuts_on_beat_pct": 33,
+  "quiet_fraction": 0.106
+ },
+ "speech": {
+  "words": 69,
+  "words_per_sec": 2.97,
+  "speech_starts_at": 0.12
+ }
+}

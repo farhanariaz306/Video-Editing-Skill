@@ -1,0 +1,97 @@
+{
+ "source": "references/ig/DekGW1-tCoi.mp4",
+ "format": {
+  "width": 1080,
+  "height": 1920,
+  "fps": 30.0,
+  "duration": 18.601,
+  "has_audio": true
+ },
+ "aspect": "1080x1920",
+ "cuts": [
+  4.133,
+  4.967,
+  9.233,
+  10.1,
+  14.833
+ ],
+ "shots": {
+  "count": 6,
+  "mean_s": 3.1,
+  "median_s": 3.95,
+  "min_s": 0.834,
+  "max_s": 4.733,
+  "cuts_per_sec": 0.27,
+  "cuts_per_sec_by_third": [
+   0.32,
+   0.32,
+   0.16
+  ],
+  "first_cut_at": 4.133,
+  "lengths": [
+   4.133,
+   0.834,
+   4.266,
+   0.867,
+   4.733,
+   3.768
+  ]
+ },
+ "look": {
+  "palette": [
+   {
+    "hex": "#eeeeee",
+    "share": 0.821
+   },
+   {
+    "hex": "#81797a",
+    "share": 0.051
+   },
+   {
+    "hex": "#c9c7c6",
+    "share": 0.047
+   },
+   {
+    "hex": "#a9a6a7",
+    "share": 0.042
+   },
+   {
+    "hex": "#583739",
+    "share": 0.039
+   }
+  ],
+  "accents": [
+   "#583739"
+  ],
+  "brightness": 0.867,
+  "saturation": 0.03
+ },
+ "motion_energy_per_sec": [
+  17.1,
+  15.7,
+  19.2,
+  11.2,
+  16.4,
+  11.2,
+  14.8,
+  5.3,
+  5.1,
+  25.3,
+  21.4,
+  8.8,
+  23.7,
+  14.6,
+  22.4,
+  3.9,
+  1.5,
+  1.1,
+  1.1
+ ],
+ "audio": {
+  "integrated_lufs": -14.1,
+  "true_peak_dbfs": "0.8",
+  "tempo_bpm": 112.3,
+  "cuts_on_beat_pct": 40,
+  "quiet_fraction": 0.004
+ }
+}

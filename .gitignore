@@ -21,3 +21,9 @@ styles/*/hook.jpg
 styles/*/frames/
 styles/*/edit/
 styles/*/test/
+# project media and build outputs stay local
+projects/*/renders/
+projects/*/.hyperframes/
+projects/*/review/
+projects/*/assets/audio/
+projects/*/assets/media/

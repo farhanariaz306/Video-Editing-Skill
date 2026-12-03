@@ -1,0 +1,119 @@
+{
+ "source": "references/ig/Dd055P_Mv1P.mp4",
+ "format": {
+  "width": 1080,
+  "height": 1920,
+  "fps": 30.0,
+  "duration": 11.449,
+  "has_audio": true
+ },
+ "aspect": "1080x1920",
+ "cuts": [
+  2.2,
+  4.667,
+  4.8,
+  6.8,
+  7.133,
+  7.467,
+  7.8,
+  8.133,
+  8.467,
+  8.8,
+  9.133,
+  9.467,
+  9.8,
+  10.133,
+  10.467,
+  10.8,
+  11.133
+ ],
+ "shots": {
+  "count": 18,
+  "mean_s": 0.64,
+  "median_s": 0.33,
+  "min_s": 0.133,
+  "max_s": 2.467,
+  "cuts_per_sec": 1.48,
+  "cuts_per_sec_by_third": [
+   0.26,
+   1.31,
+   2.88
+  ],
+  "first_cut_at": 2.2,
+  "lengths": [
+   2.2,
+   2.467,
+   0.133,
+   2.0,
+   0.333,
+   0.334,
+   0.333,
+   0.333,
+   0.334,
+   0.333,
+   0.333,
+   0.334,
+   0.333,
+   0.333,
+   0.334,
+   0.333,
+   0.333,
+   0.316
+  ]
+ },
+ "look": {
+  "palette": [
+   {
+    "hex": "#c2c2c2",
+    "share": 0.55
+   },
+   {
+    "hex": "#ebebeb",
+    "share": 0.318
+   },
+   {
+    "hex": "#575758",
+    "share": 0.062
+   },
+   {
+    "hex": "#a5adb0",
+    "share": 0.048
+   },
+   {
+    "hex": "#81dff5",
+    "share": 0.022
+   }
+  ],
+  "accents": [
+   "#81dff5"
+  ],
+  "brightness": 0.782,
+  "saturation": 0.025
+ },
+ "motion_energy_per_sec": [
+  0.6,
+  0.6,
+  19.9,
+  1.9,
+  16.2,
+  14.2,
+  15.8,
+  19.9,
+  20.1,
+  21.0,
+  20.9,
+  40.5
+ ],
+ "audio": {
+  "integrated_lufs": -14.1,
+  "true_peak_dbfs": "-0.5",
+  "tempo_bpm": 123.0,
+  "cuts_on_beat_pct": 41,
+  "quiet_fraction": 0.069
+ },
+ "speech": {
+  "words": 10,
+  "words_per_sec": 0.9,
+  "speech_starts_at": 0.32
+ }
+}

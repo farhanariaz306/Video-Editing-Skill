@@ -1,0 +1,83 @@
+{
+ "source": "references/ig/DaIq2aZTlln.mp4",
+ "format": {
+  "width": 1080,
+  "height": 1920,
+  "fps": 60.0,
+  "duration": 10.988,
+  "has_audio": true
+ },
+ "aspect": "1080x1920",
+ "cuts": [
+  5.133
+ ],
+ "shots": {
+  "count": 2,
+  "mean_s": 5.49,
+  "median_s": 5.49,
+  "min_s": 5.133,
+  "max_s": 5.855,
+  "cuts_per_sec": 0.09,
+  "cuts_per_sec_by_third": [
+   0.0,
+   0.27,
+   0.0
+  ],
+  "first_cut_at": 5.133,
+  "lengths": [
+   5.133,
+   5.855
+  ]
+ },
+ "look": {
+  "palette": [
+   {
+    "hex": "#030100",
+    "share": 0.447
+   },
+   {
+    "hex": "#f5b61e",
+    "share": 0.393
+   },
+   {
+    "hex": "#cf991f",
+    "share": 0.066
+   },
+   {
+    "hex": "#5c3f1f",
+    "share": 0.048
+   },
+   {
+    "hex": "#b47d1b",
+    "share": 0.046
+   }
+  ],
+  "accents": [
+   "#f5b61e",
+   "#cf991f",
+   "#b47d1b"
+  ],
+  "brightness": 0.489,
+  "saturation": 0.783
+ },
+ "motion_energy_per_sec": [
+  1.2,
+  0.5,
+  47.1,
+  24.0,
+  22.3,
+  40.2,
+  9.6,
+  4.2,
+  0.4,
+  0.0,
+  0.0
+ ],
+ "audio": {
+  "integrated_lufs": -14.7,
+  "true_peak_dbfs": "-0.4",
+  "tempo_bpm": 69.8,
+  "cuts_on_beat_pct": 100,
+  "quiet_fraction": 0.0
+ }
+}

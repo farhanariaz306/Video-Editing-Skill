@@ -103,11 +103,15 @@ def spike_cuts(p: Path, fps: int = 30) -> list[float]:
 
 
 def grab(p: Path, t: float, w: int = 0) -> Image.Image:
-    vf = ["-vf", f"scale={w}:-2"] if w else []
-    r = subprocess.run(["ffmpeg", "-v", "error", "-ss", f"{t:.3f}", "-i", str(p), "-frames:v", "1", *vf,
-                        "-f", "image2pipe", "-vcodec", "png", "-"], capture_output=True)
     from io import BytesIO
-    return Image.open(BytesIO(r.stdout)).convert("RGB")
+    vf = ["-vf", f"scale={w}:-2"] if w else []
+    # the video track can end before the container (audio tail): step back until a frame exists
+    for back in (0, 0.25, 0.5, 1.0, 2.0, 4.0):
+        r = subprocess.run(["ffmpeg", "-v", "error", "-ss", f"{max(0.0, t - back):.3f}", "-i", str(p),
+                            "-frames:v", "1", *vf, "-f", "image2pipe", "-vcodec", "png", "-"], capture_output=True)
+        if r.stdout:
+            return Image.open(BytesIO(r.stdout)).convert("RGB")
+    raise RuntimeError(f"no video frame near t={t:.2f}s in {p}")
 
 
 def font(size):

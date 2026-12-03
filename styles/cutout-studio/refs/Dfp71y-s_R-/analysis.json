@@ -1,0 +1,77 @@
+{
+ "source": "references/ig/Dfp71y-s_R-.mp4",
+ "format": {
+  "width": 1080,
+  "height": 1920,
+  "fps": 30.0,
+  "duration": 7.455,
+  "has_audio": true
+ },
+ "aspect": "1080x1920",
+ "cuts": [
+  4.6,
+  5.967
+ ],
+ "shots": {
+  "count": 3,
+  "mean_s": 2.48,
+  "median_s": 1.49,
+  "min_s": 1.367,
+  "max_s": 4.6,
+  "cuts_per_sec": 0.27,
+  "cuts_per_sec_by_third": [
+   0.0,
+   0.4,
+   0.4
+  ],
+  "first_cut_at": 4.6,
+  "lengths": [
+   4.6,
+   1.367,
+   1.488
+  ]
+ },
+ "look": {
+  "palette": [
+   {
+    "hex": "#080808",
+    "share": 0.808
+   },
+   {
+    "hex": "#3a3b39",
+    "share": 0.08
+   },
+   {
+    "hex": "#242524",
+    "share": 0.066
+   },
+   {
+    "hex": "#82816f",
+    "share": 0.046
+   }
+  ],
+  "accents": [],
+  "brightness": 0.091,
+  "saturation": 0.063
+ },
+ "motion_energy_per_sec": [
+  11.3,
+  2.3,
+  5.7,
+  10.0,
+  13.9,
+  9.3,
+  9.0,
+  0.4
+ ],
+ "audio": {
+  "integrated_lufs": -14.8,
+  "true_peak_dbfs": "-0.1",
+  "tempo_bpm": 103.4,
+  "cuts_on_beat_pct": 50,
+  "quiet_fraction": 0.146
+ },
+ "speech": {
+  "words": 0
+ }
+}

@@ -1,0 +1,113 @@
+{
+ "source": "references/ig/DamzkLfAFYy.mp4",
+ "format": {
+  "width": 1076,
+  "height": 1914,
+  "fps": 30.0,
+  "duration": 15.164,
+  "has_audio": true
+ },
+ "aspect": "1076x1914",
+ "cuts": [
+  3.033,
+  4.4,
+  5.733,
+  8.8,
+  13.067
+ ],
+ "shots": {
+  "count": 6,
+  "mean_s": 2.53,
+  "median_s": 2.56,
+  "min_s": 1.333,
+  "max_s": 4.267,
+  "cuts_per_sec": 0.33,
+  "cuts_per_sec_by_third": [
+   0.4,
+   0.4,
+   0.2
+  ],
+  "first_cut_at": 3.033,
+  "lengths": [
+   3.033,
+   1.367,
+   1.333,
+   3.067,
+   4.267,
+   2.097
+  ]
+ },
+ "look": {
+  "palette": [
+   {
+    "hex": "#000000",
+    "share": 0.581
+   },
+   {
+    "hex": "#515050",
+    "share": 0.073
+   },
+   {
+    "hex": "#2f2f30",
+    "share": 0.072
+   },
+   {
+    "hex": "#747071",
+    "share": 0.063
+   },
+   {
+    "hex": "#141517",
+    "share": 0.053
+   },
+   {
+    "hex": "#c4c0c1",
+    "share": 0.034
+   },
+   {
+    "hex": "#b40e0e",
+    "share": 0.033
+   },
+   {
+    "hex": "#afa9a8",
+    "share": 0.032
+   },
+   {
+    "hex": "#979494",
+    "share": 0.031
+   },
+   {
+    "hex": "#e4e4e5",
+    "share": 0.029
+   }
+  ],
+  "accents": [
+   "#b40e0e"
+  ],
+  "brightness": 0.195,
+  "saturation": 0.059
+ },
+ "motion_energy_per_sec": [
+  19.3,
+  25.9,
+  39.8,
+  10.2,
+  32.6,
+  25.1,
+  12.7,
+  23.7,
+  30.8,
+  15.5,
+  19.4,
+  25.9,
+  13.0,
+  1.5,
+  0.0
+ ],
+ "audio": {
+  "integrated_lufs": -14.2,
+  "true_peak_dbfs": "-0.4",
+  "tempo_bpm": 107.7,
+  "cuts_on_beat_pct": 20,
+  "quiet_fraction": 0.138
+ }
+}

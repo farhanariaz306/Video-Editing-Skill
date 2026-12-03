@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      /* style: styles/editorial-collage — paper version */
+      :root {
+        --ground: #eeeeec;
+        --ink: #141414;
+        --grey: #8c8c8a;
+        --accent: #8b1a1a;
+        --mark: #c8102e;
+      }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--ground); }
+      #root { position: relative; width: 1080px; height: 1920px; overflow: hidden; background: var(--ground); font-family: "Inter", sans-serif; color: var(--ink); }
+      .abs { position: absolute; }
+      /* paper: fibre noise + soft vignette */
+      #paper { inset: 0; background:
+          radial-gradient(ellipse at 50% 45%, rgba(255,255,255,.55) 0%, rgba(255,255,255,0) 60%),
+          radial-gradient(ellipse at 50% 50%, rgba(0,0,0,0) 55%, rgba(0,0,0,.12) 100%); }
+      #noise { inset: 0; opacity: .09; mix-blend-mode: multiply; }
+      /* print furniture */
+      .mono { font-family: "IBM Plex Mono", monospace; font-size: 16px; letter-spacing: .08em; text-transform: uppercase; color: #555553; }
+      .crop { width: 46px; height: 46px; border-color: #9a9a98; border-style: solid; border-width: 0; }
+      .reg { width: 28px; height: 28px; }
+      .reg::before, .reg::after { content: ""; position: absolute; background: #9a9a98; }
+      .reg::before { left: 13px; top: 0; width: 2px; height: 28px; }
+      .reg::after { top: 13px; left: 0; height: 2px; width: 28px; }
+      #body { left: 120px; top: 205px; width: 360px; font-size: 13px; line-height: 1.45; color: #5e5e5c; }
+      #barcode { left: 120px; top: 1700px; height: 58px; display: flex; gap: 3px; align-items: stretch; }
+      #barcode i { display: block; background: #2a2a2a; }
+      /* world (camera) */
+      #cam { inset: 0; transform-origin: 540px 1010px; }
+      #world { inset: 0; transform-origin: 540px 1010px; }
+      #shadow { left: 210px; top: 700px; width: 660px; height: 660px; border-radius: 50%; background: rgba(0,0,0,.28); filter: blur(46px); transform: translate(30px, 46px); }
+      #compassWrap { left: 190px; top: 660px; width: 700px; height: 700px; perspective: 1400px; }
+      #compass { width: 700px; height: 700px; background: url(assets/media/compass-bw.png) center/contain no-repeat; transform-style: preserve-3d; }
+      #ring { left: 150px; top: 620px; width: 780px; height: 780px; overflow: visible; }
+      /* type */
+      #leadBg { left: 96px; top: 322px; width: 600px; height: 282px; background: #eeeeec; box-shadow: 0 18px 40px rgba(0,0,0,.28); transform: rotate(-1.6deg); opacity: 0; clip-path: polygon(0 2%, 7% 0, 18% 3%, 31% 0, 46% 2%, 60% 0, 74% 3%, 88% 0, 100% 2%, 99% 97%, 85% 100%, 70% 97%, 52% 100%, 37% 97%, 21% 100%, 8% 97%, 0 100%); }
+      #lead { left: 130px; top: 330px; white-space: nowrap; }
+      #speed { font-size: 150px; font-weight: 600; letter-spacing: -.04em; position: relative; display: inline-block; }
+      #strike { position: absolute; left: -12px; top: 92px; height: 10px; width: 0; background: var(--mark); }
+      #notpoint { display: block; font-family: "Playfair Display", serif; font-style: italic; font-size: 76px; color: #3c3c3a; margin-top: 4px; }
+      #notpoint span { display: inline-block; }
+      #dir { left: 0; width: 1080px; top: 865px; text-align: center; font-family: "League Gothic", "Oswald", sans-serif; font-size: 286px; line-height: 1; letter-spacing: .005em; color: var(--accent); white-space: nowrap; -webkit-text-stroke: 10px #eeeeec; paint-order: stroke fill; }
+      #dir span { display: inline-block; }
+      #is { left: 680px; top: 1215px; font-family: "Playfair Display", serif; font-style: italic; font-size: 64px; color: var(--ink); }
+      /* end card */
+      #black { inset: 0; background: #0b0b0b; opacity: 0; }
+      #end { left: 120px; top: 740px; width: 900px; color: #f2f2f0; }
+      #end .l1 { font-family: "Playfair Display", serif; font-size: 150px; line-height: 1; letter-spacing: -.02em; }
+      #end .l2 { font-family: "Playfair Display", serif; font-style: italic; font-size: 150px; line-height: 1.05; color: #d9d9d6; }
+      #end span { display: inline-block; }
+      #endRule { left: 120px; top: 1150px; width: 0; height: 4px; background: var(--mark); }
+      #endMono { left: 120px; top: 1200px; color: #8a8a88; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="6.4" data-width="1080" data-height="1920">
+      <!-- paper ground -->
+      <div id="paper" class="abs"></div>
+      <svg id="noise" class="abs" width="1080" height="1920"><filter id="f"><feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="3" seed="7" /><feColorMatrix type="saturate" values="0" /></filter><rect width="100%" height="100%" filter="url(#f)" /></svg>
+
+      <!-- furniture (edges only, outside the reading zone) -->
+      <div id="furn" class="abs" style="inset:0">
+        <div class="abs crop" style="left:70px;top:150px;border-left-width:2px;border-top-width:2px"></div>
+        <div class="abs crop" style="right:70px;top:150px;border-right-width:2px;border-top-width:2px"></div>
+        <div class="abs crop" style="left:70px;bottom:120px;border-left-width:2px;border-bottom-width:2px"></div>
+        <div class="abs crop" style="right:70px;bottom:120px;border-right-width:2px;border-bottom-width:2px"></div>
+        <div class="abs mono" style="left:120px;top:160px">Fig. 01 — Orientation</div>
+        <div class="abs mono" style="right:120px;top:160px">Vol. 03 / 12</div>
+        <div id="body" class="abs">Direction (n.) — the line along which something moves; a course chosen before the first step. Velocity without it is measured, admired, and wasted.</div>
+        <div class="abs reg" style="left:930px;top:560px"></div>
+        <div class="abs reg" style="left:122px;top:1470px"></div>
+        <div id="barcode" class="abs"></div>
+        <div class="abs mono" style="right:120px;top:1716px">N 52°31' — E 13°24'</div>
+      </div>
+
+      <!-- camera world -->
+      <div id="cam" class="abs"><div id="world" class="abs">
+        <div id="shadow" class="abs"></div>
+        <div id="compassWrap" class="abs"><div id="compass"></div></div>
+        <svg id="ring" class="abs" viewBox="0 0 780 780"><path id="ringPath" d="M390 22 C 590 18 762 170 760 392 C 758 600 590 762 380 758 C 170 754 20 590 24 388 C 28 196 180 30 402 30" fill="none" stroke="#c8102e" stroke-width="7" stroke-linecap="round" /></svg>
+        <div id="dir" class="abs"><span>D</span><span>I</span><span>R</span><span>E</span><span>C</span><span>T</span><span>I</span><span>O</span><span>N</span></div>
+      </div></div>
+        <div id="leadBg" class="abs"></div>
+        <div id="lead" class="abs"><span id="speed">Speed<i id="strike"></i></span><span id="notpoint"><span>is</span> <span>not</span> <span>the</span> <span>point.</span></span></div>
+
+
+      <!-- end card -->
+      <div id="black" class="abs"><svg class="abs" style="inset:0;opacity:.14;mix-blend-mode:screen" width="1080" height="1920"><filter id="g"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="3" /><feColorMatrix type="saturate" values="0" /></filter><rect width="100%" height="100%" filter="url(#g)" /></svg></div>
+      <div id="end" class="abs"><div class="l1"><span>Direction</span></div><div class="l2"><span>beats</span> <span>speed.</span></div></div>
+      <div id="endRule" class="abs"></div>
+      <div id="endMono" class="abs mono">Fig. 02 — Choose the line first</div>
+    </div>
+    <script>
+      // deterministic barcode
+      (function () {
+        const bc = document.getElementById("barcode");
+        const seq = "3121142113121341211321131241231312";
+        for (const c of seq) { const i = document.createElement("i"); i.style.width = (+c * 2) + "px"; bc.appendChild(i); }
+      })();
+
+      const tl = gsap.timeline({ paused: true });
+      const ringLen = document.getElementById("ringPath").getTotalLength();
+      gsap.set("#ringPath", { strokeDasharray: ringLen, strokeDashoffset: ringLen });
+
+      // ambient camera push over beats A–B
+      tl.fromTo("#world", { scale: 1 }, { scale: 1.1, duration: 3.76, ease: "none" }, 0);
+      tl.fromTo("#furn", { y: 0 }, { y: -36, duration: 3.8, ease: "none" }, 0);
+
+      // A — 0.0–2.0: object falls in (frame 0 already shows it mid-fall + "Speed")
+      tl.fromTo("#compass", { rotationZ: -70, rotationX: 38, scale: 1.32, y: -360, filter: "blur(16px)" },
+                            { rotationZ: 0, rotationX: 0, scale: 1, y: 0, filter: "blur(0px)", duration: 0.9, ease: "expo.out" }, 0);
+      tl.fromTo("#shadow", { opacity: 0, scale: 1.4 }, { opacity: 1, scale: 1, duration: 0.9, ease: "expo.out" }, 0);
+      tl.fromTo("#speed", { filter: "blur(3px)", opacity: 1 }, { filter: "blur(0px)", opacity: 1, duration: 0.25, ease: "power4.out" }, 0);
+      tl.fromTo("#furn", { opacity: 0.5 }, { opacity: 1, duration: 0.4, ease: "power2.out" }, 0);
+      tl.fromTo("#notpoint span", { opacity: 0, filter: "blur(8px)", y: 10 }, { opacity: 1, filter: "blur(0px)", y: 0, duration: 0.16, stagger: 0.09, ease: "power4.out" }, 0.55);
+      tl.to("#strike", { width: 450, duration: 0.3, ease: "power2.inOut" }, 1.15);
+      tl.to("#compass", { rotationZ: 46, duration: 2.7, ease: "power2.inOut" }, 0.95);
+      // macro insert: hard cut into the dial, hard cut back on the slam
+      tl.set("#cam", { scale: 2.7, rotation: -10, x: -60, y: 120 }, 1.5);
+      tl.fromTo("#cam", { scale: 2.7 }, { scale: 2.95, duration: 0.48, ease: "none", immediateRender: false }, 1.5);
+      tl.set("#cam", { scale: 1, rotation: 0, x: 0, y: 0 }, 1.98);
+      tl.set("#leadBg", { opacity: 1 }, 1.5);
+      tl.set("#leadBg", { opacity: 0 }, 1.98); // needle "searching"
+
+      // B — 2.0–3.8: DIRECTION slams, red ring drawn
+      tl.to("#lead", { opacity: 0.0, y: -30, filter: "blur(6px)", duration: 0.18, ease: "power3.in" }, 1.95);
+      tl.fromTo("#dir span", { opacity: 0, scale: 1.45, filter: "blur(14px)" }, { opacity: 1, scale: 1, filter: "blur(0px)", duration: 0.22, stagger: 0.035, ease: "expo.out" }, 2.0);
+      tl.fromTo("#world", { x: 0 }, { x: 0, keyframes: [{ x: 9, duration: 0.04 }, { x: -7, duration: 0.04 }, { x: 4, duration: 0.04 }, { x: 0, duration: 0.05 }] }, 2.33);
+      tl.fromTo("#ring", { opacity: 0 }, { opacity: 1, duration: 0.01 }, 2.75);
+      tl.to("#ringPath", { strokeDashoffset: 0, duration: 0.45, ease: "power2.inOut" }, 2.75);
+
+      // C — 3.8–4.2: zoom-through the compass pivot into black
+      tl.to("#world", { scale: 9, filter: "blur(10px)", duration: 0.42, ease: "power3.in" }, 3.78);
+      tl.to("#furn", { opacity: 0, duration: 0.2, ease: "power3.in" }, 3.85);
+      tl.to("#black", { opacity: 1, duration: 0.14, ease: "power2.in" }, 4.06);
+      tl.set("#world", { autoAlpha: 0 }, 4.2);
+
+      // end — 4.2–5.8: line lands word by word, then dead still
+      tl.fromTo("#end span", { opacity: 0, filter: "blur(10px)", y: 18 }, { opacity: 1, filter: "blur(0px)", y: 0, duration: 0.2, stagger: 0.14, ease: "expo.out" }, 4.2);
+      tl.to("#endRule", { width: 300, duration: 0.35, ease: "power2.inOut" }, 4.62);
+      tl.fromTo("#endMono", { opacity: 0 }, { opacity: 1, duration: 0.2, ease: "power2.out" }, 4.8);
+
+      window.__timelines["main"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>
