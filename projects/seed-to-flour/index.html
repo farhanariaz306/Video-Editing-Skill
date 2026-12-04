@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      /* Look: "flour-sack print" — unbleached paper, flat cut-paper illustrations with ink outline,
+         wheat ochre for the subject, ONE accent (field green) for numbers, highlights and the CTA. */
+      :root {
+        --paper: #efe5cf; --paper2: #e6d8bb; --ink: #2b2016; --ochre: #d4a23c; --ochre-d: #a8741f;
+        --bran: #8a5a2b; --endo: #f6ecd3; --soil: #6b4a2e; --green: #2f6b3f; --flour: #fbf8f0;
+      }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--paper); }
+      #root { position: relative; width: 1080px; height: 1920px; overflow: hidden; background: var(--paper); font-family: "Inter", sans-serif; color: var(--ink); }
+      .abs { position: absolute; }
+      .scene { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; overflow: hidden; }
+      .cam { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; transform-origin: 540px 820px; }
+      #paperlight { inset: 0; background: radial-gradient(ellipse 900px 1200px at 50% 42%, rgba(255,250,238,.55), rgba(255,250,238,0) 70%), radial-gradient(ellipse at 50% 50%, rgba(0,0,0,0) 55%, rgba(60,40,20,.22) 100%); pointer-events: none; }
+      #grain { inset: 0; opacity: .22; mix-blend-mode: multiply; pointer-events: none; }
+      .stamp { font-family: "IBM Plex Mono", monospace; font-weight: 500; font-size: 30px; letter-spacing: .16em; text-transform: uppercase; color: var(--ink); }
+      .stamp b { color: var(--green); font-weight: 600; }
+      .lead { font-family: "Inter", sans-serif; font-weight: 600; letter-spacing: -.035em; }
+      .sc { font-family: "Playfair Display", serif; font-style: italic; font-weight: 400; }
+      .big { font-family: "League Gothic", "Oswald", sans-serif; text-transform: uppercase; line-height: .84; letter-spacing: .005em; }
+      .lbl { font-family: "IBM Plex Mono", monospace; font-weight: 600; font-size: 31px; letter-spacing: .1em; text-transform: uppercase; }
+      .lbl i { font-style: normal; color: var(--green); }
+      svg { overflow: visible; }
+      .shadow { filter: drop-shadow(0 10px 0 rgba(43,32,22,.14)); }
+
+      /* S1 hook */
+      #s1 .every { left: 140px; top: 360px; font-size: 76px; }
+      #s1 .starts { left: 140px; top: 360px; font-size: 76px; }
+      #s1 .tiny { left: 140px; top: 446px; font-size: 118px; color: var(--green); }
+      #s1 .item { top: 640px; width: 280px; height: 380px; transform: scale(1.12); }
+      #s1 .item .name { position: absolute; left: 0; width: 280px; top: 300px; text-align: center; font-size: 66px; }
+      #s1 .seedWord { left: 0; width: 1080px; text-align: center; top: 1010px; font-size: 270px; }
+
+      /* S5 kernel */
+      #s5 .stamp { left: 140px; top: 330px; }
+      #s5 .look { left: 140px; top: 350px; font-size: 96px; }
+      #k5 { left: 260px; top: 430px; width: 560px; height: 816px; }
+      #s5 .lbl { white-space: nowrap; }
+      #pct { left: 0; width: 1080px; text-align: center; top: 662px; font-size: 230px; color: var(--green); }
+      #pctNote { left: 0; width: 1080px; text-align: center; top: 872px; font-size: 64px; }
+
+      /* S7 rollers */
+      #s7 .stamp { left: 140px; top: 330px; }
+      #s7 .verb { left: 140px; top: 378px; font-size: 150px; }
+      #mill7 { left: 0; top: 0; width: 1080px; height: 1920px; }
+      #s7 .lbl { font-size: 31px; line-height: 1.25; white-space: nowrap; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="62.6" data-width="1080" data-height="1920">
+      <div id="paperlight" class="abs"></div>
+      <svg id="grain" class="abs" width="1080" height="1920"><filter id="gf"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="7"/><feColorMatrix values="0 0 0 0 .35  0 0 0 0 .27  0 0 0 0 .18  0 0 0 .55 0"/></filter><rect width="1080" height="1920" filter="url(#gf)"/></svg>
+      <svg id="stitch" class="abs" width="1080" height="1920"><rect x="44" y="44" width="992" height="1832" rx="26" fill="none" stroke="#2b2016" stroke-opacity=".28" stroke-width="4" stroke-dasharray="16 12"/></svg>
+      <audio id="vo" class="clip" src="assets/audio/vo.wav" data-start="0" data-duration="60.6" data-media-start="0"></audio>
+
+      <!-- S1 · 0–4.6 · hook: roti, loaf, flour → one tiny seed -->
+      <div id="s1" class="scene clip" data-start="0" data-duration="4.6"><div class="cam">
+        <div class="abs lead every">Every</div>
+        <div class="abs lead starts">starts as</div>
+        <div class="abs sc tiny"><span class="w">one</span> <span class="w">tiny</span></div>
+        <div id="i1" class="abs item" style="left:120px">
+          <svg class="shadow" width="280" height="280" viewBox="0 0 280 280"><circle cx="140" cy="140" r="112" fill="#e9cf95" stroke="#2b2016" stroke-width="7"/>
+            <g fill="#8a5a2b" opacity=".75"><ellipse cx="95" cy="100" rx="16" ry="11"/><ellipse cx="170" cy="85" rx="11" ry="8"/><ellipse cx="185" cy="160" rx="18" ry="12"/><ellipse cx="110" cy="185" rx="13" ry="9"/><ellipse cx="145" cy="130" rx="8" ry="6"/><ellipse cx="70" cy="150" rx="7" ry="5"/></g>
+            <g fill="#f6e4b8" opacity=".9"><ellipse cx="130" cy="95" rx="10" ry="6"/><ellipse cx="160" cy="200" rx="12" ry="7"/></g></svg>
+          <div class="name sc">roti,</div></div>
+        <div id="i2" class="abs item" style="left:400px">
+          <svg class="shadow" width="280" height="280" viewBox="0 0 280 280"><path d="M30 215 Q22 90 140 78 Q258 90 250 215 Z" fill="#c98a3e" stroke="#2b2016" stroke-width="7" stroke-linejoin="round"/>
+            <g stroke="#f2d9a4" stroke-width="10" stroke-linecap="round"><path d="M85 150 L110 118"/><path d="M128 150 L153 112"/><path d="M171 150 L196 118"/></g></svg>
+          <div class="name sc">loaf,</div></div>
+        <div id="i3" class="abs item" style="left:680px">
+          <svg class="shadow" width="280" height="280" viewBox="0 0 280 280"><rect x="128" y="150" width="24" height="120" rx="12" fill="#c7b391" stroke="#2b2016" stroke-width="6"/>
+            <ellipse cx="140" cy="140" rx="92" ry="58" fill="#c7b391" stroke="#2b2016" stroke-width="7"/>
+            <path d="M58 128 Q80 52 140 46 Q200 52 222 128 Q140 150 58 128 Z" fill="#fbf8f0" stroke="#2b2016" stroke-width="6" stroke-linejoin="round"/>
+            <g fill="#e4d8bd"><circle cx="110" cy="96" r="4"/><circle cx="150" cy="80" r="3"/><circle cx="175" cy="105" r="4"/></g></svg>
+          <div class="name sc">flour</div></div>
+        <svg id="seed1" class="abs shadow" style="left:430px;top:640px" width="220" height="330" viewBox="0 0 220 330">
+          <path d="M110 12 C190 30 205 150 196 220 C188 290 150 318 110 318 C70 318 32 290 24 220 C15 150 30 30 110 12 Z" fill="#d4a23c" stroke="#2b2016" stroke-width="8"/>
+          <path d="M110 40 C122 120 122 220 110 296" fill="none" stroke="#a8741f" stroke-width="8" stroke-linecap="round"/>
+          <path d="M58 70 C70 60 84 54 96 52" fill="none" stroke="#f1cf7e" stroke-width="10" stroke-linecap="round"/>
+        </svg>
+        <div class="abs big seedWord">Seed.</div>
+      </div></div>
+
+      <!-- S5 · 20.6–29.7 · inside one kernel -->
+      <div id="s5" class="scene clip" data-start="20.6" data-duration="9.1"><div class="cam">
+        <div class="abs stamp">Fig. 05 — <b>Inside one kernel</b></div>
+        <svg id="k5" class="abs shadow" viewBox="0 0 480 700">
+          <defs>
+            <pattern id="starch" width="26" height="26" patternUnits="userSpaceOnUse"><circle cx="6" cy="7" r="3" fill="#e9dbb6"/><circle cx="19" cy="18" r="2.4" fill="#e9dbb6"/></pattern>
+            <clipPath id="cutClip"><rect id="cutRect" x="0" y="0" width="0" height="700"/></clipPath>
+          </defs>
+          <g id="kWhole"><ellipse cx="240" cy="350" rx="228" ry="336" fill="#d4a23c" stroke="#2b2016" stroke-width="9"/>
+            <path d="M240 40 C262 170 262 520 240 660" fill="none" stroke="#a8741f" stroke-width="10" stroke-linecap="round"/></g>
+          <g id="kCut" clip-path="url(#cutClip)">
+            <ellipse id="bran" cx="240" cy="350" rx="228" ry="336" fill="#8a5a2b" stroke="#2b2016" stroke-width="9"/>
+            <ellipse id="endo" cx="240" cy="350" rx="196" ry="302" fill="#f6ecd3"/>
+            <ellipse cx="240" cy="350" rx="196" ry="302" fill="url(#starch)"/>
+            <path id="germ" d="M150 600 C120 560 140 520 182 520 C222 522 238 560 222 598 C206 636 172 634 150 600 Z" fill="#c9a04a" stroke="#2b2016" stroke-width="6"/>
+            <path d="M240 50 C252 120 252 160 240 210" fill="none" stroke="#8a5a2b" stroke-width="12" stroke-linecap="round"/>
+          </g>
+        </svg>
+        <svg class="abs" style="left:0;top:0" width="1080" height="1920">
+          <path id="ldBran" d="M347 570 L262 446 L140 446" fill="none" stroke="#2b2016" stroke-width="4"/>
+          <path id="ldGerm" d="M466 1104 L380 1176 L130 1176" fill="none" stroke="#2b2016" stroke-width="4"/>
+          <circle id="dotBran" cx="347" cy="570" r="9" fill="#2f6b3f"/>
+          <circle id="dotGerm" cx="466" cy="1104" r="9" fill="#2f6b3f"/>
+        </svg>
+        <div id="lbBran" class="abs lbl" style="left:140px;top:396px">Bran · <i>14.5%</i></div>
+        <div id="lbGerm" class="abs lbl" style="left:130px;top:1128px">Germ · <i>2.5%</i></div>
+        <div id="lbEndo" class="abs lbl" style="left:0;width:1080px;text-align:center;top:604px">Endosperm</div>
+        <div id="pct" class="abs big"><span id="pctN">0</span>%</div>
+        <div id="pctNote" class="abs sc">= white flour</div>
+      </div></div>
+
+      <!-- S7 · 37.2–45.6 · rollers: crack, sift, grind -->
+      <div id="s7" class="scene clip" data-start="37.2" data-duration="8.4"><div class="cam">
+        <div class="abs stamp">Fig. 07 — <b>The roller mill</b></div>
+        <div class="abs big verb"><span id="vCrack">Crack</span></div>
+        <div class="abs big verb"><span id="vSift">Sift</span></div>
+        <div class="abs big verb"><span id="vGrind">Grind</span></div>
+        <svg id="mill7" class="abs" viewBox="0 0 1080 1920"><g transform="translate(470 650) scale(1.3) translate(-450 -600)">
+          <defs>
+            <pattern id="mesh" width="18" height="18" patternUnits="userSpaceOnUse"><path d="M0 0 L18 18 M18 0 L0 18" stroke="#2b2016" stroke-width="2"/></pattern>
+          </defs>
+          <!-- hopper -->
+          <path d="M330 520 L570 520 L490 600 L410 600 Z" fill="#e6d8bb" stroke="#2b2016" stroke-width="7" stroke-linejoin="round"/>
+          <g id="grainsIn"></g>
+          <!-- break rolls (ridged) -->
+          <g id="rbL" class="shadow"><circle cx="362" cy="700" r="88" fill="#d9cbb0" stroke="#2b2016" stroke-width="7"/><circle cx="362" cy="700" r="76" fill="none" stroke="#2b2016" stroke-width="16" stroke-dasharray="7 9"/><circle cx="362" cy="700" r="14" fill="#2b2016"/></g>
+          <g id="rbR" class="shadow"><circle cx="538" cy="700" r="88" fill="#d9cbb0" stroke="#2b2016" stroke-width="7"/><circle cx="538" cy="700" r="76" fill="none" stroke="#2b2016" stroke-width="16" stroke-dasharray="7 9"/><circle cx="538" cy="700" r="14" fill="#2b2016"/></g>
+          <g id="bits"></g>
+          <!-- sifter -->
+          <g id="sifter"><rect x="250" y="880" width="400" height="56" rx="14" fill="#efe5cf" stroke="#2b2016" stroke-width="7"/><rect x="262" y="890" width="376" height="36" fill="url(#mesh)" opacity=".55"/></g>
+          <g id="flakes"></g>
+          <!-- reduction rolls (smooth) -->
+          <g id="rsL" class="shadow"><circle cx="372" cy="1060" r="74" fill="#e3d7bf" stroke="#2b2016" stroke-width="7"/><path d="M372 1000 A60 60 0 0 1 430 1050" fill="none" stroke="#fbf8f0" stroke-width="10" stroke-linecap="round"/></g>
+          <g id="rsR" class="shadow"><circle cx="528" cy="1060" r="74" fill="#e3d7bf" stroke="#2b2016" stroke-width="7"/><path d="M528 1000 A60 60 0 0 1 586 1050" fill="none" stroke="#fbf8f0" stroke-width="10" stroke-linecap="round"/></g>
+          <g id="dust"></g>
+          <ellipse id="pile" cx="450" cy="1236" rx="150" ry="34" fill="#fbf8f0" stroke="#2b2016" stroke-width="6"/>
+          <!-- bran bin -->
+          <path d="M690 960 L790 960 L782 1040 L698 1040 Z" fill="#e6d8bb" stroke="#2b2016" stroke-width="6" stroke-linejoin="round"/>
+        </g></svg>
+        <div id="lb7a" class="abs lbl" style="left:724px;top:742px">Ridged<br/><i>rolls</i></div>
+        <div id="lb7b" class="abs lbl" style="left:752px;top:1010px">Bran<br/><i>out</i></div>
+        <div id="lb7c" class="abs lbl" style="left:690px;top:1222px">Smooth<br/><i>rolls</i></div>
+      </div></div>
+
+    </div>
+    <script>
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true });
+      let seed = 11; const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
+      const pop = (sel, t, d = 0.32) => tl.fromTo(sel, { opacity: 0, scale: 0.6, y: 20 }, { opacity: 1, scale: 1, y: 0, duration: d, ease: "back.out(1.8)" }, t);
+      const word = (sel, t, from = { y: 14 }) => tl.fromTo(sel, { opacity: 0, filter: "blur(10px)", ...from }, { opacity: 1, filter: "blur(0px)", y: 0, x: 0, scale: 1, duration: 0.18, ease: "expo.out" }, t);
+      const out = (sel, t, d = 0.16) => tl.to(sel, { opacity: 0, y: -18, filter: "blur(8px)", duration: d, ease: "power2.in" }, t);
+      const draw = (sel, t, d = 0.35) => { tl.fromTo(sel, { strokeDasharray: 600, strokeDashoffset: 600 }, { strokeDashoffset: 0, duration: d, ease: "power2.inOut" }, t); };
+
+      /* ---------- S1 ---------- */
+      gsap.set(["#s1 .starts", "#s1 .tiny .w", "#seed1", "#s1 .seedWord", "#i1", "#i2", "#i3"], { opacity: 0 });
+      tl.fromTo("#s1 .cam", { scale: 1.06 }, { scale: 1, duration: 4.6, ease: "power1.out" }, 0);
+      word("#s1 .every", 0.0);
+      pop("#i1", 0.26); pop("#i2", 1.08); pop("#i3", 1.94);
+      out("#s1 .every", 2.62, 0.12);
+      word("#s1 .starts", 2.74);
+      tl.to("#i1", { x: 290, y: 80, scale: 0, rotation: 40, duration: 0.5, ease: "power3.in" }, 2.8);
+      tl.to("#i3", { x: -290, y: 80, scale: 0, rotation: -40, duration: 0.5, ease: "power3.in" }, 2.85);
+      tl.to("#i2", { y: 80, scale: 0, duration: 0.5, ease: "power3.in" }, 2.9);
+      tl.fromTo("#seed1", { opacity: 0, scale: 0.1, rotation: -30 }, { opacity: 1, scale: 1, rotation: 8, duration: 0.55, ease: "back.out(2.2)" }, 3.26);
+      tl.to("#seed1", { rotation: 0, y: -10, duration: 0.8, ease: "sine.inOut" }, 3.82);
+      word("#s1 .tiny .w:nth-of-type(1)", 3.26); word("#s1 .tiny .w:nth-of-type(2)", 3.48);
+      tl.fromTo("#s1 .seedWord", { opacity: 0, scale: 1.3, filter: "blur(16px)" }, { opacity: 1, scale: 1, filter: "blur(0px)", duration: 0.2, ease: "expo.out" }, 3.86);
+
+      /* ---------- S5 ---------- */
+      gsap.set(["#s5 .stamp", "#k5", "#ldBran", "#ldGerm", "#dotBran", "#dotGerm", "#lbBran", "#lbGerm", "#lbEndo", "#pct", "#pctNote"], { opacity: 0 });
+      tl.fromTo("#s5 .cam", { scale: 1 }, { scale: 1.04, duration: 9.1, ease: "none" }, 20.6);
+      tl.fromTo("#k5", { opacity: 0, scale: 0.18, rotation: -25 }, { opacity: 1, scale: 1, rotation: 0, duration: 0.7, ease: "expo.out" }, 20.66);
+      word("#s5 .stamp", 20.92);
+      tl.fromTo("#cutRect", { attr: { width: 0 } }, { attr: { width: 480 }, duration: 0.45, ease: "power3.inOut" }, 21.72);
+      tl.to("#kWhole", { opacity: 0, duration: 0.01 }, 22.2);
+      tl.set(["#ldBran", "#dotBran"], { opacity: 1 }, 23.1); draw("#ldBran", 23.1, 0.3); pop("#dotBran", 23.1, 0.2);
+      word("#lbBran", 23.16, { x: -20 });
+      tl.fromTo("#bran", { attr: { fill: "#8a5a2b" } }, { attr: { fill: "#b07636" }, duration: 0.2, yoyo: true, repeat: 1 }, 23.16);
+      tl.set(["#ldGerm", "#dotGerm"], { opacity: 1 }, 24.28); draw("#ldGerm", 24.28, 0.3); pop("#dotGerm", 24.28, 0.2);
+      word("#lbGerm", 24.34, { x: -20 });
+      tl.fromTo("#germ", { scale: 1, transformOrigin: "180px 580px" }, { scale: 1.25, duration: 0.18, yoyo: true, repeat: 1, ease: "power2.out" }, 24.34);
+      tl.to(["#lbBran", "#lbGerm", "#ldBran", "#ldGerm", "#dotBran", "#dotGerm"], { opacity: 0.35, duration: 0.3 }, 25.1);
+      tl.fromTo("#endo", { attr: { fill: "#f6ecd3" } }, { attr: { fill: "#fffaf0" }, duration: 0.3 }, 25.24);
+      word("#lbEndo", 25.24);
+      const pctObj = { v: 0 };
+      tl.set("#pct", { opacity: 1 }, 26.0);
+      tl.fromTo("#pct", { scale: 1.3, filter: "blur(14px)" }, { scale: 1, filter: "blur(0px)", duration: 0.22, ease: "expo.out" }, 26.0);
+      tl.to(pctObj, { v: 83, duration: 0.8, ease: "power2.out", onUpdate: () => { document.getElementById("pctN").textContent = Math.round(pctObj.v); } }, 26.0);
+      word("#pctNote", 28.54);
+
+      /* ---------- S7 ---------- */
+      gsap.set(["#s7 .stamp", "#vCrack", "#vSift", "#vGrind", "#lb7a", "#lb7b", "#lb7c", "#rsL", "#rsR", "#pile"], { opacity: 0 });
+      tl.fromTo("#s7 .cam", { scale: 1.02 }, { scale: 1.06, duration: 8.4, ease: "none" }, 37.2);
+      word("#s7 .stamp", 37.24);
+      tl.fromTo("#vCrack", { opacity: 0, scale: 1.3, filter: "blur(14px)" }, { opacity: 1, scale: 1, filter: "blur(0px)", duration: 0.2, ease: "expo.out" }, 38.2);
+      out("#vCrack", 39.9, 0.1);
+      tl.fromTo("#vSift", { opacity: 0, scale: 1.3, filter: "blur(14px)" }, { opacity: 1, scale: 1, filter: "blur(0px)", duration: 0.2, ease: "expo.out" }, 40.0);
+      out("#vSift", 42.3, 0.1);
+      tl.fromTo("#vGrind", { opacity: 0, scale: 1.3, filter: "blur(14px)" }, { opacity: 1, scale: 1, filter: "blur(0px)", duration: 0.2, ease: "expo.out" }, 42.48);
+      word("#lb7a", 37.32, { x: 20 });
+      tl.fromTo("#rbL", { rotation: 0, svgOrigin: "362 700" }, { rotation: 900, svgOrigin: "362 700", duration: 8.4, ease: "none" }, 37.2);
+      tl.fromTo("#rbR", { rotation: 0, svgOrigin: "538 700" }, { rotation: -900, svgOrigin: "538 700", duration: 8.4, ease: "none" }, 37.2);
+      // grains fall from hopper into the nip, then cracked bits fall to the sifter
+      const NS = "http://www.w3.org/2000/svg";
+      const gIn = document.getElementById("grainsIn"), gBits = document.getElementById("bits"), gFl = document.getElementById("flakes"), gDust = document.getElementById("dust");
+      for (let i = 0; i < 12; i++) {
+        const t0 = 37.3 + i * 0.22, x = 430 + rnd() * 40;
+        const e = document.createElementNS(NS, "ellipse"); e.setAttribute("cx", x); e.setAttribute("cy", 600); e.setAttribute("rx", 11); e.setAttribute("ry", 16); e.setAttribute("fill", "#d4a23c"); e.setAttribute("stroke", "#2b2016"); e.setAttribute("stroke-width", 3); gIn.appendChild(e);
+        tl.fromTo(e, { opacity: 0, y: -10 }, { opacity: 1, y: 90, duration: 0.42, ease: "power2.in" }, t0);
+        tl.to(e, { opacity: 0, duration: 0.02 }, t0 + 0.42);
+        for (let j = 0; j < 3; j++) {
+          const b = document.createElementNS(NS, "path"); const bx = 450 + (rnd() - 0.5) * 30;
+          const bran = j === 0;
+          b.setAttribute("d", bran ? `M${bx} 790 l14 -4 l-4 12 z` : `M${bx} 790 l8 -6 l6 8 l-9 5 z`);
+          b.setAttribute("fill", bran ? "#8a5a2b" : "#f6ecd3"); b.setAttribute("stroke", "#2b2016"); b.setAttribute("stroke-width", 2); gBits.appendChild(b);
+          tl.fromTo(b, { opacity: 0, x: 0, y: 0, rotation: 0 }, { opacity: 1, x: (rnd() - 0.5) * 90, y: 78, rotation: (rnd() - 0.5) * 200, duration: 0.5, ease: "power1.in" }, t0 + 0.44);
+          tl.to(b, { opacity: 0, duration: 0.05 }, t0 + 0.94);
+        }
+      }
+      // sifter shakes from 40.0; bran flakes slide to the bin
+      tl.set(["#lb7b"], { opacity: 0 }, 37.2);
+      for (let k = 0; k < 9; k++) tl.to("#sifter", { x: k % 2 ? -14 : 14, duration: 0.09, ease: "sine.inOut" }, 40.0 + k * 0.09);
+      tl.to("#sifter", { x: 0, duration: 0.09 }, 40.81);
+      for (let i = 0; i < 8; i++) {
+        const f = document.createElementNS(NS, "path"); const fx = 300 + i * 40;
+        f.setAttribute("d", `M${fx} 876 l18 -5 l-5 13 z`); f.setAttribute("fill", "#8a5a2b"); f.setAttribute("stroke", "#2b2016"); f.setAttribute("stroke-width", 2); gFl.appendChild(f);
+        tl.fromTo(f, { opacity: 0 }, { opacity: 1, duration: 0.1 }, 39.4 + i * 0.05);
+        tl.to(f, { x: 745 - fx, y: 120, rotation: 160, duration: 0.6, ease: "power2.in" }, 40.5 + i * 0.07);
+        tl.to(f, { opacity: 0, duration: 0.05 }, 41.12 + i * 0.07);
+      }
+      word("#lb7b", 40.44, { x: 20 });
+      // smooth rolls appear and grind; dust gets finer
+      tl.fromTo(["#rsL", "#rsR"], { opacity: 0 }, { opacity: 1, duration: 0.2, ease: "power2.out" }, 41.7);
+      word("#lb7c", 41.76, { x: 20 });
+      tl.fromTo("#rsL", { rotation: 0, svgOrigin: "372 1060" }, { rotation: 700, svgOrigin: "372 1060", duration: 3.9, ease: "none" }, 41.7);
+      tl.fromTo("#rsR", { rotation: 0, svgOrigin: "528 1060" }, { rotation: -700, svgOrigin: "528 1060", duration: 3.9, ease: "none" }, 41.7);
+      for (let i = 0; i < 40; i++) {
+        const t0 = 42.0 + i * 0.085, r = Math.max(2, 9 - i * 0.18);
+        const c = document.createElementNS(NS, "circle"); c.setAttribute("cx", 450 + (rnd() - 0.5) * 24); c.setAttribute("cy", 1130); c.setAttribute("r", r); c.setAttribute("fill", "#fbf8f0"); c.setAttribute("stroke", "#2b2016"); c.setAttribute("stroke-width", r > 4 ? 2 : 1); gDust.appendChild(c);
+        tl.fromTo(c, { opacity: 0, y: 0, x: 0 }, { opacity: 1, y: 92, x: (rnd() - 0.5) * 120, duration: 0.45, ease: "power1.in" }, t0);
+        tl.to(c, { opacity: 0, duration: 0.05 }, t0 + 0.45);
+      }
+      tl.set("#pile", { opacity: 1 }, 42.3);
+      tl.fromTo("#pile", { attr: { rx: 20, ry: 6 } }, { attr: { rx: 150, ry: 34 }, duration: 3.2, ease: "power1.out" }, 42.3);
+
+      window.__timelines["main"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>
