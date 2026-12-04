@@ -27,3 +27,4 @@ projects/*/.hyperframes/
 projects/*/review/
 projects/*/assets/audio/
 projects/*/assets/media/
+projects/*/.transcode-cache/

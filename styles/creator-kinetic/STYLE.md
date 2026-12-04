@@ -75,5 +75,15 @@ Real footage of one person talking to camera, made premium by typography. The pe
 - Don't let text cover the eyes/mouth unless it's a depth lockup behind the head.
 - No insert longer than 2 s; no more than one accent colour.
 
+## Proven — test clip 2026-12-04
+Built on an outdoor CC BY vlog (`projects/test-creator-kinetic`, 11.2 s). Measured: −14.1 LUFS, motion energy 13.8 (refs 15.1), check clean. Lessons:
+- **Depth lockup needs an unobstructed head.** When the speaker holds an object up to the lens, the person matte fails (it keys the phone as background). Instead: put the lockup in the top band and **digitally zoom onto the shown object on the spoken word** (scale 1.3, 0.18 s `power3.out`, slow drift, release on the next sentence). This reads as strong as a depth lockup.
+- **Lockup line + huge word**: when the hero word lands, lift the lead-in line ~90 px so the two stack as one block (grotesk 64 · italic serif 84 accent · League Gothic 330).
+- **Inserts go in the chest band** (y ≈ 870–1240), never across the face — the speaker leans and looks down, so check the insert at 3 timestamps, not 1.
+- **Contrast**: outdoor daylight kills the mustard accent over grey buildings (2.2:1). Add a soft local radial scrim (≈60 % black) behind the end lockup, faded in 0.3 s before it — reads as grade, not a box.
+- **Safe margin**: lockups at x ≥ 136 px (TikTok left UI); the heavy display word ≤ 132 px for long words like "Alipay" to stay inside x 888.
+- Grade: daylight footage can't become the moody warm room; a curve (shadows −0.06) + sat 0.82–0.92 + slight cool shadows / warm highlights keeps it in the family. Prefer indoor footage for this style.
+- Words appear only on their spoken frame — remove any leftover group/stagger tween that reveals a line at 0.
+
 ## Confidence
 - Measured: rhythm, loudness, words/s, palette. Seen: type pairings, depth lockup, motion feel, insert kinds. Guessed: exact blur/scale values (verify with a test clip side by side).

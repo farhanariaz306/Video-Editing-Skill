@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      /* style: styles/creator-kinetic — accent mustard, grotesk + italic serif + heavy condensed */
+      :root { --accent: #f2d36b; --ink: #fbfbf8; }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: #111; }
+      #root { position: relative; width: 1080px; height: 1920px; overflow: hidden; background: #111; font-family: "Inter", sans-serif; color: var(--ink); }
+      .abs { position: absolute; }
+      .full { left: 0; top: 0; width: 1080px; height: 1920px; }
+      video.full { object-fit: cover; }
+      #cam { left: 0; top: 0; width: 1080px; height: 1920px; transform-origin: 540px 820px; }
+      #matteWrap { left: 0; top: 0; width: 1080px; height: 1920px; clip-path: polygon(330px 0, 1080px 0, 1080px 1920px, 0 1920px, 0 1110px, 330px 1110px); }
+      #vignette { inset: 0; background: radial-gradient(ellipse at 50% 45%, rgba(0,0,0,0) 38%, rgba(0,0,0,.6) 100%), linear-gradient(180deg, rgba(0,0,0,.38) 0%, rgba(0,0,0,0) 30%); }
+      .shadow { text-shadow: 0 2px 6px rgba(0,0,0,.55), 0 4px 28px rgba(0,0,0,.6); }
+      /* hook lockup: first time · Chinese · CAB (behind head) · book */
+      #pill { left: 140px; top: 300px; display: flex; align-items: center; gap: 12px; padding: 14px 26px 14px 20px; border-radius: 999px; background: rgba(14,14,14,.72); border: 1px solid rgba(255,255,255,.18); font-size: 32px; font-weight: 600; letter-spacing: -.01em; }
+      #pill svg { width: 30px; height: 30px; }
+      #lead1 { left: 140px; top: 392px; font-size: 64px; font-weight: 500; letter-spacing: -.03em; white-space: nowrap; }
+      #lead1 .sc { font-family: "Playfair Display", serif; font-style: italic; font-weight: 400; font-size: 84px; color: var(--accent); margin-left: 14px; }
+      #cabTop { left: 136px; top: 386px; white-space: nowrap; }
+      #cabBack { display: inline-block; font-family: "League Gothic", "Oswald", sans-serif; font-size: 330px; line-height: .86; color: var(--accent); letter-spacing: .01em; text-shadow: 0 10px 40px rgba(0,0,0,.55); }
+      #book1 { display: inline-block; margin-left: 20px; font-family: "Playfair Display", serif; font-style: italic; font-size: 96px; color: var(--ink); }
+      /* Alipay setup */
+      #ali { left: 140px; top: 1030px; white-space: nowrap; }
+      #ali .big { font-size: 132px; font-weight: 800; letter-spacing: -.05em; display: inline-block; }
+      #ali .sc { font-family: "Playfair Display", serif; font-style: italic; font-size: 86px; color: var(--accent); margin-left: 16px; display: inline-block; }
+      /* Didi app insert card */
+      #card { left: 160px; top: 870px; width: 760px; height: 370px; border-radius: 40px; overflow: hidden; box-shadow: 0 40px 90px rgba(0,0,0,.55); border: 2px solid rgba(255,255,255,.22); background: #000; }
+      #card video { position: absolute; left: -46px; top: -40px; width: 806px; height: 454px; transform: scale(1.04); transform-origin: 500px 220px; }
+      #tag { left: 186px; top: 1128px; display: flex; gap: 14px; align-items: baseline; padding: 18px 30px; border-radius: 22px; background: rgba(12,12,12,.86); }
+      #tag .w1 { font-size: 64px; font-weight: 800; letter-spacing: -.03em; }
+      #tag .w2 { font-family: "Playfair Display", serif; font-style: italic; font-size: 60px; color: var(--accent); }
+      #scrim { inset: 0; background: radial-gradient(ellipse 700px 420px at 420px 1010px, rgba(0,0,0,.62) 0%, rgba(0,0,0,.35) 55%, rgba(0,0,0,0) 100%); }
+      /* end lockup: app · CAB · book */
+      #endL { left: 140px; top: 900px; white-space: nowrap; }
+      #endL .lead { display: block; font-size: 64px; font-weight: 600; letter-spacing: -.03em; margin-left: 6px; }
+      #endL .cab { font-family: "League Gothic", "Oswald", sans-serif; font-size: 230px; line-height: .92; color: var(--accent); display: inline-block; position: relative; text-shadow: 0 10px 40px rgba(0,0,0,.55); }
+      #endL .sc { font-family: "Playfair Display", serif; font-style: italic; font-size: 100px; margin-left: 18px; display: inline-block; }
+      .echo { position: absolute; left: 0; top: 0; color: transparent; -webkit-text-stroke: 2px rgba(242,211,107,.32); text-shadow: none; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="11.2" data-width="1080" data-height="1920">
+      <div id="cam" class="abs">
+        <video id="talk" class="clip full abs" src="assets/media/talk.mp4" data-start="0" data-duration="11.2" data-media-start="0" muted playsinline></video>
+      </div>
+      <div id="vignette" class="abs"></div>
+
+      <div id="pill" class="abs"><svg viewBox="0 0 24 24"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z" fill="#f2d36b"/></svg><span>Guangzhou · Day 1</span></div>
+      <div id="lead1" class="abs shadow"><span class="w">first</span> <span class="w">time</span><span class="sc w">Chinese</span></div>
+      <div id="cabTop" class="abs shadow"><span id="cabBack">CAB</span><span id="book1">book</span></div>
+
+      <div id="ali" class="abs shadow"><span class="big">Alipay</span><span class="sc">setup</span></div>
+
+      <div id="card" class="abs"><video id="phone" class="clip" src="assets/media/phone_wide.mp4" data-start="6.35" data-duration="2.1" data-media-start="0.6" muted playsinline></video></div>
+      <div id="tag" class="abs"><span class="w1">Didi</span><span class="w2">app</span></div>
+
+      <div id="scrim" class="abs"></div>
+      <div id="endL" class="abs shadow"><span class="lead">app</span><span class="cab"><i class="echo e3">CAB</i><i class="echo e2">CAB</i><i class="echo e1">CAB</i>CAB</span><span class="sc">book</span></div>
+    </div>
+    <script>
+      const tl = gsap.timeline({ paused: true });
+      const IN = { opacity: 1, filter: "blur(0px)", scale: 1 };
+      const pre = (sel) => gsap.set(sel, { opacity: 0 });
+      ["#pill", "#lead1 .w", "#cabBack", "#book1", "#ali .big", "#ali .sc", "#card", "#tag", "#tag .w2", "#endL .lead", "#endL .cab", "#endL .sc", "#scrim"].forEach(pre);
+
+      // camera: open slightly pushed, punch on "cab", digital zoom onto the phone, punch on the final "cab"
+      tl.fromTo("#cam", { scale: 1.08 }, { scale: 1.03, duration: 1.6, ease: "power2.out" }, 0);
+      tl.to("#cam", { scale: 1.3, x: 120, y: -150, duration: 0.18, ease: "power3.out" }, 1.68);
+      tl.to("#cam", { scale: 1.36, x: 132, y: -165, duration: 2.1, ease: "none" }, 1.86);
+      tl.to("#cam", { scale: 1.0, x: 0, y: 0, duration: 0.24, ease: "power3.in" }, 3.98);
+      tl.to("#cam", { scale: 1.05, duration: 3.5, ease: "none" }, 4.3);
+      tl.to("#cam", { scale: 1.16, duration: 0.14, ease: "power3.out" }, 9.18);
+
+      // 0.0 — location pill is on frame 0 (hook), words land on their spoken frame
+      tl.fromTo("#pill", { opacity: 0, scale: 0.85, y: 10 }, { opacity: 1, scale: 1, y: 0, duration: 0.22, ease: "back.out(2)" }, 0);
+      [[0, 0.66], [1, 0.9], [2, 1.16]].forEach(([i, t]) => tl.fromTo(`#lead1 .w:nth-of-type(${i + 1})`, { opacity: 0, filter: "blur(12px)", scale: 1.06 }, { ...IN, duration: 0.15, ease: "expo.out" }, t));
+      tl.to("#pill", { opacity: 0, y: -16, filter: "blur(8px)", duration: 0.1, ease: "power3.in" }, 1.5);
+      tl.to("#lead1", { y: -92, duration: 0.16, ease: "power3.out" }, 1.56);
+      tl.fromTo("#cabBack", { opacity: 0, filter: "blur(18px)", scale: 1.25 }, { ...IN, duration: 0.18, ease: "expo.out" }, 1.66);
+      tl.fromTo("#book1", { opacity: 0, filter: "blur(10px)", y: 12 }, { opacity: 1, filter: "blur(0px)", y: 0, duration: 0.15, ease: "expo.out" }, 2.26);
+      tl.to(["#lead1", "#cabTop"], { opacity: 0, filter: "blur(10px)", duration: 0.11, ease: "power3.in" }, 3.86);
+
+      // 4.34 Alipay · 4.78 setup (chest line)
+      tl.fromTo("#ali .big", { opacity: 0, filter: "blur(12px)", scale: 1.08 }, { ...IN, duration: 0.15, ease: "expo.out" }, 4.32);
+      tl.fromTo("#ali .sc", { opacity: 0, filter: "blur(10px)", y: 10 }, { opacity: 1, filter: "blur(0px)", y: 0, duration: 0.15, ease: "expo.out" }, 4.76);
+      tl.to("#ali", { opacity: 0, filter: "blur(10px)", y: -20, duration: 0.11, ease: "power3.in" }, 6.12);
+
+      // 6.35 insert: his own in-cab footage of the app, card slides in; "Didi" 6.56, "app" 7.48
+      tl.fromTo("#card", { opacity: 0, x: 520, rotation: 7, filter: "blur(16px)" }, { opacity: 1, x: 0, rotation: -2, filter: "blur(0px)", duration: 0.34, ease: "expo.out" }, 6.3);
+      tl.to("#card", { rotation: 0, duration: 1.6, ease: "power1.out" }, 6.64);
+      tl.fromTo("#tag", { opacity: 0, scale: 0.8 }, { opacity: 1, scale: 1, duration: 0.2, ease: "back.out(2)" }, 6.54);
+      tl.fromTo("#tag .w2", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.14, ease: "expo.out" }, 7.46);
+      tl.to(["#card", "#tag"], { opacity: 0, x: -480, filter: "blur(14px)", duration: 0.2, ease: "power3.in" }, 8.24);
+
+      // 8.52 app · 9.18 CAB (echo stack) · 9.72 book — held to the end
+      tl.to("#scrim", { opacity: 1, duration: 0.3, ease: "power2.out" }, 8.4);
+      tl.fromTo("#endL .lead", { opacity: 0, filter: "blur(10px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.15, ease: "expo.out" }, 8.5);
+      tl.fromTo("#endL .cab", { opacity: 0, scale: 1.3, filter: "blur(16px)" }, { ...IN, duration: 0.18, ease: "expo.out" }, 9.16);
+      tl.fromTo("#endL .e1", { x: 0, y: 0 }, { x: 8, y: -8, duration: 0.3, ease: "expo.out" }, 9.26);
+      tl.fromTo("#endL .e2", { x: 0, y: 0 }, { x: 16, y: -16, duration: 0.34, ease: "expo.out" }, 9.3);
+      tl.fromTo("#endL .e3", { x: 0, y: 0 }, { x: 24, y: -24, duration: 0.38, ease: "expo.out" }, 9.34);
+      tl.fromTo("#endL .sc", { opacity: 0, filter: "blur(10px)", y: 12 }, { opacity: 1, filter: "blur(0px)", y: 0, duration: 0.15, ease: "expo.out" }, 9.7);
+
+      window.__timelines["main"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>
