@@ -50,6 +50,41 @@
       #s7 .verb { left: 140px; top: 378px; font-size: 150px; }
       #mill7 { left: 0; top: 0; width: 1080px; height: 1920px; }
       #s7 .lbl { font-size: 31px; line-height: 1.25; white-space: nowrap; }
+
+      /* shared scene text */
+      .scene .stamp { left: 140px; top: 330px; }
+      .verbs { left: 140px; top: 378px; }
+      .verbs > span { position: absolute; left: 0; top: 0; white-space: nowrap; }
+      .lk { left: 140px; top: 360px; white-space: nowrap; }
+      .lk .sc { font-size: 100px; color: var(--green); margin-right: 16px; }
+      .lk .big { font-size: 190px; }
+      /* S2 soil */
+      #s2 .lk .big { font-size: 170px; }
+      /* S3 grow */
+      #s3 .lk1 { left: 140px; top: 340px; font-size: 86px; color: var(--green); }
+      #s3 .lk2 { left: 140px; top: 440px; font-size: 220px; color: var(--ochre-d); }
+      #s3 .lk3 { left: 140px; top: 340px; font-size: 100px; color: var(--green); }
+      #s3 .lk4 { left: 140px; top: 476px; font-size: 120px; }
+      /* S4 harvest */
+      #s4 .verbs { font-size: 150px; }
+      /* S6 mill */
+      #s6 .verbs { font-size: 150px; }
+      #s6 .lbl, #s8 .lbl, #s9 .lbl { white-space: nowrap; }
+      /* S8 sacks */
+      .sackLbl { width: 320px; text-align: center; font-size: 96px; }
+      /* S9 numbers */
+      #s9 .n1 { left: 140px; top: 360px; font-size: 190px; }
+      #cnt { left: 0; width: 1080px; text-align: center; top: 1000px; font-size: 150px; color: var(--green); }
+      #cntNote { left: 0; width: 1080px; text-align: center; top: 1132px; font-size: 64px; }
+      #s9 .n2 { left: 140px; top: 380px; font-size: 100px; color: var(--green); }
+      #lb42 { left: 0; width: 1080px; text-align: center; top: 560px; font-size: 360px; color: var(--green); }
+      #s9 .n3 { left: 0; width: 1080px; text-align: center; top: 880px; font-size: 92px; }
+      /* S10 kitchen */
+      #s10 .k1 { left: 140px; top: 340px; font-size: 92px; color: var(--green); }
+      #s10 .k2 { left: 140px; top: 470px; font-size: 136px; }
+      #cta { left: 0; width: 1080px; top: 960px; display: flex; justify-content: center; }
+      #cta .pill { display: inline-flex; align-items: center; gap: 16px; padding: 20px 48px; border-radius: 999px; background: var(--green); color: var(--flour); font-family: "Inter", sans-serif; font-weight: 700; font-size: 58px; letter-spacing: -.02em; box-shadow: 0 10px 0 rgba(43,32,22,.18); }
+      #ctaNote { left: 140px; width: 760px; text-align: center; top: 1092px; font-size: 46px; }
     </style>
   </head>
   <body>
@@ -124,7 +159,7 @@
         <div class="abs big verb"><span id="vCrack">Crack</span></div>
         <div class="abs big verb"><span id="vSift">Sift</span></div>
         <div class="abs big verb"><span id="vGrind">Grind</span></div>
-        <svg id="mill7" class="abs" viewBox="0 0 1080 1920"><g transform="translate(470 650) scale(1.3) translate(-450 -600)">
+        <svg id="mill7" class="abs" viewBox="0 0 1080 1920"><g transform="translate(470 640) scale(1.2) translate(-450 -600)">
           <defs>
             <pattern id="mesh" width="18" height="18" patternUnits="userSpaceOnUse"><path d="M0 0 L18 18 M18 0 L0 18" stroke="#2b2016" stroke-width="2"/></pattern>
           </defs>
@@ -146,10 +181,188 @@
           <!-- bran bin -->
           <path d="M690 960 L790 960 L782 1040 L698 1040 Z" fill="#e6d8bb" stroke="#2b2016" stroke-width="6" stroke-linejoin="round"/>
         </g></svg>
-        <div id="lb7a" class="abs lbl" style="left:724px;top:742px">Ridged<br/><i>rolls</i></div>
-        <div id="lb7b" class="abs lbl" style="left:752px;top:1010px">Bran<br/><i>out</i></div>
-        <div id="lb7c" class="abs lbl" style="left:690px;top:1222px">Smooth<br/><i>rolls</i></div>
+        <div id="lb7a" class="abs lbl" style="left:706px;top:730px">Ridged<br/><i>rolls</i></div>
+        <div id="lb7b" class="abs lbl" style="left:742px;top:990px">Bran<br/><i>out</i></div>
+        <div id="lb7c" class="abs lbl" style="left:140px;top:1150px">Smooth<br/><i>rolls</i></div>
       </div></div>
+
+      <!-- S2 · 4.6–10.9 · germination -->
+      <div id="s2" class="scene clip" data-start="4.6" data-duration="6.3"><div class="cam">
+        <svg id="soil2" class="abs" width="1080" height="1920" viewBox="0 0 1080 1920">
+          <rect x="0" y="900" width="1080" height="1020" fill="#6b4a2e"/>
+          <rect x="0" y="1240" width="1080" height="680" fill="#5c3f27"/>
+          <path d="M0 900 L1080 900" stroke="#2b2016" stroke-width="7"/>
+          <g id="specks2"></g><g id="grass2"></g>
+          <ellipse cx="540" cy="904" rx="70" ry="14" fill="#3e2a19"/>
+          <g id="water2"></g>
+          <g id="root2"><path id="rootInk" d="M540 1135 C530 1230 560 1320 530 1420 C515 1480 530 1530 520 1580 M535 1260 C500 1290 470 1300 440 1340 M548 1360 C590 1390 610 1420 640 1460" fill="none" stroke="#2b2016" stroke-width="20" stroke-linecap="round"/>
+            <path id="rootFill" d="M540 1135 C530 1230 560 1320 530 1420 C515 1480 530 1530 520 1580 M535 1260 C500 1290 470 1300 440 1340 M548 1360 C590 1390 610 1420 640 1460" fill="none" stroke="#f3ead2" stroke-width="10" stroke-linecap="round"/></g>
+          <g id="shoot2"><path id="shootInk" d="M540 990 C548 940 536 860 560 760" fill="none" stroke="#2b2016" stroke-width="22" stroke-linecap="round"/>
+            <path id="shootFill" d="M540 990 C548 940 536 860 560 760" fill="none" stroke="#6f9a44" stroke-width="12" stroke-linecap="round"/>
+            <path id="leaf2" d="M552 820 C600 780 650 790 680 760 C650 830 600 840 552 820 Z" fill="#6f9a44" stroke="#2b2016" stroke-width="5"/></g>
+          <g id="seed2" class="shadow"><path id="sL" d="M540 990 C500 995 486 1040 488 1070 C490 1110 512 1135 540 1135 Z" fill="#d4a23c" stroke="#2b2016" stroke-width="6" stroke-linejoin="round"/>
+            <path id="sR" d="M540 990 C580 995 594 1040 592 1070 C590 1110 568 1135 540 1135 Z" fill="#d4a23c" stroke="#2b2016" stroke-width="6" stroke-linejoin="round"/></g>
+          <g id="dirt2"></g>
+        </svg>
+      </div>
+        <div class="abs stamp">Fig. 02 — <b>Germination</b></div>
+        <div id="lk2a" class="abs lk"><span class="sc w">cool</span><span class="big w">Soil</span></div>
+        <div id="lk2b" class="abs lk"><span class="sc w">within</span><span class="big w">days</span></div>
+        <div id="lk2c" class="abs lk"><span class="big w">Splits open</span></div>
+        <div id="lk2d" class="abs lk"><span class="sc w">root down,</span></div>
+        <div id="lk2e" class="abs lk"><span class="big w">Shoot up</span></div>
+        <div id="lbRoot" class="abs lbl" style="left:620px;top:1180px;background:#efe5cf;padding:6px 14px;border:3px solid #2b2016;border-radius:10px">Root <i>↓</i></div>
+        <div id="lbShoot" class="abs lbl" style="left:700px;top:760px">Shoot <i>↑</i></div>
+      </div>
+
+      <!-- S3 · 10.9–15.5 · grows tall and golden -->
+      <div id="s3" class="scene clip" data-start="10.9" data-duration="4.7"><div class="cam">
+        <svg id="field3" class="abs" width="1080" height="1920" viewBox="0 0 1080 1920">
+          <rect x="0" y="1480" width="1080" height="1100" fill="#6b4a2e"/>
+          <path d="M0 1480 L1080 1480" stroke="#2b2016" stroke-width="7"/>
+          <g id="side3"></g>
+          <g id="hero3">
+            <path id="stemInk" d="M780 1480 C770 1250 792 1000 780 760" fill="none" stroke="#2b2016" stroke-width="22" stroke-linecap="round"/>
+            <path id="stem3" d="M780 1480 C770 1250 792 1000 780 760" fill="none" stroke="#6f9a44" stroke-width="12" stroke-linecap="round"/>
+            <path class="leaf3" d="M778 1240 C720 1190 670 1200 630 1160 C680 1240 730 1250 778 1240 Z" fill="#6f9a44" stroke="#2b2016" stroke-width="5"/>
+            <path class="leaf3" d="M782 1060 C840 1010 890 1020 930 980 C880 1060 830 1070 782 1060 Z" fill="#6f9a44" stroke="#2b2016" stroke-width="5"/>
+            <g id="head3"></g>
+          </g>
+        </svg>
+      </div>
+        <div class="abs sc lk1"><span class="w">Months</span> <span class="w">later,</span></div>
+        <div class="abs big lk2">Golden</div>
+        <div class="abs sc lk3"><span class="w">dozens of</span></div>
+        <div class="abs big lk4">New kernels</div>
+      </div>
+
+      <!-- S4 · 15.5–20.6 · combine harvester -->
+      <div id="s4" class="scene clip" data-start="15.5" data-duration="5.1"><div class="cam">
+        <svg id="farm4" class="abs" width="1080" height="1920" viewBox="0 0 1080 1920">
+          <rect x="0" y="1180" width="1080" height="740" fill="#6b4a2e"/>
+          <path d="M0 1180 L1080 1180" stroke="#2b2016" stroke-width="7"/>
+          <g id="stalks4"></g>
+          <g id="straw4"></g>
+          <g id="combine">
+            <g id="reel"><circle cx="20" cy="-170" r="74" fill="none" stroke="#2b2016" stroke-width="7"/><g stroke="#2b2016" stroke-width="7"><line x1="20" y1="-244" x2="20" y2="-96"/><line x1="-54" y1="-170" x2="94" y2="-170"/><line x1="-32" y1="-222" x2="72" y2="-118"/><line x1="-32" y1="-118" x2="72" y2="-222"/></g><circle cx="20" cy="-170" r="12" fill="#2b2016"/></g>
+            <path d="M-70 -110 L130 -110 L150 -60 L-70 -60 Z" fill="#a8741f" stroke="#2b2016" stroke-width="7" stroke-linejoin="round"/>
+            <path d="M110 -110 L200 -250 L250 -250 L170 -90 Z" fill="#245536" stroke="#2b2016" stroke-width="7" stroke-linejoin="round"/>
+            <rect x="180" y="-340" width="430" height="240" rx="20" fill="#2f6b3f" stroke="#2b2016" stroke-width="7"/>
+            <rect x="300" y="-450" width="240" height="120" rx="14" fill="#e6d8bb" stroke="#2b2016" stroke-width="7"/>
+            <clipPath id="tankClip"><rect x="310" y="-440" width="220" height="100" rx="8"/></clipPath>
+            <g id="tankK" clip-path="url(#tankClip)"></g>
+            <rect x="190" y="-500" width="140" height="170" rx="16" fill="#2f6b3f" stroke="#2b2016" stroke-width="7"/>
+            <rect x="206" y="-484" width="108" height="96" rx="8" fill="#e8efe2" stroke="#2b2016" stroke-width="5"/>
+            <path d="M540 -420 L660 -500" stroke="#2b2016" stroke-width="26" stroke-linecap="round"/><path d="M540 -420 L660 -500" stroke="#a8741f" stroke-width="14" stroke-linecap="round"/>
+            <rect x="600" y="-250" width="60" height="90" rx="8" fill="#245536" stroke="#2b2016" stroke-width="7"/>
+            <g id="whF"><circle cx="270" cy="-62" r="62" fill="#3a2e22" stroke="#2b2016" stroke-width="7"/><circle cx="270" cy="-62" r="22" fill="#d4a23c" stroke="#2b2016" stroke-width="5"/><line x1="270" y1="-118" x2="270" y2="-84" stroke="#d4a23c" stroke-width="6"/></g>
+            <g id="whR"><circle cx="510" cy="-84" r="84" fill="#3a2e22" stroke="#2b2016" stroke-width="7"/><circle cx="510" cy="-84" r="28" fill="#d4a23c" stroke="#2b2016" stroke-width="5"/><line x1="510" y1="-160" x2="510" y2="-112" stroke="#d4a23c" stroke-width="6"/></g>
+          </g>
+        </svg>
+      </div>
+        <div class="abs stamp">Fig. 04 — <b>The harvest</b></div>
+        <div class="abs big verbs"><span id="v4a">Cuts</span><span id="v4b">Beats</span><span id="v4c">Blows</span></div>
+        <div id="lbGrain" class="abs lbl" style="left:140px;top:1250px">Grain <i>→ tank</i></div>
+      </div>
+
+      <!-- S6 · 29.7–37.2 · clean, temper, peel -->
+      <div id="s6" class="scene clip" data-start="29.7" data-duration="7.5"><div class="cam">
+        <svg id="mill6" class="abs" width="1080" height="1920" viewBox="0 0 1080 1920">
+          <defs><pattern id="mesh6" width="18" height="18" patternUnits="userSpaceOnUse"><path d="M0 0 L18 18 M18 0 L0 18" stroke="#2b2016" stroke-width="2"/></pattern></defs>
+          <g id="partA">
+            <path d="M770 560 L770 430 L900 430" fill="none" stroke="#2b2016" stroke-width="44" stroke-linejoin="round"/>
+            <path d="M770 560 L770 430 L900 430" fill="none" stroke="#e6d8bb" stroke-width="30" stroke-linejoin="round"/>
+            <path d="M700 560 L840 560 L800 610 L740 610 Z" fill="#e6d8bb" stroke="#2b2016" stroke-width="6" stroke-linejoin="round"/>
+            <g id="sieve6"><path d="M170 700 L910 790 L910 830 L170 740 Z" fill="#efe5cf" stroke="#2b2016" stroke-width="7" stroke-linejoin="round"/><path d="M190 712 L890 797 L890 818 L190 733 Z" fill="url(#mesh6)" opacity=".5"/></g>
+            <path d="M260 940 L460 940 L440 1060 L280 1060 Z" fill="#e6d8bb" stroke="#2b2016" stroke-width="6" stroke-linejoin="round"/>
+            <g id="flow6"></g>
+          </g>
+          <g id="partB">
+            <rect x="330" y="600" width="420" height="540" rx="40" fill="#e6d8bb" stroke="#2b2016" stroke-width="8"/>
+            <g id="tank6"></g>
+            <rect id="water6" x="340" y="1130" width="400" height="0" fill="#9fc3cf" opacity=".45"/>
+            <path d="M540 470 L540 560 L600 560" fill="none" stroke="#2b2016" stroke-width="30" stroke-linecap="round"/><path d="M540 470 L540 560 L600 560" fill="none" stroke="#b9c4c6" stroke-width="16" stroke-linecap="round"/>
+            <g id="drops6"></g>
+            <g id="clock6"><circle cx="840" cy="760" r="74" fill="#fbf8f0" stroke="#2b2016" stroke-width="7"/><line x1="840" y1="760" x2="840" y2="706" stroke="#2b2016" stroke-width="7" stroke-linecap="round"/><line id="hand6" x1="840" y1="760" x2="884" y2="760" stroke="#2f6b3f" stroke-width="7" stroke-linecap="round"/><circle cx="840" cy="760" r="8" fill="#2b2016"/></g>
+          </g>
+          <g id="partC">
+            <ellipse cx="540" cy="860" rx="150" ry="228" fill="#f6ecd3" stroke="#2b2016" stroke-width="6"/>
+            <path d="M470 1030 C450 1000 465 975 495 975 C525 977 535 1000 525 1028 C513 1056 490 1056 470 1030 Z" fill="#c9a04a" stroke="#2b2016" stroke-width="5"/>
+            <path id="brL" d="M540 600 A180 260 0 0 0 540 1120 L540 1088 A150 228 0 0 1 540 632 Z" fill="#8a5a2b" stroke="#2b2016" stroke-width="7" stroke-linejoin="round"/>
+            <path id="brR" d="M540 600 A180 260 0 0 1 540 1120 L540 1088 A150 228 0 0 0 540 632 Z" fill="#8a5a2b" stroke="#2b2016" stroke-width="7" stroke-linejoin="round"/>
+          </g>
+        </svg>
+      </div>
+        <div class="abs stamp">Fig. 06 — <b>At the mill</b></div>
+        <div class="abs big verbs"><span id="v6a">Clean</span><span id="v6b">Rest</span><span id="v6c">Peel</span></div>
+        <div id="lbStones" class="abs lbl" style="left:270px;top:1080px">Stones</div>
+        <div id="lbDust" class="abs lbl" style="left:560px;top:520px">Dust</div>
+        <div id="lbHours" class="abs lbl" style="left:770px;top:852px">6–24 <i>h</i></div>
+        <div id="lbWater" class="abs lbl" style="left:140px;top:1180px">+ a little <i>water</i></div>
+        <div id="lbTough" class="abs lbl" style="left:140px;top:1180px">Bran <i>turns tough</i></div>
+      </div>
+
+      <!-- S8 · 45.6–51.3 · two flours -->
+      <div id="s8" class="scene clip" data-start="45.6" data-duration="5.7"><div class="cam">
+        <svg id="sacks8" class="abs" width="1080" height="1920" viewBox="0 0 1080 1920">
+          <g id="sackA"><path d="M160 720 Q150 960 170 1160 Q320 1190 470 1160 Q490 960 480 720 Q320 700 160 720 Z" fill="#f4ecda" stroke="#2b2016" stroke-width="8" stroke-linejoin="round"/>
+            <path d="M175 760 Q320 742 465 760" fill="none" stroke="#2b2016" stroke-width="4" stroke-dasharray="12 9"/>
+            <path d="M190 722 Q230 690 260 718 Q300 688 330 716 Q370 688 400 716 Q430 690 455 722" fill="none" stroke="#2b2016" stroke-width="6"/></g>
+          <g id="sackB"><path d="M580 720 Q570 960 590 1160 Q740 1190 890 1160 Q910 960 900 720 Q740 700 580 720 Z" fill="#eadcbc" stroke="#2b2016" stroke-width="8" stroke-linejoin="round"/>
+            <path d="M595 760 Q740 742 885 760" fill="none" stroke="#2b2016" stroke-width="4" stroke-dasharray="12 9"/>
+            <path d="M610 722 Q650 690 680 718 Q720 688 750 716 Q790 688 820 716 Q850 690 875 722" fill="none" stroke="#2b2016" stroke-width="6"/></g>
+          <ellipse id="icEndoA" cx="320" cy="520" rx="44" ry="62" fill="#f6ecd3" stroke="#2b2016" stroke-width="6"/>
+          <path id="icBran" d="M690 470 A60 80 0 0 0 690 630 L690 612 A44 62 0 0 1 690 488 Z" fill="#8a5a2b" stroke="#2b2016" stroke-width="5"/>
+          <path id="icGerm" d="M780 600 C766 584 772 566 790 566 C808 567 814 584 806 600 C798 616 788 614 780 600 Z" fill="#c9a04a" stroke="#2b2016" stroke-width="5"/>
+          <ellipse id="icEndoB" cx="740" cy="540" rx="40" ry="58" fill="#f6ecd3" stroke="#2b2016" stroke-width="5"/>
+        </svg>
+      </div>
+        <div id="lk8a" class="abs lk"><span class="sc w">keep only the</span></div>
+        <div id="lk8b" class="abs lk" style="top:470px"><span class="big w" style="font-size:150px">Endosperm</span></div>
+        <div id="lk8c" class="abs lk"><span class="sc w">keep all</span></div>
+        <div id="lk8d" class="abs lk" style="top:470px"><span class="big w" style="font-size:150px">Three parts</span></div>
+        <div id="slA" class="abs big sackLbl" style="left:160px;top:880px">White<br/>flour</div>
+        <div id="slB" class="abs big sackLbl" style="left:580px;top:880px;color:var(--green)">Whole<br/>wheat</div>
+      </div>
+
+      <!-- S9 · 51.3–56.2 · the numbers -->
+      <div id="s9" class="scene clip" data-start="51.3" data-duration="5.1"><div class="cam">
+        <svg id="basket9" class="abs" width="1080" height="1920" viewBox="0 0 1080 1920">
+          <g id="pour9"></g>
+          <g id="bsk"><path d="M330 680 L750 680 L700 960 L380 960 Z" fill="#c98a3e" stroke="#2b2016" stroke-width="8" stroke-linejoin="round"/>
+            <g stroke="#2b2016" stroke-width="4" opacity=".55"><path d="M340 740 L740 740"/><path d="M350 800 L730 800"/><path d="M362 860 L718 860"/><path d="M372 920 L708 920"/><path d="M430 680 L440 960"/><path d="M540 680 L540 960"/><path d="M650 680 L640 960"/></g>
+            <ellipse cx="540" cy="680" rx="214" ry="36" fill="#a8741f" stroke="#2b2016" stroke-width="8"/>
+            <ellipse id="mound9" cx="540" cy="672" rx="180" ry="26" fill="#d4a23c" stroke="#2b2016" stroke-width="5"/></g>
+        </svg>
+      </div>
+        <div class="abs big n1">One bushel</div>
+        <div id="cnt" class="abs big">≈<span id="cntN">0</span></div>
+        <div id="cntNote" class="abs sc">kernels</div>
+        <div class="abs sc n2">makes around</div>
+        <div id="lb42" class="abs big"><span id="n42">0</span> lb</div>
+        <div class="abs sc n3">of white flour</div>
+      </div>
+
+      <!-- S10 · 56.2–62.6 · kitchen + CTA -->
+      <div id="s10" class="scene clip" data-start="56.4" data-duration="6.2"><div class="cam">
+        <svg id="kit10" class="abs" width="1080" height="1920" viewBox="0 0 1080 1920">
+          <rect x="0" y="820" width="1080" height="1100" fill="#b98a5a"/>
+          <g stroke="#8f6439" stroke-width="5" opacity=".6"><path d="M0 880 C300 870 700 900 1080 878"/><path d="M0 1010 C400 1000 680 1030 1080 1004"/><path d="M0 1400 C300 1390 700 1420 1080 1398"/></g>
+          <path d="M0 820 L1080 820" stroke="#2b2016" stroke-width="7"/>
+          <g id="steam10" fill="none" stroke="#2b2016" stroke-width="5" stroke-linecap="round" opacity=".5"><path id="st1" d="M470 700 C450 670 490 640 470 610"/><path id="st2" d="M540 690 C520 660 560 630 540 600"/><path id="st3" d="M610 700 C590 670 630 640 610 610"/></g>
+          <ellipse cx="540" cy="790" rx="300" ry="66" fill="#2f2a26" stroke="#2b2016" stroke-width="7"/>
+          <path d="M836 776 L990 740" stroke="#2b2016" stroke-width="26" stroke-linecap="round"/>
+          <g id="roti10"><ellipse cx="540" cy="770" rx="214" ry="50" fill="#e9cf95" stroke="#2b2016" stroke-width="6"/>
+            <g fill="#8a5a2b" opacity=".7"><ellipse cx="470" cy="760" rx="22" ry="7"/><ellipse cx="600" cy="776" rx="18" ry="6"/><ellipse cx="540" cy="752" rx="12" ry="4"/><ellipse cx="650" cy="758" rx="10" ry="4"/></g></g>
+          <g id="seed10"><path d="M0 -36 C24 -30 28 -8 26 12 C24 30 12 38 0 38 C-12 38 -24 30 -26 12 C-28 -8 -24 -30 0 -36 Z" fill="#d4a23c" stroke="#2b2016" stroke-width="5"/></g>
+          <path id="trail10" d="M200 640 C260 500 420 480 540 740" fill="none" stroke="#2b2016" stroke-width="4" stroke-dasharray="10 10" opacity=".5"/>
+        </svg>
+      </div>
+        <div class="abs sc k1">from one tiny seed</div>
+        <div class="abs big k2">to your kitchen.</div>
+        <div id="cta" class="abs"><span class="pill">Follow</span></div>
+        <div id="ctaNote" class="abs sc">for how everyday things are made</div>
+      </div>
 
     </div>
     <script>
@@ -200,7 +413,7 @@
 
       /* ---------- S7 ---------- */
       gsap.set(["#s7 .stamp", "#vCrack", "#vSift", "#vGrind", "#lb7a", "#lb7b", "#lb7c", "#rsL", "#rsR", "#pile"], { opacity: 0 });
-      tl.fromTo("#s7 .cam", { scale: 1.02 }, { scale: 1.06, duration: 8.4, ease: "none" }, 37.2);
+      tl.fromTo("#s7 .cam", { scale: 1.0 }, { scale: 1.025, duration: 8.4, ease: "none" }, 37.2);
       word("#s7 .stamp", 37.24);
       tl.fromTo("#vCrack", { opacity: 0, scale: 1.3, filter: "blur(14px)" }, { opacity: 1, scale: 1, filter: "blur(0px)", duration: 0.2, ease: "expo.out" }, 38.2);
       out("#vCrack", 39.9, 0.1);
@@ -252,6 +465,205 @@
       }
       tl.set("#pile", { opacity: 1 }, 42.3);
       tl.fromTo("#pile", { attr: { rx: 20, ry: 6 } }, { attr: { rx: 150, ry: 34 }, duration: 3.2, ease: "power1.out" }, 42.3);
+
+
+      /* ---------- shared for new scenes ---------- */
+      const mk = (tag, attrs, parent) => { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); parent.appendChild(e); return e; };
+      const len = (sel, t, d, L) => tl.fromTo(sel, { strokeDasharray: L, strokeDashoffset: L }, { strokeDashoffset: 0, duration: d, ease: "power2.inOut" }, t);
+      const slam = (sel, t) => tl.fromTo(sel, { opacity: 0, scale: 1.3, filter: "blur(14px)" }, { opacity: 1, scale: 1, filter: "blur(0px)", duration: 0.2, ease: "expo.out" }, t);
+      const sceneIn = (id, t) => tl.fromTo(id, { opacity: 0, y: 60, filter: "blur(10px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.3, ease: "expo.out" }, t);
+      const sceneOut = (id, t) => tl.to(id, { opacity: 0, y: -50, filter: "blur(8px)", duration: 0.2, ease: "power2.in" }, t - 0.2);
+      const kern = (p, cx, cy, rx, ry, fill, sw = 4) => mk("ellipse", { cx, cy, rx, ry, fill, stroke: "#2b2016", "stroke-width": sw }, p);
+      const stalk = (p, x, ground, h, stem, headFill, sw = 9) => {
+        const g = mk("g", {}, p);
+        mk("path", { d: `M${x} ${ground} C${x - 6} ${ground - h * 0.4} ${x + 6} ${ground - h * 0.7} ${x} ${ground - h}`, fill: "none", stroke: "#2b2016", "stroke-width": sw + 8, "stroke-linecap": "round" }, g);
+        mk("path", { d: `M${x} ${ground} C${x - 6} ${ground - h * 0.4} ${x + 6} ${ground - h * 0.7} ${x} ${ground - h}`, fill: "none", stroke: stem, "stroke-width": sw, "stroke-linecap": "round" }, g);
+        for (let r = 0; r < 5; r++) for (let s = -1; s <= 1; s += 2) {
+          const ky = ground - h - 14 - r * 22;
+          mk("line", { x1: x + s * 10, y1: ky, x2: x + s * 26, y2: ky - 34, stroke: "#2b2016", "stroke-width": 2.5 }, g);
+          kern(g, x + s * 9, ky, 9, 14, headFill, 3);
+        }
+        return g;
+      };
+
+      /* ---------- S1 out ---------- */
+      sceneOut("#s1", 4.6);
+
+      /* ---------- S2 germination ---------- */
+      sceneIn("#s2", 4.6); sceneOut("#s2", 10.9);
+      tl.fromTo("#s2 .cam", { scale: 1 }, { scale: 1.05, duration: 6.3, ease: "none" }, 4.6);
+      { const sp = document.getElementById("specks2"); for (let i = 0; i < 70; i++) mk("ellipse", { cx: rnd() * 1080, cy: 930 + rnd() * 980, rx: 4 + rnd() * 9, ry: 3 + rnd() * 6, fill: rnd() > 0.5 ? "#4f3520" : "#8a6440" }, sp);
+        const gr = document.getElementById("grass2"); for (let x = 20; x < 1080; x += 38) { if (Math.abs(x - 540) < 80) continue; const h = 18 + rnd() * 22; mk("path", { d: `M${x} 900 L${x - 8} ${900 - h} M${x} 900 L${x + 7} ${900 - h * 0.8}`, stroke: "#4c7a34", "stroke-width": 6, "stroke-linecap": "round" }, gr); } }
+      gsap.set(["#lk2a .w", "#lk2b .w", "#lk2c .w", "#lk2d .w", "#lk2e .w", "#lbRoot", "#lbShoot", "#leaf2"], { opacity: 0 });
+      tl.fromTo("#seed2", { opacity: 0, y: -460, rotation: -20, transformOrigin: "50% 50%" }, { opacity: 1, y: 0, rotation: 0, duration: 0.42, ease: "power2.in" }, 4.62);
+      tl.to("#seed2", { scaleY: 0.9, scaleX: 1.08, duration: 0.08, yoyo: true, repeat: 1, transformOrigin: "50% 100%" }, 5.04);
+      { const d = document.getElementById("dirt2"); for (let i = 0; i < 9; i++) { const c = mk("ellipse", { cx: 540 + (rnd() - 0.5) * 60, cy: 900, rx: 7, ry: 5, fill: "#6b4a2e", stroke: "#2b2016", "stroke-width": 2 }, d);
+          tl.fromTo(c, { opacity: 0, x: 0, y: 0 }, { opacity: 1, x: (rnd() - 0.5) * 220, y: -60 - rnd() * 80, duration: 0.25, ease: "power2.out" }, 5.04);
+          tl.to(c, { y: 10, opacity: 0, duration: 0.3, ease: "power2.in" }, 5.29); } }
+      word("#lk2a .w:nth-of-type(1)", 5.14); slam("#lk2a .w:nth-of-type(2)", 5.5); out("#lk2a", 6.1, 0.12);
+      word("#lk2b .w:nth-of-type(1)", 6.24); slam("#lk2b .w:nth-of-type(2)", 6.52); out("#lk2b", 7.66, 0.12);
+      { const w = document.getElementById("water2"); for (let i = 0; i < 6; i++) { const x = 470 + i * 28, dr = mk("path", { d: `M${x} 700 C${x - 14} 724 ${x - 12} 744 ${x} 746 C${x + 12} 744 ${x + 14} 724 ${x} 700 Z`, fill: "#9fc3cf", stroke: "#2b2016", "stroke-width": 4 }, w);
+          tl.fromTo(dr, { opacity: 0, y: -60 }, { opacity: 1, y: 250 + (i % 2) * 20, duration: 0.42, ease: "power2.in" }, 6.88 + i * 0.07); tl.to(dr, { opacity: 0, duration: 0.08 }, 7.3 + i * 0.07); } }
+      tl.to("#seed2", { scale: 1.14, duration: 0.3, ease: "back.out(2)", transformOrigin: "50% 50%" }, 7.22);
+      tl.to("#sL", { rotation: -10, x: -10, transformOrigin: "100% 100%", duration: 0.3, ease: "back.out(2)" }, 7.84);
+      tl.to("#sR", { rotation: 10, x: 10, transformOrigin: "0% 100%", duration: 0.3, ease: "back.out(2)" }, 7.84);
+      slam("#lk2c .w", 7.82); out("#lk2c", 9.1, 0.12);
+      gsap.set(["#rootInk", "#rootFill", "#shootInk", "#shootFill"], { strokeDasharray: 1400, strokeDashoffset: 1400 });
+      len("#rootInk", 9.18, 0.8, 1400); len("#rootFill", 9.18, 0.8, 1400);
+      word("#lk2d .w", 9.18); word("#lbRoot", 9.3, { x: 20 }); out("#lk2d", 9.95, 0.1);
+      len("#shootInk", 10.0, 0.5, 1400); len("#shootFill", 10.0, 0.5, 1400);
+      tl.fromTo("#leaf2", { opacity: 0, scale: 0, transformOrigin: "0% 100%" }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2)" }, 10.36);
+      slam("#lk2e .w", 10.0); word("#lbShoot", 10.1, { x: 20 });
+
+      /* ---------- S3 growth ---------- */
+      sceneIn("#s3", 10.9); sceneOut("#s3", 15.5);
+      tl.fromTo("#s3 .cam", { y: -520 }, { y: 0, duration: 1.9, ease: "sine.inOut" }, 10.9);
+      { const side = document.getElementById("side3"); [[170, 600], [300, 520], [430, 640], [560, 560], [660, 500], [930, 620]].forEach(([x, h], i) => {
+          const g = stalk(side, x, 1480, h, "#b9c98a", "#c9d6a0", 7); g.setAttribute("opacity", ".55");
+          tl.fromTo(g, { scaleY: 0, transformOrigin: "50% 100%" }, { scaleY: 1, duration: 1.3, ease: "power2.out" }, 11.7 + i * 0.08); }); }
+      gsap.set(["#stemInk", "#stem3"], { strokeDasharray: 900, strokeDashoffset: 900 });
+      len("#stemInk", 10.94, 1.1, 900); len("#stem3", 10.94, 1.1, 900);
+      tl.fromTo("#head3", { opacity: 0 }, { opacity: 1, duration: 0.2 }, 12.0);
+      document.querySelectorAll("#s3 .leaf3").forEach((l, i) => tl.fromTo(l, { opacity: 0, scale: 0, transformOrigin: i ? "0% 100%" : "100% 100%" }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2)" }, 11.5 + i * 0.4));
+      const head = document.getElementById("head3"), heads = [];
+      for (let r = 0; r < 9; r++) for (let s = -1; s <= 1; s += 2) {
+        const ky = 735 - r * 42 - (s > 0 ? 18 : 0);
+        mk("line", { x1: 780 + s * 12, y1: ky, x2: 780 + s * 40, y2: ky - 56, stroke: "#2b2016", "stroke-width": 3 }, head);
+        heads.push(kern(head, 780 + s * 15, ky, 16, 24, "#8fb35a", 5));
+      }
+      heads.push(kern(head, 780, 735 - 9 * 42, 15, 23, "#8fb35a", 5));
+      tl.fromTo(heads, { opacity: 0, scale: 0.3, transformOrigin: "50% 50%" }, { opacity: 1, scale: 1, duration: 0.25, ease: "back.out(2)", stagger: 0.02 }, 12.1);
+      tl.to(["#stem3"], { stroke: "#d4a23c", duration: 0.5 }, 12.76);
+      tl.to("#s3 .leaf3", { fill: "#c9a04a", duration: 0.5 }, 12.76);
+      tl.to(heads, { attr: { fill: "#d4a23c" }, duration: 0.4, stagger: 0.01 }, 12.76);
+      tl.to(heads, { scale: 1.3, duration: 0.12, yoyo: true, repeat: 1, ease: "power2.out", stagger: 0.035 }, 13.9);
+      gsap.set(["#s3 .lk1 .w", "#s3 .lk2", "#s3 .lk3 .w", "#s3 .lk4"], { opacity: 0 });
+      word("#s3 .lk1 .w:nth-of-type(1)", 10.94); word("#s3 .lk1 .w:nth-of-type(2)", 11.26); out("#s3 .lk1", 12.6, 0.12);
+      slam("#s3 .lk2", 12.76); out("#s3 .lk2", 13.45, 0.12);
+      word("#s3 .lk3 .w", 13.9); slam("#s3 .lk4", 14.42);
+
+      /* ---------- S4 harvest ---------- */
+      sceneIn("#s4", 15.5); sceneOut("#s4", 20.6);
+      gsap.set(["#s4 .stamp", "#v4a", "#v4b", "#v4c", "#lbGrain"], { opacity: 0 });
+      gsap.set("#lbGrain", { top: 560 });
+      word("#s4 .stamp", 15.6);
+      const X0 = 1180, X1 = -760, T0 = 15.6, TD = 4.9, Xat = (t) => X0 + (X1 - X0) * (t - T0) / TD;
+      gsap.set("#combine", { x: X0, y: 1180 });
+      tl.to("#combine", { x: X1, duration: TD, ease: "none" }, T0);
+      tl.fromTo("#reel", { rotation: 0, transformOrigin: "50% 50%" }, { rotation: -900, duration: TD, ease: "none" }, T0);
+      tl.fromTo("#whF", { rotation: 0, transformOrigin: "50% 50%" }, { rotation: -1737, duration: TD, ease: "none" }, T0);
+      tl.fromTo("#whR", { rotation: 0, transformOrigin: "50% 50%" }, { rotation: -1282, duration: TD, ease: "none" }, T0);
+      { const st = document.getElementById("stalks4"); for (let i = 0; i < 14; i++) {
+          const x = 110 + i * 64, h = 300 + (i * 37) % 70;
+          mk("path", { d: `M${x} 1180 L${x} 1150`, stroke: "#a8741f", "stroke-width": 9, "stroke-linecap": "round" }, st);
+          const g = stalk(st, x, 1180, h, "#d4a23c", "#d4a23c", 8);
+          const tc = T0 + (X0 - x - 70) / (X0 - X1) * TD;
+          tl.to(g, { rotation: 35, opacity: 0, transformOrigin: "50% 100%", duration: 0.16, ease: "power2.in" }, tc); } }
+      { const tk = document.getElementById("tankK"); for (let i = 0; i < 26; i++) { const c = i % 9, r = Math.floor(i / 9);
+          const k = kern(tk, 322 + c * 25 + (r % 2) * 12, -350 - r * 26, 11, 15, "#d4a23c", 3);
+          tl.fromTo(k, { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.18, ease: "back.out(2)" }, 17.92 + i * 0.07); } }
+      { const sw = document.getElementById("straw4"); for (let i = 0; i < 22; i++) { const t = 19.12 + i * 0.055, bx = Xat(t) + 640, by = 1000;
+          const s = mk("line", { x1: bx, y1: by, x2: bx + 26, y2: by - 8, stroke: "#a8741f", "stroke-width": 6, "stroke-linecap": "round" }, sw);
+          tl.fromTo(s, { opacity: 0 }, { opacity: 1, x: 80 + rnd() * 160, y: -60 + rnd() * 200, rotation: (rnd() - 0.5) * 300, transformOrigin: "50% 50%", duration: 0.6, ease: "power2.out" }, t);
+          tl.to(s, { opacity: 0, duration: 0.2 }, t + 0.8); } }
+      slam("#v4a", 16.68); out("#v4a", 17.8, 0.1);
+      slam("#v4b", 17.9); out("#v4b", 19.04, 0.1);
+      slam("#v4c", 19.14);
+      word("#lbGrain", 18.2, { x: -20 }); out("#lbGrain", 19.04, 0.1);
+
+      /* ---------- S5 / S7 scene transitions ---------- */
+      sceneIn("#s5", 20.6); sceneOut("#s5", 29.7);
+      sceneIn("#s7", 37.2); sceneOut("#s7", 45.6);
+
+      /* ---------- S6 clean · temper · peel ---------- */
+      sceneIn("#s6", 29.7); sceneOut("#s6", 37.2);
+      gsap.set(["#s6 .stamp", "#v6a", "#v6b", "#v6c", "#lbStones", "#lbDust", "#lbHours", "#lbWater", "#lbTough", "#partB", "#partC"], { opacity: 0 });
+      word("#s6 .stamp", 29.9);
+      for (let k = 0; k < 34; k++) tl.to("#sieve6", { x: k % 2 ? -6 : 6, duration: 0.08, ease: "sine.inOut" }, 29.8 + k * 0.08);
+      { const f = document.getElementById("flow6"), sy = (x) => 700 + (x - 170) * 90 / 740 - 14;
+        for (let k = 0; k < 16; k++) { const t0 = 29.75 + k * 0.17, e = kern(f, 190, sy(190), 11, 15, "#d4a23c", 3);
+          tl.fromTo(e, { opacity: 0, x: 0, y: 0 }, { opacity: 1, x: 700, y: sy(890) - sy(190), duration: 1.6, ease: "none" }, t0);
+          tl.to(e, { y: "+=220", x: "+=60", opacity: 0, duration: 0.4, ease: "power2.in" }, t0 + 1.6); }
+        [[250, 0], [320, 1], [390, 2]].forEach(([x, i]) => { const s = mk("path", { d: `M${x} ${sy(x) - 6} l16 -10 l18 6 l-4 16 l-22 4 z`, fill: "#9b9488", stroke: "#2b2016", "stroke-width": 4 }, f);
+          tl.fromTo(s, { opacity: 0, x: -60 }, { opacity: 1, x: 0, duration: 0.5, ease: "none" }, 30.7 + i * 0.1);
+          tl.to(s, { x: 360 - x, y: 1010 - sy(x), rotation: 120, transformOrigin: "50% 50%", duration: 0.4, ease: "power2.in" }, 31.4 + i * 0.08); });
+        for (let i = 0; i < 7; i++) { const c = mk("circle", { cx: 600 + (rnd() - 0.5) * 160, cy: 760, r: 14 + rnd() * 12, fill: "#d8cfbe", stroke: "#2b2016", "stroke-width": 3, opacity: 0 }, f);
+          tl.fromTo(c, { opacity: 0, x: 0, y: 0 }, { opacity: 0.9, x: 770 - 600 + (rnd() - 0.5) * 40, y: -180, duration: 0.5, ease: "power2.in" }, 32.0 + i * 0.06);
+          tl.to(c, { opacity: 0, y: -260, duration: 0.15 }, 32.5 + i * 0.06); } }
+      slam("#v6a", 30.88); out("#v6a", 32.7, 0.1);
+      word("#lbStones", 31.42); word("#lbDust", 32.02);
+      tl.to(["#partA", "#lbStones", "#lbDust"], { opacity: 0, duration: 0.2 }, 32.6);
+      tl.fromTo("#partB", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.3, ease: "expo.out" }, 32.72);
+      { const tk = document.getElementById("tank6"); for (let i = 0; i < 48; i++) { const c = i % 12, r = Math.floor(i / 12);
+          kern(tk, 370 + c * 30 + (r % 2) * 14, 1110 - r * 40 - (c % 3) * 4, 13, 18, "#d4a23c", 3); } }
+      slam("#v6b", 32.86); out("#v6b", 35.7, 0.1);
+      word("#lbHours", 32.95, { x: 20 });
+      tl.fromTo("#hand6", { rotation: 0, transformOrigin: "0% 50%" }, { rotation: 720, duration: 1.5, ease: "power1.inOut" }, 32.9);
+      { const dp = document.getElementById("drops6"); for (let i = 0; i < 8; i++) { const x = 596 + (i % 3) * 6, dr = mk("path", { d: `M${x} 580 C${x - 10} 598 ${x - 9} 612 ${x} 614 C${x + 9} 612 ${x + 10} 598 ${x} 580 Z`, fill: "#9fc3cf", stroke: "#2b2016", "stroke-width": 3 }, dp);
+          tl.fromTo(dr, { opacity: 0, y: 0 }, { opacity: 1, y: 300, duration: 0.35, ease: "power2.in" }, 33.68 + i * 0.08); tl.to(dr, { opacity: 0, duration: 0.05 }, 34.03 + i * 0.08); } }
+      tl.to("#water6", { attr: { y: 900, height: 230 }, duration: 0.6, ease: "power2.out" }, 33.75);
+      word("#lbWater", 33.24, { x: -20 });
+      tl.to(["#partB", "#lbHours", "#lbWater"], { opacity: 0, duration: 0.2 }, 34.3);
+      tl.fromTo("#partC", { opacity: 0, scale: 0.8, transformOrigin: "50% 50%" }, { opacity: 1, scale: 1, duration: 0.35, ease: "expo.out" }, 34.42);
+      tl.to(["#brL", "#brR"], { attr: { fill: "#5e3a1c", "stroke-width": 11 }, duration: 0.3 }, 34.92);
+      word("#lbTough", 35.3, { x: -20 });
+      slam("#v6c", 35.8);
+      tl.to("#brL", { x: -180, rotation: -22, transformOrigin: "50% 50%", duration: 0.55, ease: "power3.out" }, 35.82);
+      tl.to("#brR", { x: 180, rotation: 22, transformOrigin: "50% 50%", duration: 0.55, ease: "power3.out" }, 35.82);
+      tl.to("#lbTough", { opacity: 0, duration: 0.15 }, 36.4);
+
+      /* ---------- S8 two flours ---------- */
+      sceneIn("#s8", 45.6); sceneOut("#s8", 51.3);
+      gsap.set(["#lk8a .w", "#lk8b .w", "#lk8c .w", "#lk8d .w", "#slA", "#slB", "#icEndoA", "#icBran", "#icGerm", "#icEndoB"], { opacity: 0 });
+      tl.fromTo(["#sackA", "#sackB"], { opacity: 0, scale: 0.7, transformOrigin: "50% 100%" }, { opacity: 1, scale: 1, duration: 0.35, ease: "back.out(1.8)", stagger: 0.1 }, 45.62);
+      word("#lk8a .w", 45.7); slam("#lk8b .w", 46.24);
+      tl.fromTo("#icEndoA", { opacity: 0, y: -60 }, { opacity: 1, y: 0, duration: 0.2, ease: "back.out(2)" }, 46.3);
+      tl.to("#icEndoA", { y: 240, opacity: 0, duration: 0.4, ease: "power2.in" }, 46.8);
+      tl.to("#sackA", { scaleY: 0.93, scaleX: 1.04, transformOrigin: "50% 100%", duration: 0.09, yoyo: true, repeat: 1 }, 47.2);
+      tl.fromTo("#slA", { opacity: 0, scale: 1.5, rotation: -6 }, { opacity: 1, scale: 1, rotation: -3, duration: 0.18, ease: "expo.out" }, 47.52);
+      out(["#lk8a", "#lk8b"], 48.42, 0.12);
+      word("#lk8c .w", 48.54); slam("#lk8d .w", 49.0);
+      [["#icBran", 48.84], ["#icGerm", 49.02], ["#icEndoB", 49.3]].forEach(([s, t]) => {
+        tl.fromTo(s, { opacity: 0, y: -60 }, { opacity: 1, y: 0, duration: 0.2, ease: "back.out(2)" }, t);
+        tl.to(s, { y: 230, opacity: 0, duration: 0.4, ease: "power2.in" }, t + 0.5); });
+      tl.to("#sackB", { scaleY: 0.93, scaleX: 1.04, transformOrigin: "50% 100%", duration: 0.09, yoyo: true, repeat: 1 }, 50.2);
+      tl.fromTo("#slB", { opacity: 0, scale: 1.5, rotation: 6 }, { opacity: 1, scale: 1, rotation: 3, duration: 0.18, ease: "expo.out" }, 50.3);
+
+      /* ---------- S9 numbers ---------- */
+      sceneIn("#s9", 51.3); sceneOut("#s9", 56.4);
+      gsap.set(["#s9 .n1", "#bsk", "#cnt", "#cntNote", "#s9 .n2", "#lb42", "#s9 .n3"], { opacity: 0 });
+      slam("#s9 .n1", 51.38);
+      tl.fromTo("#bsk", { opacity: 0, y: 60 }, { opacity: 1, y: 0, duration: 0.35, ease: "back.out(1.6)" }, 51.5);
+      tl.fromTo("#mound9", { scaleY: 0.2, transformOrigin: "50% 100%" }, { scaleY: 1.6, duration: 1.3, ease: "power1.out" }, 51.7);
+      { const p = document.getElementById("pour9"); for (let i = 0; i < 26; i++) { const k = kern(p, 450 + rnd() * 180, 560, 9, 13, "#d4a23c", 3);
+          tl.fromTo(k, { opacity: 0, y: -30 }, { opacity: 1, y: 100, duration: 0.3, ease: "power2.in" }, 51.6 + i * 0.05); tl.to(k, { opacity: 0, duration: 0.05 }, 51.9 + i * 0.05); } }
+      const cn = { v: 0 }; tl.set("#cnt", { opacity: 1 }, 52.42); slam("#cnt", 52.42);
+      tl.to(cn, { v: 1000000, duration: 0.7, ease: "power2.out", onUpdate: () => { document.getElementById("cntN").textContent = Math.round(cn.v).toLocaleString("en-US"); } }, 52.42);
+      word("#cntNote", 52.82);
+      tl.to(["#s9 .n1", "#bsk", "#cnt", "#cntNote"], { opacity: 0, x: -140, filter: "blur(8px)", duration: 0.25, ease: "power2.in" }, 53.42);
+      word("#s9 .n2", 53.6);
+      const n42 = { v: 0 }; slam("#lb42", 54.18);
+      tl.to(n42, { v: 42, duration: 0.5, ease: "power2.out", onUpdate: () => { document.getElementById("n42").textContent = Math.round(n42.v); } }, 54.18);
+      word("#s9 .n3", 55.0);
+
+      /* ---------- S10 kitchen + CTA ---------- */
+      sceneIn("#s10", 56.4);
+      gsap.set(["#s10 .k1", "#s10 .k2", "#roti10", "#cta", "#ctaNote", "#seed10"], { opacity: 0 });
+      tl.fromTo("#s10 .cam", { scale: 1.04 }, { scale: 1, duration: 6.2, ease: "power1.out" }, 56.4);
+      word("#s10 .k1", 56.42);
+      gsap.set("#trail10", { strokeDasharray: "10 10" });
+      const path10 = document.getElementById("trail10"), L10 = path10.getTotalLength(), sp10 = { p: 0 };
+      const place10 = () => { const pt = path10.getPointAtLength(sp10.p * L10); document.getElementById("seed10").setAttribute("transform", `translate(${pt.x} ${pt.y}) rotate(${sp10.p * 360})`); };
+      tl.set("#seed10", { opacity: 1 }, 56.45);
+      tl.fromTo(sp10, { p: 0 }, { p: 1, duration: 1.3, ease: "power1.inOut", onUpdate: place10, onStart: place10 }, 56.45);
+      tl.fromTo("#trail10", { opacity: 0 }, { opacity: 0.5, duration: 0.3 }, 56.45);
+      tl.to(["#seed10", "#trail10"], { opacity: 0, duration: 0.12 }, 57.76);
+      slam("#s10 .k2", 57.48);
+      tl.fromTo("#roti10", { opacity: 0, scale: 0.2, transformOrigin: "50% 50%" }, { opacity: 1, scale: 1, duration: 0.4, ease: "back.out(2)" }, 57.78);
+      tl.to("#roti10", { scaleY: 1.6, transformOrigin: "50% 100%", duration: 0.7, yoyo: true, repeat: 3, ease: "sine.inOut" }, 58.3);
+      ["#st1", "#st2", "#st3"].forEach((s, i) => tl.fromTo(s, { opacity: 0, y: 30 }, { opacity: 0.6, y: -50, duration: 1.2, ease: "none", repeat: 3 }, 58.1 + i * 0.3));
+      tl.fromTo("#cta", { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.35, ease: "back.out(2.2)" }, 58.62);
+      word("#ctaNote", 59.0);
 
       window.__timelines["main"] = tl;
       tl.seek(0);
