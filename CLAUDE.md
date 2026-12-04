@@ -30,6 +30,7 @@ Any video, any topic or industry: make it from scratch, edit real footage, match
 - edge-tts needs the proxy CA patch already in `.claude/skills/3d-animation/scripts/voice.py`.
 
 ## Rules
+- **Content scope:** the user is in Pakistan. Use only international or Pakistani content — footage, people, voices, languages (English, Urdu), places, currency (PKR/USD), examples and music. No Indian content.
 - Never submit paid generations; the user runs them.
 - The repo is public: commit text only (skills, STYLE.md, analysis.json, SPEC, compositions) — no footage, references, renders or secrets.
 - Adding a skill: put it in `.claude/skills/<name>/SKILL.md` and add it to the table above.
