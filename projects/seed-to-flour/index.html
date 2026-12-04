@@ -5,665 +5,690 @@
     <meta name="viewport" content="width=1080, height=1920" />
     <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
     <style>
-      /* Look: "flour-sack print" — unbleached paper, flat cut-paper illustrations with ink outline,
-         wheat ochre for the subject, ONE accent (field green) for numbers, highlights and the CTA. */
+      /* Look v2 — "soft UI explainer" (from the user's reference): warm off-white ground with blurred
+         peach light, ONE terracotta accent, heavy grotesk headlines with a highlighter bar,
+         STEP pill + progress dots, faint outlined step numbers, white rounded cards with soft shadows,
+         bottom-centre captions with one orange keyword, serif moment for the finale. */
       :root {
-        --paper: #efe5cf; --paper2: #e6d8bb; --ink: #2b2016; --ochre: #d4a23c; --ochre-d: #a8741f;
-        --bran: #8a5a2b; --endo: #f6ecd3; --soil: #6b4a2e; --green: #2f6b3f; --flour: #fbf8f0;
+        --bg: #f3eee7; --ink: #1d1a17; --grey: #8d867f; --grey2: #9c938a; --acc: #de7148; --acc-d: #c45c36;
+        --acc2: #f6d2bf; --line: #efe8e1; --chip: #f8f2ec;
       }
       * { margin: 0; padding: 0; box-sizing: border-box; }
-      html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--paper); }
-      #root { position: relative; width: 1080px; height: 1920px; overflow: hidden; background: var(--paper); font-family: "Inter", sans-serif; color: var(--ink); }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--bg); }
+      #root { position: relative; width: 1080px; height: 1920px; overflow: hidden; background: var(--bg); font-family: "Inter", sans-serif; color: var(--ink); }
       .abs { position: absolute; }
-      .scene { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; overflow: hidden; }
-      .cam { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; transform-origin: 540px 820px; }
-      #paperlight { inset: 0; background: radial-gradient(ellipse 900px 1200px at 50% 42%, rgba(255,250,238,.55), rgba(255,250,238,0) 70%), radial-gradient(ellipse at 50% 50%, rgba(0,0,0,0) 55%, rgba(60,40,20,.22) 100%); pointer-events: none; }
-      #grain { inset: 0; opacity: .22; mix-blend-mode: multiply; pointer-events: none; }
-      .stamp { font-family: "IBM Plex Mono", monospace; font-weight: 500; font-size: 30px; letter-spacing: .16em; text-transform: uppercase; color: var(--ink); }
-      .stamp b { color: var(--green); font-weight: 600; }
-      .lead { font-family: "Inter", sans-serif; font-weight: 600; letter-spacing: -.035em; }
-      .sc { font-family: "Playfair Display", serif; font-style: italic; font-weight: 400; }
-      .big { font-family: "League Gothic", "Oswald", sans-serif; text-transform: uppercase; line-height: .84; letter-spacing: .005em; }
-      .lbl { font-family: "IBM Plex Mono", monospace; font-weight: 600; font-size: 31px; letter-spacing: .1em; text-transform: uppercase; }
-      .lbl i { font-style: normal; color: var(--green); }
-      svg { overflow: visible; }
-      .shadow { filter: drop-shadow(0 10px 0 rgba(43,32,22,.14)); }
+      .scene { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+      .wrap { position: absolute; inset: 0; }
+      .mono { font-family: "IBM Plex Mono", monospace; }
+      .serif { font-family: "EB Garamond", "Playfair Display", serif; }
 
-      /* S1 hook */
-      #s1 .every { left: 140px; top: 360px; font-size: 76px; }
-      #s1 .starts { left: 140px; top: 360px; font-size: 76px; }
-      #s1 .tiny { left: 140px; top: 446px; font-size: 118px; color: var(--green); }
-      #s1 .item { top: 640px; width: 280px; height: 380px; transform: scale(1.12); }
-      #s1 .item .name { position: absolute; left: 0; width: 280px; top: 300px; text-align: center; font-size: 66px; }
-      #s1 .seedWord { left: 0; width: 1080px; text-align: center; top: 1010px; font-size: 270px; }
+      /* ground */
+      #bg { inset: 0; }
+      .blob { position: absolute; border-radius: 50%; }
+      #b1 { left: -330px; top: 180px; width: 1100px; height: 1100px; background: radial-gradient(circle, rgba(238,168,132,.42) 0%, rgba(238,168,132,.16) 40%, rgba(238,168,132,0) 68%); }
+      #b2 { left: 420px; top: 1080px; width: 1000px; height: 1000px; background: radial-gradient(circle, rgba(255,255,255,.95) 0%, rgba(255,255,255,.4) 38%, rgba(255,255,255,0) 66%); }
+      #b3 { left: 520px; top: -320px; width: 820px; height: 820px; background: radial-gradient(circle, rgba(241,190,160,.3) 0%, rgba(241,190,160,0) 66%); }
 
-      /* S5 kernel */
-      #s5 .stamp { left: 140px; top: 330px; }
-      #s5 .look { left: 140px; top: 350px; font-size: 96px; }
-      #k5 { left: 260px; top: 430px; width: 560px; height: 816px; }
-      #s5 .lbl { white-space: nowrap; }
-      #pct { left: 0; width: 1080px; text-align: center; top: 662px; font-size: 230px; color: var(--green); }
-      #pctNote { left: 0; width: 1080px; text-align: center; top: 872px; font-size: 64px; }
+      /* step furniture */
+      #pill { left: 110px; top: 222px; display: flex; align-items: center; gap: 14px; height: 70px; padding: 0 30px 0 26px; border-radius: 999px; background: #fff;
+              box-shadow: 0 1px 2px rgba(80,50,30,.05), 0 10px 28px rgba(110,70,40,.09); font-size: 28px; font-weight: 500; letter-spacing: .14em; color: #7a736c; }
+      #pill .dot { width: 13px; height: 13px; border-radius: 50%; background: var(--acc); }
+      #pill .ns { display: inline-grid; color: var(--ink); font-weight: 700; }
+      #pill .ns b { grid-area: 1 / 1; font-weight: 700; }
+      #dots { right: 110px; top: 252px; display: flex; gap: 11px; }
+      #dots i { width: 14px; height: 14px; border-radius: 50%; background: #e6d8cc; }
 
-      /* S7 rollers */
-      #s7 .stamp { left: 140px; top: 330px; }
-      #s7 .verb { left: 140px; top: 378px; font-size: 150px; }
-      #mill7 { left: 0; top: 0; width: 1080px; height: 1920px; }
-      #s7 .lbl { font-size: 31px; line-height: 1.25; white-space: nowrap; }
+      .hl { position: absolute; left: 106px; top: 318px; font-size: 108px; font-weight: 800; letter-spacing: -.055em; line-height: 1; white-space: nowrap; isolation: isolate; }
+      .mk { position: relative; display: inline-block; }
+      .mk .bar { position: absolute; left: -6px; right: -8px; bottom: 6px; height: 34px; background: var(--acc2); z-index: -1; transform-origin: 0 50%; border-radius: 3px; }
+      .bignum { position: absolute; left: 520px; top: 330px; width: 620px; height: 960px; overflow: visible; }
+      .bignum text { font-family: "Inter", sans-serif; font-weight: 200; font-size: 1000px; fill: none; stroke: var(--acc); stroke-width: 2.5; stroke-opacity: .42; }
 
-      /* shared scene text */
-      .scene .stamp { left: 140px; top: 330px; }
-      .verbs { left: 140px; top: 378px; }
-      .verbs > span { position: absolute; left: 0; top: 0; white-space: nowrap; }
-      .lk { left: 140px; top: 360px; white-space: nowrap; }
-      .lk .sc { font-size: 100px; color: var(--green); margin-right: 16px; }
-      .lk .big { font-size: 190px; }
-      /* S2 soil */
-      #s2 .lk .big { font-size: 170px; }
-      /* S3 grow */
-      #s3 .lk1 { left: 140px; top: 340px; font-size: 86px; color: var(--green); }
-      #s3 .lk2 { left: 140px; top: 440px; font-size: 220px; color: var(--ochre-d); }
-      #s3 .lk3 { left: 140px; top: 340px; font-size: 100px; color: var(--green); }
-      #s3 .lk4 { left: 140px; top: 476px; font-size: 120px; }
-      /* S4 harvest */
-      #s4 .verbs { font-size: 150px; }
-      /* S6 mill */
-      #s6 .verbs { font-size: 150px; }
-      #s6 .lbl, #s8 .lbl, #s9 .lbl { white-space: nowrap; }
-      /* S8 sacks */
-      .sackLbl { width: 320px; text-align: center; font-size: 96px; }
-      /* S9 numbers */
-      #s9 .n1 { left: 140px; top: 360px; font-size: 190px; }
-      #cnt { left: 0; width: 1080px; text-align: center; top: 1000px; font-size: 150px; color: var(--green); }
-      #cntNote { left: 0; width: 1080px; text-align: center; top: 1132px; font-size: 64px; }
-      #s9 .n2 { left: 140px; top: 380px; font-size: 100px; color: var(--green); }
-      #lb42 { left: 0; width: 1080px; text-align: center; top: 560px; font-size: 360px; color: var(--green); }
-      #s9 .n3 { left: 0; width: 1080px; text-align: center; top: 880px; font-size: 92px; }
-      /* S10 kitchen */
-      #s10 .k1 { left: 140px; top: 340px; font-size: 92px; color: var(--green); }
-      #s10 .k2 { left: 140px; top: 470px; font-size: 136px; }
-      #cta { left: 0; width: 1080px; top: 960px; display: flex; justify-content: center; }
-      #cta .pill { display: inline-flex; align-items: center; gap: 16px; padding: 20px 48px; border-radius: 999px; background: var(--green); color: var(--flour); font-family: "Inter", sans-serif; font-weight: 700; font-size: 58px; letter-spacing: -.02em; box-shadow: 0 10px 0 rgba(43,32,22,.18); }
-      #ctaNote { left: 140px; width: 760px; text-align: center; top: 1092px; font-size: 46px; }
+      .card { position: absolute; left: 110px; top: 520px; width: 860px; height: 690px; background: #fff; border-radius: 34px; overflow: hidden;
+              box-shadow: 0 2px 4px rgba(80,50,30,.04), 0 34px 90px rgba(120,78,46,.16); }
+      .chrome { position: absolute; left: 0; top: 0; width: 100%; height: 72px; border-bottom: 1.5px solid var(--line); }
+      .chrome .cd { position: absolute; top: 28px; width: 17px; height: 17px; border-radius: 50%; }
+      .chrome .c1 { left: 28px; background: #ff6159; } .chrome .c2 { left: 56px; background: #ffbd2e; } .chrome .c3 { left: 84px; background: #29c940; }
+      .chrome .ti { position: absolute; left: 0; right: 0; top: 0; height: 72px; line-height: 72px; text-align: center; font-size: 25px; font-weight: 600; color: #6f6862; }
+      .chrome .ti s { text-decoration: none; color: var(--acc); margin-right: 8px; }
+      .chrome .rt { position: absolute; right: 24px; top: 15px; height: 42px; line-height: 42px; padding: 0 16px; border-radius: 999px; background: var(--chip); font-size: 26px; font-weight: 600; color: #b04d29; }
+      .body { position: absolute; left: 0; top: 72px; width: 860px; height: 618px; }
+      .body > svg { position: absolute; left: 0; top: 0; width: 860px; height: 618px; overflow: visible; }
+
+      .chip { position: absolute; display: flex; align-items: center; gap: 12px; height: 62px; padding: 0 24px 0 16px; border-radius: 999px; background: #fff; white-space: nowrap;
+              border: 1.5px solid var(--line); box-shadow: 0 10px 26px rgba(110,70,40,.1); font-size: 27px; font-weight: 650; color: var(--ink); }
+      .chip .ic { width: 38px; height: 38px; border-radius: 50%; background: var(--chip); display: grid; place-items: center; }
+      .chip .ic svg { width: 24px; height: 24px; }
+      .tag { position: absolute; font-family: "IBM Plex Mono", monospace; font-size: 27px; font-weight: 600; letter-spacing: .12em; color: var(--acc-d); white-space: nowrap; }
+
+      .row { position: absolute; left: 36px; width: 788px; height: 82px; display: flex; align-items: center; gap: 20px; font-size: 33px; font-weight: 650; letter-spacing: -.02em; }
+      .stat { width: 46px; height: 46px; border-radius: 50%; position: relative; flex: none; }
+      .stat svg { position: absolute; inset: 0; width: 46px; height: 46px; overflow: visible; }
+      .tx { position: relative; display: inline-block; }
+      .strike { position: absolute; left: -4px; right: -4px; top: 52%; height: 4px; background: var(--acc); border-radius: 2px; transform-origin: 0 50%; }
+      .bar2 { position: absolute; height: 14px; border-radius: 99px; background: #f1e9e1; overflow: hidden; }
+      .bar2 i { position: absolute; inset: 0; border-radius: 99px; background: var(--acc); transform-origin: 0 50%; }
+
+      #caps { left: 0; top: 0; width: 1080px; height: 1920px; }
+      .cap { position: absolute; left: 60px; width: 960px; top: 1292px; text-align: center; font-size: 56px; font-weight: 700; letter-spacing: -.025em; line-height: 1.12; color: var(--ink); opacity: 0; }
+      .cap .k { color: #c4552d; }
+
+      /* s1 */
+      #s1 .lead { position: absolute; left: 106px; top: 300px; font-size: 64px; font-weight: 700; letter-spacing: -.035em; color: var(--grey); }
+      #s1 .giant { position: absolute; left: 98px; top: 366px; font-size: 200px; font-weight: 800; letter-spacing: -.065em; line-height: .9; }
+      #s1 .giant em { font-style: normal; color: var(--acc); }
+      .fc { position: absolute; top: 690px; width: 300px; height: 380px; background: #fff; border-radius: 30px; box-shadow: 0 2px 4px rgba(80,50,30,.04), 0 28px 70px rgba(120,78,46,.16); }
+      .fc svg { position: absolute; left: 40px; top: 44px; width: 220px; height: 220px; overflow: visible; }
+      .fc .lb { position: absolute; left: 0; right: 0; bottom: 38px; text-align: center; font-family: "IBM Plex Mono", monospace; font-size: 28px; font-weight: 600; letter-spacing: .16em; color: #7a736c; }
+      .fc .lb b { color: var(--acc); }
+      #seedHero { left: 440px; top: 700px; width: 200px; height: 300px; overflow: visible; }
+      #seedGlow { left: 290px; top: 600px; width: 500px; height: 500px; border-radius: 50%; background: radial-gradient(circle, rgba(222,113,72,.22) 0%, rgba(222,113,72,0) 65%); }
+      #seedRing { left: 380px; top: 690px; width: 320px; height: 320px; border-radius: 50%; border: 2.5px solid var(--acc); }
+      #seedTag { left: 0; width: 1080px; top: 1060px; text-align: center; }
+
+      #s3 .mlab { position: absolute; top: 70px; font-size: 26px; color: var(--grey); letter-spacing: .1em; }
+      .prow { position: absolute; left: 36px; width: 788px; height: 66px; display: flex; align-items: center; font-size: 32px; font-weight: 700; letter-spacing: -.02em; }
+      .prow .nm { width: 250px; }
+      .prow .bar2 { position: relative; width: 390px; }
+      .prow .pc { margin-left: auto; font-family: "IBM Plex Mono", monospace; font-size: 27px; font-weight: 600; color: var(--grey); }
+      #tabs { position: absolute; left: 36px; top: 28px; width: 788px; height: 74px; border-radius: 999px; background: var(--chip); }
+      #tabs .act { position: absolute; left: 6px; top: 6px; width: 258px; height: 62px; border-radius: 999px; background: #fff; box-shadow: 0 6px 16px rgba(110,70,40,.12); }
+      #tabs span { position: absolute; top: 0; width: 262px; height: 74px; line-height: 74px; text-align: center; font-size: 29px; font-weight: 700; color: var(--grey2); }
+      .oc { position: absolute; top: 540px; width: 410px; height: 660px; background: #fff; border-radius: 34px; overflow: hidden; box-shadow: 0 2px 4px rgba(80,50,30,.04), 0 34px 90px rgba(120,78,46,.16); }
+      .oc .hd { position: absolute; left: 0; right: 0; top: 34px; text-align: center; }
+      .oc .kx { position: absolute; left: 105px; top: 96px; width: 200px; height: 270px; overflow: visible; }
+      .oc .tt { position: absolute; left: 0; right: 0; top: 400px; text-align: center; font-size: 54px; font-weight: 800; letter-spacing: -.045em; }
+      .oc .sub { position: absolute; left: 50%; top: 480px; margin-left: -130px; width: 260px; text-align: center; height: 52px; line-height: 52px; border-radius: 999px; background: var(--chip); font-size: 24px; font-weight: 650; color: var(--acc-d); white-space: nowrap; }
+      .oc .pile { position: absolute; left: 95px; top: 560px; width: 220px; height: 70px; }
+      #vs { left: 496px; top: 830px; width: 88px; height: 88px; border-radius: 50%; background: var(--acc); color: #fff; font-size: 32px; font-weight: 800; display: grid; place-items: center; letter-spacing: -.02em; box-shadow: 0 10px 26px rgba(222,113,72,.35); }
+      .num { font-weight: 800; letter-spacing: -.06em; line-height: 1; }
+      #s10 .l1 { position: absolute; left: 110px; top: 470px; font-size: 92px; font-style: italic; font-weight: 500; color: var(--grey); letter-spacing: -.01em; }
+      #s10 .l2 { position: absolute; left: 104px; top: 600px; font-size: 128px; font-weight: 800; letter-spacing: -.06em; line-height: 1; }
+      #s10 .l3 { position: absolute; left: 98px; top: 720px; font-size: 220px; font-weight: 800; letter-spacing: -.07em; line-height: 1; isolation: isolate; }
+      #s10 .l3 em { font-style: normal; color: var(--acc); }
+      #s10 .l3 .bar { height: 56px; bottom: 26px; }
+      #follow { left: 110px; top: 1060px; height: 112px; padding: 0 44px 0 34px; border-radius: 30px; background: var(--acc); color: #fff; display: flex; align-items: center; gap: 18px; font-size: 60px; font-weight: 800; letter-spacing: -.04em; box-shadow: 0 18px 40px rgba(222,113,72,.38); }
+      #follow svg { width: 50px; height: 50px; }
+      #fpill { left: 110px; top: 1196px; height: 74px; padding: 0 32px; border-radius: 999px; background: #fff; display: flex; align-items: center; font-size: 34px; font-weight: 650; color: #4a443e; letter-spacing: -.02em; box-shadow: 0 10px 28px rgba(110,70,40,.1); white-space: nowrap; }
     </style>
   </head>
   <body>
     <div id="root" data-composition-id="main" data-start="0" data-duration="62.6" data-width="1080" data-height="1920">
-      <div id="paperlight" class="abs"></div>
-      <svg id="grain" class="abs" width="1080" height="1920"><filter id="gf"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="7"/><feColorMatrix values="0 0 0 0 .35  0 0 0 0 .27  0 0 0 0 .18  0 0 0 .55 0"/></filter><rect width="1080" height="1920" filter="url(#gf)"/></svg>
-      <svg id="stitch" class="abs" width="1080" height="1920"><rect x="44" y="44" width="992" height="1832" rx="26" fill="none" stroke="#2b2016" stroke-opacity=".28" stroke-width="4" stroke-dasharray="16 12"/></svg>
       <audio id="vo" class="clip" src="assets/audio/vo.wav" data-start="0" data-duration="60.6" data-media-start="0"></audio>
 
-      <!-- S1 · 0–4.6 · hook: roti, loaf, flour → one tiny seed -->
-      <div id="s1" class="scene clip" data-start="0" data-duration="4.6"><div class="cam">
-        <div class="abs lead every">Every</div>
-        <div class="abs lead starts">starts as</div>
-        <div class="abs sc tiny"><span class="w">one</span> <span class="w">tiny</span></div>
-        <div id="i1" class="abs item" style="left:120px">
-          <svg class="shadow" width="280" height="280" viewBox="0 0 280 280"><circle cx="140" cy="140" r="112" fill="#e9cf95" stroke="#2b2016" stroke-width="7"/>
-            <g fill="#8a5a2b" opacity=".75"><ellipse cx="95" cy="100" rx="16" ry="11"/><ellipse cx="170" cy="85" rx="11" ry="8"/><ellipse cx="185" cy="160" rx="18" ry="12"/><ellipse cx="110" cy="185" rx="13" ry="9"/><ellipse cx="145" cy="130" rx="8" ry="6"/><ellipse cx="70" cy="150" rx="7" ry="5"/></g>
-            <g fill="#f6e4b8" opacity=".9"><ellipse cx="130" cy="95" rx="10" ry="6"/><ellipse cx="160" cy="200" rx="12" ry="7"/></g></svg>
-          <div class="name sc">roti,</div></div>
-        <div id="i2" class="abs item" style="left:400px">
-          <svg class="shadow" width="280" height="280" viewBox="0 0 280 280"><path d="M30 215 Q22 90 140 78 Q258 90 250 215 Z" fill="#c98a3e" stroke="#2b2016" stroke-width="7" stroke-linejoin="round"/>
-            <g stroke="#f2d9a4" stroke-width="10" stroke-linecap="round"><path d="M85 150 L110 118"/><path d="M128 150 L153 112"/><path d="M171 150 L196 118"/></g></svg>
-          <div class="name sc">loaf,</div></div>
-        <div id="i3" class="abs item" style="left:680px">
-          <svg class="shadow" width="280" height="280" viewBox="0 0 280 280"><rect x="128" y="150" width="24" height="120" rx="12" fill="#c7b391" stroke="#2b2016" stroke-width="6"/>
-            <ellipse cx="140" cy="140" rx="92" ry="58" fill="#c7b391" stroke="#2b2016" stroke-width="7"/>
-            <path d="M58 128 Q80 52 140 46 Q200 52 222 128 Q140 150 58 128 Z" fill="#fbf8f0" stroke="#2b2016" stroke-width="6" stroke-linejoin="round"/>
-            <g fill="#e4d8bd"><circle cx="110" cy="96" r="4"/><circle cx="150" cy="80" r="3"/><circle cx="175" cy="105" r="4"/></g></svg>
-          <div class="name sc">flour</div></div>
-        <svg id="seed1" class="abs shadow" style="left:430px;top:640px" width="220" height="330" viewBox="0 0 220 330">
-          <path d="M110 12 C190 30 205 150 196 220 C188 290 150 318 110 318 C70 318 32 290 24 220 C15 150 30 30 110 12 Z" fill="#d4a23c" stroke="#2b2016" stroke-width="8"/>
-          <path d="M110 40 C122 120 122 220 110 296" fill="none" stroke="#a8741f" stroke-width="8" stroke-linecap="round"/>
-          <path d="M58 70 C70 60 84 54 96 52" fill="none" stroke="#f1cf7e" stroke-width="10" stroke-linecap="round"/>
-        </svg>
-        <div class="abs big seedWord">Seed.</div>
+      <svg width="0" height="0" style="position:absolute">
+        <defs>
+          <linearGradient id="gk" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ecc47a"/><stop offset="1" stop-color="#c58a3b"/></linearGradient>
+          <linearGradient id="gsoil" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#dcb894"/><stop offset="1" stop-color="#b88c66"/></linearGradient>
+          <linearGradient id="gloaf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e1a35c"/><stop offset="1" stop-color="#c47d3a"/></linearGradient>
+          <symbol id="kern" viewBox="0 0 200 300">
+            <ellipse cx="100" cy="155" rx="72" ry="122" fill="url(#gk)"/>
+            <path d="M101 48 C 90 110 92 196 101 262" stroke="#a66d2c" stroke-width="6" fill="none" stroke-linecap="round" opacity=".55"/>
+            <ellipse cx="72" cy="112" rx="16" ry="44" fill="#fff" opacity=".35"/>
+            <path d="M90 36 L86 18 M100 34 L100 14 M110 36 L114 18" stroke="#c58a3b" stroke-width="4" stroke-linecap="round"/>
+          </symbol>
+        </defs>
+      </svg>
+
+      <div id="bg" class="abs"><div id="b1" class="blob"></div><div id="b3" class="blob"></div><div id="b2" class="blob"></div></div>
+
+      <!-- ============ S1 HOOK 0–4.6 ============ -->
+      <div id="s1" class="scene clip" data-start="0" data-duration="4.6"><div class="wrap">
+        <div class="lead">How a seed becomes</div>
+        <div class="giant">flour<em>.</em></div>
+        <div id="fanA" class="fc" style="left:110px">
+          <svg viewBox="0 0 220 220"><circle cx="110" cy="110" r="96" fill="#e9c48f"/><circle cx="110" cy="110" r="96" fill="none" stroke="#d3a468" stroke-width="7"/>
+            <g fill="#a8672f" opacity=".75"><ellipse cx="78" cy="80" rx="13" ry="8"/><ellipse cx="140" cy="96" rx="10" ry="7"/><ellipse cx="104" cy="140" rx="15" ry="9"/><ellipse cx="62" cy="128" rx="7" ry="5"/><ellipse cx="150" cy="146" rx="8" ry="6"/><ellipse cx="118" cy="62" rx="6" ry="4"/></g></svg>
+          <div class="lb"><b>01</b> · ROTI</div></div>
+        <div id="fanB" class="fc" style="left:390px">
+          <svg viewBox="0 0 220 220"><path d="M22 150 C 14 70 60 46 110 46 C 160 46 206 70 198 150 C 196 170 186 178 170 178 H50 C 34 178 24 170 22 150Z" fill="url(#gloaf)"/>
+            <path d="M60 92 L82 120 M100 82 L122 110 M140 82 L162 110" stroke="#f2cf98" stroke-width="9" stroke-linecap="round"/>
+            <rect x="34" y="166" width="152" height="12" rx="6" fill="#a9662c" opacity=".5"/></svg>
+          <div class="lb"><b>02</b> · LOAF</div></div>
+        <div id="fanC" class="fc" style="left:670px">
+          <svg viewBox="0 0 220 220"><rect x="98" y="120" width="112" height="22" rx="11" fill="#cfc5ba" transform="rotate(-24 98 130)"/>
+            <ellipse cx="82" cy="134" rx="74" ry="44" fill="#ddd4ca"/><ellipse cx="82" cy="126" rx="62" ry="30" fill="#fdfbf7"/>
+            <path d="M34 124 C 50 88 112 86 130 122" fill="#fff"/><ellipse cx="66" cy="106" rx="14" ry="6" fill="#fff"/></svg>
+          <div class="lb"><b>03</b> · FLOUR</div></div>
+        <div id="seedGlow" class="abs"></div>
+        <div id="seedRing" class="abs"></div>
+        <svg id="seedHero" class="abs" viewBox="0 0 200 300"><use href="#kern"/></svg>
+        <div id="seedTag" class="abs"><span class="tag" style="position:static">ONE TINY SEED</span></div>
       </div></div>
 
-      <!-- S5 · 20.6–29.7 · inside one kernel -->
-      <div id="s5" class="scene clip" data-start="20.6" data-duration="9.1"><div class="cam">
-        <div class="abs stamp">Fig. 05 — <b>Inside one kernel</b></div>
-        <svg id="k5" class="abs shadow" viewBox="0 0 480 700">
-          <defs>
-            <pattern id="starch" width="26" height="26" patternUnits="userSpaceOnUse"><circle cx="6" cy="7" r="3" fill="#e9dbb6"/><circle cx="19" cy="18" r="2.4" fill="#e9dbb6"/></pattern>
-            <clipPath id="cutClip"><rect id="cutRect" x="0" y="0" width="0" height="700"/></clipPath>
-          </defs>
-          <g id="kWhole"><ellipse cx="240" cy="350" rx="228" ry="336" fill="#d4a23c" stroke="#2b2016" stroke-width="9"/>
-            <path d="M240 40 C262 170 262 520 240 660" fill="none" stroke="#a8741f" stroke-width="10" stroke-linecap="round"/></g>
-          <g id="kCut" clip-path="url(#cutClip)">
-            <ellipse id="bran" cx="240" cy="350" rx="228" ry="336" fill="#8a5a2b" stroke="#2b2016" stroke-width="9"/>
-            <ellipse id="endo" cx="240" cy="350" rx="196" ry="302" fill="#f6ecd3"/>
-            <ellipse cx="240" cy="350" rx="196" ry="302" fill="url(#starch)"/>
-            <path id="germ" d="M150 600 C120 560 140 520 182 520 C222 522 238 560 222 598 C206 636 172 634 150 600 Z" fill="#c9a04a" stroke="#2b2016" stroke-width="6"/>
-            <path d="M240 50 C252 120 252 160 240 210" fill="none" stroke="#8a5a2b" stroke-width="12" stroke-linecap="round"/>
-          </g>
-        </svg>
-        <svg class="abs" style="left:0;top:0" width="1080" height="1920">
-          <path id="ldBran" d="M347 570 L262 446 L140 446" fill="none" stroke="#2b2016" stroke-width="4"/>
-          <path id="ldGerm" d="M466 1104 L380 1176 L130 1176" fill="none" stroke="#2b2016" stroke-width="4"/>
-          <circle id="dotBran" cx="347" cy="570" r="9" fill="#2f6b3f"/>
-          <circle id="dotGerm" cx="466" cy="1104" r="9" fill="#2f6b3f"/>
-        </svg>
-        <div id="lbBran" class="abs lbl" style="left:140px;top:396px">Bran · <i>14.5%</i></div>
-        <div id="lbGerm" class="abs lbl" style="left:130px;top:1128px">Germ · <i>2.5%</i></div>
-        <div id="lbEndo" class="abs lbl" style="left:0;width:1080px;text-align:center;top:604px">Endosperm</div>
-        <div id="pct" class="abs big"><span id="pctN">0</span>%</div>
-        <div id="pctNote" class="abs sc">= white flour</div>
+      <!-- ============ S2 PLANT 4.6–10.9 ============ -->
+      <div id="s2" class="scene clip" data-start="4.6" data-duration="6.3"><div class="wrap">
+        <svg class="bignum" data-layout-ignore aria-hidden="true" viewBox="0 0 620 960"><text x="310" y="800" text-anchor="middle">1</text></svg>
+        <div class="hl">Plant the <span class="mk"><i class="bar"></i>seed</span></div>
+        <div class="card">
+          <div class="chrome"><i class="cd c1"></i><i class="cd c2"></i><i class="cd c3"></i><div class="ti"><s>✳</s>Field · Planting</div>
+            <div class="rt mono">DAY <span id="day">0</span></div></div>
+          <div class="body">
+            <svg viewBox="0 0 860 618">
+              <path d="M0 250 Q 215 236 430 248 T 860 244 V618 H0Z" fill="url(#gsoil)"/>
+              <g fill="#bf946f"><ellipse cx="120" cy="320" rx="16" ry="9"/><ellipse cx="700" cy="300" rx="12" ry="7"/><ellipse cx="640" cy="520" rx="18" ry="10"/><ellipse cx="210" cy="500" rx="11" ry="7"/><ellipse cx="770" cy="430" rx="9" ry="6"/></g>
+              <ellipse id="wet" cx="430" cy="380" rx="190" ry="130" fill="#8a5f43" opacity="0"/>
+              <g id="drops" fill="#8fb7cf">
+                <g transform="translate(370 0)"><path class="dr" d="M0 -20 C 9 -6 13 2 13 9 A13 13 0 0 1 -13 9 C -13 2 -9 -6 0 -20Z"/></g>
+                <g transform="translate(430 0)"><path class="dr" d="M0 -20 C 9 -6 13 2 13 9 A13 13 0 0 1 -13 9 C -13 2 -9 -6 0 -20Z"/></g>
+                <g transform="translate(490 0)"><path class="dr" d="M0 -20 C 9 -6 13 2 13 9 A13 13 0 0 1 -13 9 C -13 2 -9 -6 0 -20Z"/></g>
+              </g>
+              <path id="root1" d="M430 400 C 424 450 446 490 430 535 S 420 585 434 610" stroke="#9b6b47" stroke-width="8" fill="none" stroke-linecap="round"/>
+              <path class="rootl" d="M432 476 C 410 494 394 506 378 530" stroke="#9b6b47" stroke-width="5" fill="none" stroke-linecap="round"/>
+              <path class="rootl" d="M430 530 C 456 548 470 560 490 584" stroke="#9b6b47" stroke-width="5" fill="none" stroke-linecap="round"/>
+              <path id="shoot" d="M430 330 C 436 290 424 250 430 150" stroke="#6f9a4e" stroke-width="10" fill="none" stroke-linecap="round"/>
+              <path id="leaf1" d="M430 196 C 470 176 500 156 522 114 C 482 118 446 144 430 196Z" fill="#7fae58"/>
+              <path id="leaf2" d="M430 226 C 394 210 370 190 350 154 C 388 158 418 184 430 226Z" fill="#6f9a4e"/>
+              <g id="seed2"><use href="#kern" x="394" y="318" width="72" height="108"/></g>
+              <path id="crack" d="M430 336 L424 356 L436 374 L428 398" stroke="#7d4f22" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+              <line class="ld" x1="468" y1="566" x2="540" y2="566" stroke="#de7148" stroke-width="2.5"/>
+              <line class="ld2" x1="470" y1="140" x2="560" y2="140" stroke="#de7148" stroke-width="2.5"/>
+            </svg>
+            <div id="tRoot" class="tag" style="left:552px;top:550px">ROOT ↓</div>
+            <div id="tShoot" class="tag" style="left:572px;top:124px">SHOOT ↑</div>
+            <div id="cSoil" class="chip" style="left:30px;top:30px"><span class="ic"><svg viewBox="0 0 24 24"><path d="M10 4a2 2 0 0 1 4 0v9.3a4 4 0 1 1-4 0z" fill="none" stroke="#de7148" stroke-width="2"/><circle cx="12" cy="16.5" r="2" fill="#de7148"/></svg></span>Cool soil</div>
+            <div id="cWater" class="chip" style="left:30px;top:108px"><span class="ic"><svg viewBox="0 0 24 24"><path d="M12 3c3 4 6 7.5 6 11a6 6 0 0 1-12 0c0-3.5 3-7 6-11z" fill="#8fb7cf"/></svg></span>Drinks water</div>
+          </div>
+        </div>
       </div></div>
 
-      <!-- S7 · 37.2–45.6 · rollers: crack, sift, grind -->
-      <div id="s7" class="scene clip" data-start="37.2" data-duration="8.4"><div class="cam">
-        <div class="abs stamp">Fig. 07 — <b>The roller mill</b></div>
-        <div class="abs big verb"><span id="vCrack">Crack</span></div>
-        <div class="abs big verb"><span id="vSift">Sift</span></div>
-        <div class="abs big verb"><span id="vGrind">Grind</span></div>
-        <svg id="mill7" class="abs" viewBox="0 0 1080 1920"><g transform="translate(470 640) scale(1.2) translate(-450 -600)">
-          <defs>
-            <pattern id="mesh" width="18" height="18" patternUnits="userSpaceOnUse"><path d="M0 0 L18 18 M18 0 L0 18" stroke="#2b2016" stroke-width="2"/></pattern>
-          </defs>
-          <!-- hopper -->
-          <path d="M330 520 L570 520 L490 600 L410 600 Z" fill="#e6d8bb" stroke="#2b2016" stroke-width="7" stroke-linejoin="round"/>
-          <g id="grainsIn"></g>
-          <!-- break rolls (ridged) -->
-          <g id="rbL" class="shadow"><circle cx="362" cy="700" r="88" fill="#d9cbb0" stroke="#2b2016" stroke-width="7"/><circle cx="362" cy="700" r="76" fill="none" stroke="#2b2016" stroke-width="16" stroke-dasharray="7 9"/><circle cx="362" cy="700" r="14" fill="#2b2016"/></g>
-          <g id="rbR" class="shadow"><circle cx="538" cy="700" r="88" fill="#d9cbb0" stroke="#2b2016" stroke-width="7"/><circle cx="538" cy="700" r="76" fill="none" stroke="#2b2016" stroke-width="16" stroke-dasharray="7 9"/><circle cx="538" cy="700" r="14" fill="#2b2016"/></g>
-          <g id="bits"></g>
-          <!-- sifter -->
-          <g id="sifter"><rect x="250" y="880" width="400" height="56" rx="14" fill="#efe5cf" stroke="#2b2016" stroke-width="7"/><rect x="262" y="890" width="376" height="36" fill="url(#mesh)" opacity=".55"/></g>
-          <g id="flakes"></g>
-          <!-- reduction rolls (smooth) -->
-          <g id="rsL" class="shadow"><circle cx="372" cy="1060" r="74" fill="#e3d7bf" stroke="#2b2016" stroke-width="7"/><path d="M372 1000 A60 60 0 0 1 430 1050" fill="none" stroke="#fbf8f0" stroke-width="10" stroke-linecap="round"/></g>
-          <g id="rsR" class="shadow"><circle cx="528" cy="1060" r="74" fill="#e3d7bf" stroke="#2b2016" stroke-width="7"/><path d="M528 1000 A60 60 0 0 1 586 1050" fill="none" stroke="#fbf8f0" stroke-width="10" stroke-linecap="round"/></g>
-          <g id="dust"></g>
-          <ellipse id="pile" cx="450" cy="1236" rx="150" ry="34" fill="#fbf8f0" stroke="#2b2016" stroke-width="6"/>
-          <!-- bran bin -->
-          <path d="M690 960 L790 960 L782 1040 L698 1040 Z" fill="#e6d8bb" stroke="#2b2016" stroke-width="6" stroke-linejoin="round"/>
-        </g></svg>
-        <div id="lb7a" class="abs lbl" style="left:706px;top:730px">Ridged<br/><i>rolls</i></div>
-        <div id="lb7b" class="abs lbl" style="left:742px;top:990px">Bran<br/><i>out</i></div>
-        <div id="lb7c" class="abs lbl" style="left:140px;top:1150px">Smooth<br/><i>rolls</i></div>
+      <!-- ============ S3 GROW 10.9–15.6 ============ -->
+      <div id="s3" class="scene clip" data-start="10.9" data-duration="4.7"><div class="wrap">
+        <svg class="bignum" data-layout-ignore aria-hidden="true" viewBox="0 0 620 960"><text x="310" y="800" text-anchor="middle">2</text></svg>
+        <div class="hl">Let it <span class="mk"><i class="bar"></i>grow</span></div>
+        <div class="card">
+          <div class="chrome"><i class="cd c1"></i><i class="cd c2"></i><i class="cd c3"></i><div class="ti"><s>✳</s>Growth</div><div class="rt mono">MONTH <span id="mon">1</span></div></div>
+          <div class="body">
+            <div class="bar2" style="left:36px;top:34px;width:788px"><i id="gbar"></i></div>
+            <div class="mlab mono" style="left:36px">SOWN</div><div class="mlab mono" style="right:36px">READY</div>
+            <svg viewBox="0 0 860 618" id="field3">
+              <rect x="0" y="560" width="860" height="58" fill="url(#gsoil)"/>
+            </svg>
+            <div id="cKern" class="chip" style="left:440px;top:112px"><span class="ic"><svg viewBox="0 0 200 300"><use href="#kern"/></svg></span><span class="num" style="font-size:34px" id="kc">0</span>&nbsp;new kernels</div>
+          </div>
+        </div>
       </div></div>
 
-      <!-- S2 · 4.6–10.9 · germination -->
-      <div id="s2" class="scene clip" data-start="4.6" data-duration="6.3"><div class="cam">
-        <svg id="soil2" class="abs" width="1080" height="1920" viewBox="0 0 1080 1920">
-          <rect x="0" y="900" width="1080" height="1020" fill="#6b4a2e"/>
-          <rect x="0" y="1240" width="1080" height="680" fill="#5c3f27"/>
-          <path d="M0 900 L1080 900" stroke="#2b2016" stroke-width="7"/>
-          <g id="specks2"></g><g id="grass2"></g>
-          <ellipse cx="540" cy="904" rx="70" ry="14" fill="#3e2a19"/>
-          <g id="water2"></g>
-          <g id="root2"><path id="rootInk" d="M540 1135 C530 1230 560 1320 530 1420 C515 1480 530 1530 520 1580 M535 1260 C500 1290 470 1300 440 1340 M548 1360 C590 1390 610 1420 640 1460" fill="none" stroke="#2b2016" stroke-width="20" stroke-linecap="round"/>
-            <path id="rootFill" d="M540 1135 C530 1230 560 1320 530 1420 C515 1480 530 1530 520 1580 M535 1260 C500 1290 470 1300 440 1340 M548 1360 C590 1390 610 1420 640 1460" fill="none" stroke="#f3ead2" stroke-width="10" stroke-linecap="round"/></g>
-          <g id="shoot2"><path id="shootInk" d="M540 990 C548 940 536 860 560 760" fill="none" stroke="#2b2016" stroke-width="22" stroke-linecap="round"/>
-            <path id="shootFill" d="M540 990 C548 940 536 860 560 760" fill="none" stroke="#6f9a44" stroke-width="12" stroke-linecap="round"/>
-            <path id="leaf2" d="M552 820 C600 780 650 790 680 760 C650 830 600 840 552 820 Z" fill="#6f9a44" stroke="#2b2016" stroke-width="5"/></g>
-          <g id="seed2" class="shadow"><path id="sL" d="M540 990 C500 995 486 1040 488 1070 C490 1110 512 1135 540 1135 Z" fill="#d4a23c" stroke="#2b2016" stroke-width="6" stroke-linejoin="round"/>
-            <path id="sR" d="M540 990 C580 995 594 1040 592 1070 C590 1110 568 1135 540 1135 Z" fill="#d4a23c" stroke="#2b2016" stroke-width="6" stroke-linejoin="round"/></g>
-          <g id="dirt2"></g>
-        </svg>
-      </div>
-        <div class="abs stamp">Fig. 02 — <b>Germination</b></div>
-        <div id="lk2a" class="abs lk"><span class="sc w">cool</span><span class="big w">Soil</span></div>
-        <div id="lk2b" class="abs lk"><span class="sc w">within</span><span class="big w">days</span></div>
-        <div id="lk2c" class="abs lk"><span class="big w">Splits open</span></div>
-        <div id="lk2d" class="abs lk"><span class="sc w">root down,</span></div>
-        <div id="lk2e" class="abs lk"><span class="big w">Shoot up</span></div>
-        <div id="lbRoot" class="abs lbl" style="left:620px;top:1180px;background:#efe5cf;padding:6px 14px;border:3px solid #2b2016;border-radius:10px">Root <i>↓</i></div>
-        <div id="lbShoot" class="abs lbl" style="left:700px;top:760px">Shoot <i>↑</i></div>
-      </div>
+      <!-- ============ S4 HARVEST 15.5–20.6 ============ -->
+      <div id="s4" class="scene clip" data-start="15.5" data-duration="5.1"><div class="wrap">
+        <svg class="bignum" data-layout-ignore aria-hidden="true" viewBox="0 0 620 960"><text x="310" y="800" text-anchor="middle">3</text></svg>
+        <div class="hl">Harvest <span class="mk"><i class="bar"></i>it</span></div>
+        <div class="card">
+          <div class="chrome"><i class="cd c1"></i><i class="cd c2"></i><i class="cd c3"></i><div class="ti"><s>✳</s>Combine harvester</div></div>
+          <div class="body">
+            <svg viewBox="0 0 860 618" id="field4">
+              <rect x="0" y="300" width="860" height="40" fill="url(#gsoil)"/>
+              <g id="stalks4"></g>
+              <g id="straw"></g>
+              <g id="comb" transform="translate(900 0)">
+                <path d="M262 168 L318 112" stroke="#c45c36" stroke-width="16" stroke-linecap="round"/>
+                <rect x="70" y="160" width="230" height="112" rx="24" fill="#de7148"/>
+                <rect x="160" y="96" width="104" height="84" rx="16" fill="#c45c36"/>
+                <rect x="176" y="110" width="72" height="50" rx="9" fill="#fbe7dc"/>
+                <rect x="0" y="226" width="96" height="46" rx="12" fill="#b9532f"/>
+                <g id="reel"><circle cx="44" cy="206" r="40" fill="none" stroke="#3a302a" stroke-width="5"/>
+                  <path d="M44 166 V246 M4 206 H84 M16 178 L72 234 M72 178 L16 234" stroke="#3a302a" stroke-width="4"/></g>
+                <g class="wh"><circle cx="232" cy="284" r="44" fill="#2e2724"/><circle cx="232" cy="284" r="15" fill="#e9e2da"/><path d="M232 246 V260 M232 308 V322 M194 284 H208 M256 284 H270" stroke="#5a504a" stroke-width="5"/></g>
+                <g class="wh"><circle cx="112" cy="292" r="30" fill="#2e2724"/><circle cx="112" cy="292" r="10" fill="#e9e2da"/><path d="M112 266 V274 M112 310 V318 M86 292 H94 M130 292 H138" stroke="#5a504a" stroke-width="4"/></g>
+              </g>
+            </svg>
+            <div class="row" id="h1" style="top:372px"><span class="stat"><svg viewBox="0 0 46 46"><circle cx="23" cy="23" r="21" fill="#fbe9df"/><path class="ck" d="M14 23.5 L20.5 30 L32 17" stroke="#de7148" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Cut the stalks</div>
+            <div class="row" id="h2" style="top:446px"><span class="stat"><svg viewBox="0 0 46 46"><circle cx="23" cy="23" r="21" fill="#fbe9df"/><path class="ck" d="M14 23.5 L20.5 30 L32 17" stroke="#de7148" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Beat out the grain</div>
+            <div class="row" id="h3" style="top:520px"><span class="stat"><svg viewBox="0 0 46 46"><circle cx="23" cy="23" r="21" fill="#fbe9df"/><path class="ck" d="M14 23.5 L20.5 30 L32 17" stroke="#de7148" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Blow the straw away</div>
+          </div>
+        </div>
+      </div></div>
 
-      <!-- S3 · 10.9–15.5 · grows tall and golden -->
-      <div id="s3" class="scene clip" data-start="10.9" data-duration="4.7"><div class="cam">
-        <svg id="field3" class="abs" width="1080" height="1920" viewBox="0 0 1080 1920">
-          <rect x="0" y="1480" width="1080" height="1100" fill="#6b4a2e"/>
-          <path d="M0 1480 L1080 1480" stroke="#2b2016" stroke-width="7"/>
-          <g id="side3"></g>
-          <g id="hero3">
-            <path id="stemInk" d="M780 1480 C770 1250 792 1000 780 760" fill="none" stroke="#2b2016" stroke-width="22" stroke-linecap="round"/>
-            <path id="stem3" d="M780 1480 C770 1250 792 1000 780 760" fill="none" stroke="#6f9a44" stroke-width="12" stroke-linecap="round"/>
-            <path class="leaf3" d="M778 1240 C720 1190 670 1200 630 1160 C680 1240 730 1250 778 1240 Z" fill="#6f9a44" stroke="#2b2016" stroke-width="5"/>
-            <path class="leaf3" d="M782 1060 C840 1010 890 1020 930 980 C880 1060 830 1070 782 1060 Z" fill="#6f9a44" stroke="#2b2016" stroke-width="5"/>
-            <g id="head3"></g>
-          </g>
-        </svg>
-      </div>
-        <div class="abs sc lk1"><span class="w">Months</span> <span class="w">later,</span></div>
-        <div class="abs big lk2">Golden</div>
-        <div class="abs sc lk3"><span class="w">dozens of</span></div>
-        <div class="abs big lk4">New kernels</div>
-      </div>
+      <!-- ============ S5 INSIDE 20.6–29.7 ============ -->
+      <div id="s5" class="scene clip" data-start="20.6" data-duration="9.1"><div class="wrap">
+        <svg class="bignum" data-layout-ignore aria-hidden="true" viewBox="0 0 620 960"><text x="310" y="800" text-anchor="middle">4</text></svg>
+        <div class="hl">Look <span class="mk"><i class="bar"></i>inside</span></div>
+        <div class="card">
+          <div class="chrome"><i class="cd c1"></i><i class="cd c2"></i><i class="cd c3"></i><div class="ti"><s>✳</s>One kernel · cross-section</div></div>
+          <div class="body">
+            <svg viewBox="0 0 860 618">
+              <g id="kx">
+                <ellipse id="endo" cx="200" cy="196" rx="102" ry="158" fill="#f8eedb"/>
+                <g id="dotsE" fill="#ead9b8"></g>
+                <ellipse id="bran" cx="200" cy="196" rx="102" ry="158" fill="none" stroke="#b06d34" stroke-width="16"/>
+                <ellipse id="germ" cx="200" cy="316" rx="40" ry="26" fill="#e2ad4c"/>
+              </g>
+              <line id="lk1" x1="300" y1="110" x2="350" y2="110" stroke="#de7148" stroke-width="2.5"/>
+              <line id="lk2" x1="236" y1="316" x2="350" y2="316" stroke="#de7148" stroke-width="2.5"/>
+              <line id="lk3" x1="230" y1="200" x2="350" y2="200" stroke="#de7148" stroke-width="2.5"/>
+              <circle cx="660" cy="180" r="112" fill="none" stroke="#f3ebe3" stroke-width="24"/>
+              <circle id="ring" cx="660" cy="180" r="112" fill="none" stroke="#de7148" stroke-width="24" stroke-linecap="round" transform="rotate(-90 660 180)"/>
+            </svg>
+            <div id="lBran" class="tag" style="left:360px;top:96px">BRAN</div>
+            <div id="lEndo" class="tag" style="left:360px;top:172px;line-height:1.25">ENDO-<br>SPERM</div>
+            <div id="lGerm" class="tag" style="left:360px;top:302px">GERM</div>
+            <div id="ringT" class="abs" style="left:548px;top:122px;width:224px;text-align:center"><div class="num" style="font-size:72px"><span id="pct">0</span>%</div><div class="mono" style="font-size:24px;color:#7b756f;letter-spacing:.06em;margin-top:4px">OF THE SEED</div></div>
+            <div id="cWhite" class="chip" style="left:556px;top:318px;background:#de7148;color:#fff;border-color:#de7148">→ white flour</div>
+            <div class="prow" id="p1" style="top:400px"><span class="nm">Bran</span><span class="bar2"><i style="background:#c49a72"></i></span><span class="pc">14%</span></div>
+            <div class="prow" id="p2" style="top:466px"><span class="nm">Germ</span><span class="bar2"><i style="background:#e2ad4c"></i></span><span class="pc">3%</span></div>
+            <div class="prow" id="p3" style="top:532px"><span class="nm">Endosperm</span><span class="bar2"><i></i></span><span class="pc" style="color:#de7148">83%</span></div>
+          </div>
+        </div>
+      </div></div>
 
-      <!-- S4 · 15.5–20.6 · combine harvester -->
-      <div id="s4" class="scene clip" data-start="15.5" data-duration="5.1"><div class="cam">
-        <svg id="farm4" class="abs" width="1080" height="1920" viewBox="0 0 1080 1920">
-          <rect x="0" y="1180" width="1080" height="740" fill="#6b4a2e"/>
-          <path d="M0 1180 L1080 1180" stroke="#2b2016" stroke-width="7"/>
-          <g id="stalks4"></g>
-          <g id="straw4"></g>
-          <g id="combine">
-            <g id="reel"><circle cx="20" cy="-170" r="74" fill="none" stroke="#2b2016" stroke-width="7"/><g stroke="#2b2016" stroke-width="7"><line x1="20" y1="-244" x2="20" y2="-96"/><line x1="-54" y1="-170" x2="94" y2="-170"/><line x1="-32" y1="-222" x2="72" y2="-118"/><line x1="-32" y1="-118" x2="72" y2="-222"/></g><circle cx="20" cy="-170" r="12" fill="#2b2016"/></g>
-            <path d="M-70 -110 L130 -110 L150 -60 L-70 -60 Z" fill="#a8741f" stroke="#2b2016" stroke-width="7" stroke-linejoin="round"/>
-            <path d="M110 -110 L200 -250 L250 -250 L170 -90 Z" fill="#245536" stroke="#2b2016" stroke-width="7" stroke-linejoin="round"/>
-            <rect x="180" y="-340" width="430" height="240" rx="20" fill="#2f6b3f" stroke="#2b2016" stroke-width="7"/>
-            <rect x="300" y="-450" width="240" height="120" rx="14" fill="#e6d8bb" stroke="#2b2016" stroke-width="7"/>
-            <clipPath id="tankClip"><rect x="310" y="-440" width="220" height="100" rx="8"/></clipPath>
-            <g id="tankK" clip-path="url(#tankClip)"></g>
-            <rect x="190" y="-500" width="140" height="170" rx="16" fill="#2f6b3f" stroke="#2b2016" stroke-width="7"/>
-            <rect x="206" y="-484" width="108" height="96" rx="8" fill="#e8efe2" stroke="#2b2016" stroke-width="5"/>
-            <path d="M540 -420 L660 -500" stroke="#2b2016" stroke-width="26" stroke-linecap="round"/><path d="M540 -420 L660 -500" stroke="#a8741f" stroke-width="14" stroke-linecap="round"/>
-            <rect x="600" y="-250" width="60" height="90" rx="8" fill="#245536" stroke="#2b2016" stroke-width="7"/>
-            <g id="whF"><circle cx="270" cy="-62" r="62" fill="#3a2e22" stroke="#2b2016" stroke-width="7"/><circle cx="270" cy="-62" r="22" fill="#d4a23c" stroke="#2b2016" stroke-width="5"/><line x1="270" y1="-118" x2="270" y2="-84" stroke="#d4a23c" stroke-width="6"/></g>
-            <g id="whR"><circle cx="510" cy="-84" r="84" fill="#3a2e22" stroke="#2b2016" stroke-width="7"/><circle cx="510" cy="-84" r="28" fill="#d4a23c" stroke="#2b2016" stroke-width="5"/><line x1="510" y1="-160" x2="510" y2="-112" stroke="#d4a23c" stroke-width="6"/></g>
-          </g>
-        </svg>
-      </div>
-        <div class="abs stamp">Fig. 04 — <b>The harvest</b></div>
-        <div class="abs big verbs"><span id="v4a">Cuts</span><span id="v4b">Beats</span><span id="v4c">Blows</span></div>
-        <div id="lbGrain" class="abs lbl" style="left:140px;top:1250px">Grain <i>→ tank</i></div>
-      </div>
+      <!-- ============ S6 CLEAN & REST 29.7–37.2 ============ -->
+      <div id="s6" class="scene clip" data-start="29.7" data-duration="7.5"><div class="wrap">
+        <svg class="bignum" data-layout-ignore aria-hidden="true" viewBox="0 0 620 960"><text x="310" y="800" text-anchor="middle">5</text></svg>
+        <div class="hl">Clean <span class="mk"><i class="bar"></i>&amp; rest</span></div>
+        <div class="card">
+          <div class="chrome"><i class="cd c1"></i><i class="cd c2"></i><i class="cd c3"></i><div class="ti"><s>✳</s>Mill · Intake</div></div>
+          <div class="body">
+            <div class="row" id="m1" style="top:30px"><span class="stat"><svg viewBox="0 0 46 46"><circle cx="23" cy="23" r="21" fill="#fbe9df"/><path class="ck" d="M14 23.5 L20.5 30 L32 17" stroke="#de7148" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Clean the grain</div>
+            <div class="row" id="m2" style="top:112px;left:102px;width:420px;color:#8d867f"><span class="tx">Stones<i class="strike"></i></span></div>
+            <div class="row" id="m3" style="top:180px;left:102px;width:420px;color:#8d867f"><span class="tx">Dust<i class="strike"></i></span></div>
+            <div class="row" id="m4" style="top:278px"><span class="stat"><svg viewBox="0 0 46 46"><circle cx="23" cy="23" r="21" fill="#e6f0f5"/><path d="M23 11c4 5 8 9.5 8 14a8 8 0 0 1-16 0c0-4.5 4-9 8-14z" fill="#8fb7cf"/></svg></span>Rest with water</div>
+            <div class="bar2" id="m4b" style="left:102px;top:362px;width:400px"><i style="background:#8fb7cf"></i></div>
+            <div class="row" id="m5" style="top:414px"><span class="stat"><svg viewBox="0 0 46 46"><circle cx="23" cy="23" r="21" fill="#fbe9df"/><path class="ck" d="M14 23.5 L20.5 30 L32 17" stroke="#de7148" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Bran turns tough</div>
+            <div class="row" id="m6" style="top:500px"><span class="stat"><svg viewBox="0 0 46 46"><circle cx="23" cy="23" r="21" fill="#fbe9df"/><path class="ck" d="M14 23.5 L20.5 30 L32 17" stroke="#de7148" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Peels away clean</div>
+            <svg viewBox="0 0 860 618">
+              <ellipse id="pk" cx="690" cy="210" rx="88" ry="138" fill="#f8eedb"/>
+              <path id="brL" d="M690 72 A88 138 0 0 0 690 348" fill="none" stroke="#b06d34" stroke-width="18" stroke-linecap="round"/>
+              <path id="brR" d="M690 72 A88 138 0 0 1 690 348" fill="none" stroke="#b06d34" stroke-width="18" stroke-linecap="round"/>
+              <g id="m6drop" fill="#8fb7cf"><path transform="translate(690 40)" d="M0 -22 C 10 -7 14 2 14 10 A14 14 0 0 1 -14 10 C -14 2 -10 -7 0 -22Z"/></g>
+              <g id="peb" fill="#a89a8c"><ellipse cx="620" cy="440" rx="16" ry="11"/><ellipse cx="660" cy="452" rx="11" ry="8"/><circle cx="740" cy="446" r="7"/><circle cx="770" cy="436" r="4"/><circle cx="716" cy="430" r="3"/></g>
+            </svg>
+          </div>
+        </div>
+      </div></div>
 
-      <!-- S6 · 29.7–37.2 · clean, temper, peel -->
-      <div id="s6" class="scene clip" data-start="29.7" data-duration="7.5"><div class="cam">
-        <svg id="mill6" class="abs" width="1080" height="1920" viewBox="0 0 1080 1920">
-          <defs><pattern id="mesh6" width="18" height="18" patternUnits="userSpaceOnUse"><path d="M0 0 L18 18 M18 0 L0 18" stroke="#2b2016" stroke-width="2"/></pattern></defs>
-          <g id="partA">
-            <path d="M770 560 L770 430 L900 430" fill="none" stroke="#2b2016" stroke-width="44" stroke-linejoin="round"/>
-            <path d="M770 560 L770 430 L900 430" fill="none" stroke="#e6d8bb" stroke-width="30" stroke-linejoin="round"/>
-            <path d="M700 560 L840 560 L800 610 L740 610 Z" fill="#e6d8bb" stroke="#2b2016" stroke-width="6" stroke-linejoin="round"/>
-            <g id="sieve6"><path d="M170 700 L910 790 L910 830 L170 740 Z" fill="#efe5cf" stroke="#2b2016" stroke-width="7" stroke-linejoin="round"/><path d="M190 712 L890 797 L890 818 L190 733 Z" fill="url(#mesh6)" opacity=".5"/></g>
-            <path d="M260 940 L460 940 L440 1060 L280 1060 Z" fill="#e6d8bb" stroke="#2b2016" stroke-width="6" stroke-linejoin="round"/>
-            <g id="flow6"></g>
-          </g>
-          <g id="partB">
-            <rect x="330" y="600" width="420" height="540" rx="40" fill="#e6d8bb" stroke="#2b2016" stroke-width="8"/>
-            <g id="tank6"></g>
-            <rect id="water6" x="340" y="1130" width="400" height="0" fill="#9fc3cf" opacity=".45"/>
-            <path d="M540 470 L540 560 L600 560" fill="none" stroke="#2b2016" stroke-width="30" stroke-linecap="round"/><path d="M540 470 L540 560 L600 560" fill="none" stroke="#b9c4c6" stroke-width="16" stroke-linecap="round"/>
-            <g id="drops6"></g>
-            <g id="clock6"><circle cx="840" cy="760" r="74" fill="#fbf8f0" stroke="#2b2016" stroke-width="7"/><line x1="840" y1="760" x2="840" y2="706" stroke="#2b2016" stroke-width="7" stroke-linecap="round"/><line id="hand6" x1="840" y1="760" x2="884" y2="760" stroke="#2f6b3f" stroke-width="7" stroke-linecap="round"/><circle cx="840" cy="760" r="8" fill="#2b2016"/></g>
-          </g>
-          <g id="partC">
-            <ellipse cx="540" cy="860" rx="150" ry="228" fill="#f6ecd3" stroke="#2b2016" stroke-width="6"/>
-            <path d="M470 1030 C450 1000 465 975 495 975 C525 977 535 1000 525 1028 C513 1056 490 1056 470 1030 Z" fill="#c9a04a" stroke="#2b2016" stroke-width="5"/>
-            <path id="brL" d="M540 600 A180 260 0 0 0 540 1120 L540 1088 A150 228 0 0 1 540 632 Z" fill="#8a5a2b" stroke="#2b2016" stroke-width="7" stroke-linejoin="round"/>
-            <path id="brR" d="M540 600 A180 260 0 0 1 540 1120 L540 1088 A150 228 0 0 0 540 632 Z" fill="#8a5a2b" stroke="#2b2016" stroke-width="7" stroke-linejoin="round"/>
-          </g>
-        </svg>
-      </div>
-        <div class="abs stamp">Fig. 06 — <b>At the mill</b></div>
-        <div class="abs big verbs"><span id="v6a">Clean</span><span id="v6b">Rest</span><span id="v6c">Peel</span></div>
-        <div id="lbStones" class="abs lbl" style="left:270px;top:1080px">Stones</div>
-        <div id="lbDust" class="abs lbl" style="left:560px;top:520px">Dust</div>
-        <div id="lbHours" class="abs lbl" style="left:770px;top:852px">6–24 <i>h</i></div>
-        <div id="lbWater" class="abs lbl" style="left:140px;top:1180px">+ a little <i>water</i></div>
-        <div id="lbTough" class="abs lbl" style="left:140px;top:1180px">Bran <i>turns tough</i></div>
-      </div>
+      <!-- ============ S7 ROLL & SIFT 37.2–45.6 ============ -->
+      <div id="s7" class="scene clip" data-start="37.2" data-duration="8.4"><div class="wrap">
+        <svg class="bignum" data-layout-ignore aria-hidden="true" viewBox="0 0 620 960"><text x="310" y="800" text-anchor="middle">6</text></svg>
+        <div class="hl">Roll <span class="mk"><i class="bar"></i>&amp; sift</span></div>
+        <div class="card">
+          <div class="chrome"><i class="cd c1"></i><i class="cd c2"></i><i class="cd c3"></i><div class="ti"><s>✳</s>Roller mill</div><div class="rt mono">PASS <span id="pass">1</span></div></div>
+          <div class="body">
+            <div id="tabs"><i class="act"></i><span id="tb1" style="left:4px;color:#1d1a17">Crack</span><span id="tb2" style="left:263px">Sift</span><span id="tb3" style="left:522px">Grind</span></div>
+            <svg viewBox="0 0 860 618">
+              <g id="phA">
+                <g id="rA1"><circle cx="330" cy="360" r="96" fill="#efe8e0" stroke="#c9bdb0" stroke-width="3"/><circle cx="330" cy="360" r="86" fill="none" stroke="#d3c6b8" stroke-width="16" stroke-dasharray="9 8"/><circle cx="330" cy="360" r="16" fill="#c9bdb0"/></g>
+                <g id="rA2"><circle cx="530" cy="360" r="96" fill="#efe8e0" stroke="#c9bdb0" stroke-width="3"/><circle cx="530" cy="360" r="86" fill="none" stroke="#d3c6b8" stroke-width="16" stroke-dasharray="9 8"/><circle cx="530" cy="360" r="16" fill="#c9bdb0"/></g>
+                <g id="kA"><use href="#kern" x="406" y="130" width="48" height="72"/></g>
+                <g id="frags"></g>
+              </g>
+              <g id="phB" opacity="0">
+                <g id="sieve"><rect x="170" y="250" width="520" height="130" rx="20" fill="#faf6f1" stroke="#c9bdb0" stroke-width="6"/>
+                  <g stroke="#e1d7cc" stroke-width="3" id="mesh"></g>
+                  <g id="flakes" fill="#a8672f"></g></g>
+                <g id="dust" fill="#e8dccb"></g>
+              </g>
+              <g id="phC" opacity="0">
+                <g id="rC1"><circle cx="330" cy="330" r="96" fill="#f4eee8" stroke="#c9bdb0" stroke-width="3"/><circle cx="330" cy="330" r="16" fill="#c9bdb0"/><path d="M330 250 A80 80 0 0 1 400 290" stroke="#fff" stroke-width="10" fill="none" stroke-linecap="round"/></g>
+                <g id="rC2"><circle cx="530" cy="330" r="96" fill="#f4eee8" stroke="#c9bdb0" stroke-width="3"/><circle cx="530" cy="330" r="16" fill="#c9bdb0"/><path d="M530 250 A80 80 0 0 1 600 290" stroke="#fff" stroke-width="10" fill="none" stroke-linecap="round"/></g>
+                <g id="fine" fill="#e9dcc6"></g>
+              </g>
+            </svg>
+            <div id="fin" class="abs" style="left:36px;top:536px;width:788px;height:60px">
+              <div class="mono" style="position:absolute;left:0;top:14px;font-size:26px;letter-spacing:.12em;color:#7b756f">FINENESS</div>
+              <div id="segs" style="position:absolute;left:200px;top:16px;width:588px;height:26px;display:flex;gap:10px"></div>
+            </div>
+          </div>
+        </div>
+      </div></div>
 
-      <!-- S8 · 45.6–51.3 · two flours -->
-      <div id="s8" class="scene clip" data-start="45.6" data-duration="5.7"><div class="cam">
-        <svg id="sacks8" class="abs" width="1080" height="1920" viewBox="0 0 1080 1920">
-          <g id="sackA"><path d="M160 720 Q150 960 170 1160 Q320 1190 470 1160 Q490 960 480 720 Q320 700 160 720 Z" fill="#f4ecda" stroke="#2b2016" stroke-width="8" stroke-linejoin="round"/>
-            <path d="M175 760 Q320 742 465 760" fill="none" stroke="#2b2016" stroke-width="4" stroke-dasharray="12 9"/>
-            <path d="M190 722 Q230 690 260 718 Q300 688 330 716 Q370 688 400 716 Q430 690 455 722" fill="none" stroke="#2b2016" stroke-width="6"/></g>
-          <g id="sackB"><path d="M580 720 Q570 960 590 1160 Q740 1190 890 1160 Q910 960 900 720 Q740 700 580 720 Z" fill="#eadcbc" stroke="#2b2016" stroke-width="8" stroke-linejoin="round"/>
-            <path d="M595 760 Q740 742 885 760" fill="none" stroke="#2b2016" stroke-width="4" stroke-dasharray="12 9"/>
-            <path d="M610 722 Q650 690 680 718 Q720 688 750 716 Q790 688 820 716 Q850 690 875 722" fill="none" stroke="#2b2016" stroke-width="6"/></g>
-          <ellipse id="icEndoA" cx="320" cy="520" rx="44" ry="62" fill="#f6ecd3" stroke="#2b2016" stroke-width="6"/>
-          <path id="icBran" d="M690 470 A60 80 0 0 0 690 630 L690 612 A44 62 0 0 1 690 488 Z" fill="#8a5a2b" stroke="#2b2016" stroke-width="5"/>
-          <path id="icGerm" d="M780 600 C766 584 772 566 790 566 C808 567 814 584 806 600 C798 616 788 614 780 600 Z" fill="#c9a04a" stroke="#2b2016" stroke-width="5"/>
-          <ellipse id="icEndoB" cx="740" cy="540" rx="40" ry="58" fill="#f6ecd3" stroke="#2b2016" stroke-width="5"/>
-        </svg>
-      </div>
-        <div id="lk8a" class="abs lk"><span class="sc w">keep only the</span></div>
-        <div id="lk8b" class="abs lk" style="top:470px"><span class="big w" style="font-size:150px">Endosperm</span></div>
-        <div id="lk8c" class="abs lk"><span class="sc w">keep all</span></div>
-        <div id="lk8d" class="abs lk" style="top:470px"><span class="big w" style="font-size:150px">Three parts</span></div>
-        <div id="slA" class="abs big sackLbl" style="left:160px;top:880px">White<br/>flour</div>
-        <div id="slB" class="abs big sackLbl" style="left:580px;top:880px;color:var(--green)">Whole<br/>wheat</div>
-      </div>
+      <!-- ============ S8 TWO FLOURS 45.6–51.3 ============ -->
+      <div id="s8" class="scene clip" data-start="45.6" data-duration="5.7"><div class="wrap">
+        <svg class="bignum" data-layout-ignore aria-hidden="true" viewBox="0 0 620 960"><text x="310" y="800" text-anchor="middle">7</text></svg>
+        <div class="hl">Pick your <span class="mk"><i class="bar"></i>flour</span></div>
+        <div id="oA" class="oc" style="left:110px">
+          <div class="hd"><span class="tag" style="position:static">OPTION A</span></div>
+          <svg class="kx" viewBox="0 0 200 270"><ellipse cx="100" cy="135" rx="82" ry="122" fill="#fbdcc9"/><ellipse class="xbA" cx="100" cy="135" rx="82" ry="122" fill="none" stroke="#b06d34" stroke-width="13"/><ellipse class="xgA" cx="100" cy="226" rx="30" ry="20" fill="#e2ad4c"/></svg>
+          <div class="tt">White flour</div><div class="sub">Endosperm only</div>
+          <svg class="pile" viewBox="0 0 220 70"><path d="M10 66 C 40 10 180 10 210 66Z" fill="#fbf8f2" stroke="#ece4da" stroke-width="3"/></svg>
+        </div>
+        <div id="oB" class="oc" style="left:560px">
+          <div class="hd"><span class="tag" style="position:static">OPTION B</span></div>
+          <svg class="kx" viewBox="0 0 200 270"><ellipse cx="100" cy="135" rx="82" ry="122" fill="#f8eedb" stroke="#b06d34" stroke-width="13"/><ellipse cx="100" cy="226" rx="30" ry="20" fill="#e2ad4c"/></svg>
+          <div class="tt">Whole wheat</div><div class="sub">All three parts</div>
+          <svg class="pile" viewBox="0 0 220 70"><path d="M10 66 C 40 10 180 10 210 66Z" fill="#d9b98f"/><g fill="#a8672f"><circle cx="80" cy="46" r="3"/><circle cx="120" cy="38" r="3"/><circle cx="150" cy="54" r="3"/><circle cx="100" cy="58" r="2.5"/></g></svg>
+        </div>
+        <div id="vs" class="abs">VS</div>
+      </div></div>
 
-      <!-- S9 · 51.3–56.2 · the numbers -->
-      <div id="s9" class="scene clip" data-start="51.3" data-duration="5.1"><div class="cam">
-        <svg id="basket9" class="abs" width="1080" height="1920" viewBox="0 0 1080 1920">
-          <g id="pour9"></g>
-          <g id="bsk"><path d="M330 680 L750 680 L700 960 L380 960 Z" fill="#c98a3e" stroke="#2b2016" stroke-width="8" stroke-linejoin="round"/>
-            <g stroke="#2b2016" stroke-width="4" opacity=".55"><path d="M340 740 L740 740"/><path d="M350 800 L730 800"/><path d="M362 860 L718 860"/><path d="M372 920 L708 920"/><path d="M430 680 L440 960"/><path d="M540 680 L540 960"/><path d="M650 680 L640 960"/></g>
-            <ellipse cx="540" cy="680" rx="214" ry="36" fill="#a8741f" stroke="#2b2016" stroke-width="8"/>
-            <ellipse id="mound9" cx="540" cy="672" rx="180" ry="26" fill="#d4a23c" stroke="#2b2016" stroke-width="5"/></g>
-        </svg>
-      </div>
-        <div class="abs big n1">One bushel</div>
-        <div id="cnt" class="abs big">≈<span id="cntN">0</span></div>
-        <div id="cntNote" class="abs sc">kernels</div>
-        <div class="abs sc n2">makes around</div>
-        <div id="lb42" class="abs big"><span id="n42">0</span> lb</div>
-        <div class="abs sc n3">of white flour</div>
-      </div>
+      <!-- vs badge lives in s8 wrap, after both cards -->
+      <!-- ============ S9 NUMBERS 51.3–56.4 ============ -->
+      <div id="s9" class="scene clip" data-start="51.3" data-duration="5.1"><div class="wrap">
+        <svg class="bignum" data-layout-ignore aria-hidden="true" viewBox="0 0 620 960"><text x="310" y="800" text-anchor="middle">8</text></svg>
+        <div class="hl">By the <span class="mk"><i class="bar"></i>numbers</span></div>
+        <div class="card">
+          <div class="chrome"><i class="cd c1"></i><i class="cd c2"></i><i class="cd c3"></i><div class="ti"><s>✳</s>One bushel of wheat</div></div>
+          <div class="body">
+            <div id="n1" class="abs" style="left:44px;top:34px;display:flex;align-items:baseline;gap:20px"><span class="num" style="font-size:150px">1</span><span style="font-size:48px;font-weight:700;color:#8d867f;letter-spacing:-.03em">bushel</span></div>
+            <div id="n2" class="abs" style="left:44px;top:214px;display:flex;align-items:baseline;gap:18px"><span class="num" style="font-size:104px">≈<span id="mil">0</span></span><span style="font-size:40px;font-weight:700;color:#8d867f;letter-spacing:-.03em">kernels</span></div>
+            <div class="abs" id="ndiv" style="left:44px;top:368px;width:772px;height:2px;background:#efe8e1"></div>
+            <svg viewBox="0 0 860 618">
+              <g id="n3r"><circle cx="134" cy="494" r="76" fill="none" stroke="#f3ebe3" stroke-width="18"/>
+              <circle id="ring2" cx="134" cy="494" r="76" fill="none" stroke="#de7148" stroke-width="18" stroke-linecap="round" transform="rotate(-90 134 494)"/></g>
+            </svg>
+            <div id="n3t" class="abs" style="left:58px;top:460px;width:152px;text-align:center"><span class="num" style="font-size:66px" id="lb">0</span></div>
+            <div id="n3a" class="abs" style="left:250px;top:418px"><div class="num" style="font-size:62px">pounds</div><div style="font-size:40px;font-weight:700;letter-spacing:-.03em;margin-top:10px;position:relative;isolation:isolate;display:inline-block">of white flour<i class="bar" style="position:absolute;left:-4px;right:-6px;bottom:2px;height:18px;background:#f6d2bf;z-index:-1;transform-origin:0 50%"></i></div></div>
+          </div>
+        </div>
+      </div></div>
 
-      <!-- S10 · 56.2–62.6 · kitchen + CTA -->
-      <div id="s10" class="scene clip" data-start="56.4" data-duration="6.2"><div class="cam">
-        <svg id="kit10" class="abs" width="1080" height="1920" viewBox="0 0 1080 1920">
-          <rect x="0" y="820" width="1080" height="1100" fill="#b98a5a"/>
-          <g stroke="#8f6439" stroke-width="5" opacity=".6"><path d="M0 880 C300 870 700 900 1080 878"/><path d="M0 1010 C400 1000 680 1030 1080 1004"/><path d="M0 1400 C300 1390 700 1420 1080 1398"/></g>
-          <path d="M0 820 L1080 820" stroke="#2b2016" stroke-width="7"/>
-          <g id="steam10" fill="none" stroke="#2b2016" stroke-width="5" stroke-linecap="round" opacity=".5"><path id="st1" d="M470 700 C450 670 490 640 470 610"/><path id="st2" d="M540 690 C520 660 560 630 540 600"/><path id="st3" d="M610 700 C590 670 630 640 610 610"/></g>
-          <ellipse cx="540" cy="790" rx="300" ry="66" fill="#2f2a26" stroke="#2b2016" stroke-width="7"/>
-          <path d="M836 776 L990 740" stroke="#2b2016" stroke-width="26" stroke-linecap="round"/>
-          <g id="roti10"><ellipse cx="540" cy="770" rx="214" ry="50" fill="#e9cf95" stroke="#2b2016" stroke-width="6"/>
-            <g fill="#8a5a2b" opacity=".7"><ellipse cx="470" cy="760" rx="22" ry="7"/><ellipse cx="600" cy="776" rx="18" ry="6"/><ellipse cx="540" cy="752" rx="12" ry="4"/><ellipse cx="650" cy="758" rx="10" ry="4"/></g></g>
-          <g id="seed10"><path d="M0 -36 C24 -30 28 -8 26 12 C24 30 12 38 0 38 C-12 38 -24 30 -26 12 C-28 -8 -24 -30 0 -36 Z" fill="#d4a23c" stroke="#2b2016" stroke-width="5"/></g>
-          <path id="trail10" d="M200 640 C260 500 420 480 540 740" fill="none" stroke="#2b2016" stroke-width="4" stroke-dasharray="10 10" opacity=".5"/>
-        </svg>
-      </div>
-        <div class="abs sc k1">from one tiny seed</div>
-        <div class="abs big k2">to your kitchen.</div>
-        <div id="cta" class="abs"><span class="pill">Follow</span></div>
-        <div id="ctaNote" class="abs sc">for how everyday things are made</div>
-      </div>
+      <!-- ============ S10 FINALE + CTA 56.4–62.6 ============ -->
+      <div id="s10" class="scene clip" data-start="56.2" data-duration="6.4"><div class="wrap">
+        <div class="l1 serif">From one tiny seed</div>
+        <div class="l2">to your</div>
+        <div class="l3"><span class="mk"><i class="bar"></i>kitchen</span><em>.</em></div>
+        <div id="follow" class="abs"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" stroke="#fff" stroke-width="3.2" stroke-linecap="round"/></svg>Follow</div>
+        <div id="fpill" class="abs">for how everyday things are made</div>
+      </div></div>
 
+      <!-- persistent step furniture + captions (above scenes) -->
+      <div id="pill" class="abs mono"><i class="dot"></i>STEP <span class="ns"><b>01</b><b>02</b><b>03</b><b>04</b><b>05</b><b>06</b><b>07</b><b>08</b></span> / 08</div>
+      <div id="dots" class="abs"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      <div id="caps" class="abs"></div>
     </div>
+
     <script>
       window.__timelines = window.__timelines || {};
       const tl = gsap.timeline({ paused: true });
-      let seed = 11; const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
-      const pop = (sel, t, d = 0.32) => tl.fromTo(sel, { opacity: 0, scale: 0.6, y: 20 }, { opacity: 1, scale: 1, y: 0, duration: d, ease: "back.out(1.8)" }, t);
-      const word = (sel, t, from = { y: 14 }) => tl.fromTo(sel, { opacity: 0, filter: "blur(10px)", ...from }, { opacity: 1, filter: "blur(0px)", y: 0, x: 0, scale: 1, duration: 0.18, ease: "expo.out" }, t);
-      const out = (sel, t, d = 0.16) => tl.to(sel, { opacity: 0, y: -18, filter: "blur(8px)", duration: d, ease: "power2.in" }, t);
-      const draw = (sel, t, d = 0.35) => { tl.fromTo(sel, { strokeDasharray: 600, strokeDashoffset: 600 }, { strokeDashoffset: 0, duration: d, ease: "power2.inOut" }, t); };
-
-      /* ---------- S1 ---------- */
-      gsap.set(["#s1 .starts", "#s1 .tiny .w", "#seed1", "#s1 .seedWord", "#i1", "#i2", "#i3"], { opacity: 0 });
-      tl.fromTo("#s1 .cam", { scale: 1.06 }, { scale: 1, duration: 4.6, ease: "power1.out" }, 0);
-      word("#s1 .every", 0.0);
-      pop("#i1", 0.26); pop("#i2", 1.08); pop("#i3", 1.94);
-      out("#s1 .every", 2.62, 0.12);
-      word("#s1 .starts", 2.74);
-      tl.to("#i1", { x: 290, y: 80, scale: 0, rotation: 40, duration: 0.5, ease: "power3.in" }, 2.8);
-      tl.to("#i3", { x: -290, y: 80, scale: 0, rotation: -40, duration: 0.5, ease: "power3.in" }, 2.85);
-      tl.to("#i2", { y: 80, scale: 0, duration: 0.5, ease: "power3.in" }, 2.9);
-      tl.fromTo("#seed1", { opacity: 0, scale: 0.1, rotation: -30 }, { opacity: 1, scale: 1, rotation: 8, duration: 0.55, ease: "back.out(2.2)" }, 3.26);
-      tl.to("#seed1", { rotation: 0, y: -10, duration: 0.8, ease: "sine.inOut" }, 3.82);
-      word("#s1 .tiny .w:nth-of-type(1)", 3.26); word("#s1 .tiny .w:nth-of-type(2)", 3.48);
-      tl.fromTo("#s1 .seedWord", { opacity: 0, scale: 1.3, filter: "blur(16px)" }, { opacity: 1, scale: 1, filter: "blur(0px)", duration: 0.2, ease: "expo.out" }, 3.86);
-
-      /* ---------- S5 ---------- */
-      gsap.set(["#s5 .stamp", "#k5", "#ldBran", "#ldGerm", "#dotBran", "#dotGerm", "#lbBran", "#lbGerm", "#lbEndo", "#pct", "#pctNote"], { opacity: 0 });
-      tl.fromTo("#s5 .cam", { scale: 1 }, { scale: 1.04, duration: 9.1, ease: "none" }, 20.6);
-      tl.fromTo("#k5", { opacity: 0, scale: 0.18, rotation: -25 }, { opacity: 1, scale: 1, rotation: 0, duration: 0.7, ease: "expo.out" }, 20.66);
-      word("#s5 .stamp", 20.92);
-      tl.fromTo("#cutRect", { attr: { width: 0 } }, { attr: { width: 480 }, duration: 0.45, ease: "power3.inOut" }, 21.72);
-      tl.to("#kWhole", { opacity: 0, duration: 0.01 }, 22.2);
-      tl.set(["#ldBran", "#dotBran"], { opacity: 1 }, 23.1); draw("#ldBran", 23.1, 0.3); pop("#dotBran", 23.1, 0.2);
-      word("#lbBran", 23.16, { x: -20 });
-      tl.fromTo("#bran", { attr: { fill: "#8a5a2b" } }, { attr: { fill: "#b07636" }, duration: 0.2, yoyo: true, repeat: 1 }, 23.16);
-      tl.set(["#ldGerm", "#dotGerm"], { opacity: 1 }, 24.28); draw("#ldGerm", 24.28, 0.3); pop("#dotGerm", 24.28, 0.2);
-      word("#lbGerm", 24.34, { x: -20 });
-      tl.fromTo("#germ", { scale: 1, transformOrigin: "180px 580px" }, { scale: 1.25, duration: 0.18, yoyo: true, repeat: 1, ease: "power2.out" }, 24.34);
-      tl.to(["#lbBran", "#lbGerm", "#ldBran", "#ldGerm", "#dotBran", "#dotGerm"], { opacity: 0.35, duration: 0.3 }, 25.1);
-      tl.fromTo("#endo", { attr: { fill: "#f6ecd3" } }, { attr: { fill: "#fffaf0" }, duration: 0.3 }, 25.24);
-      word("#lbEndo", 25.24);
-      const pctObj = { v: 0 };
-      tl.set("#pct", { opacity: 1 }, 26.0);
-      tl.fromTo("#pct", { scale: 1.3, filter: "blur(14px)" }, { scale: 1, filter: "blur(0px)", duration: 0.22, ease: "expo.out" }, 26.0);
-      tl.to(pctObj, { v: 83, duration: 0.8, ease: "power2.out", onUpdate: () => { document.getElementById("pctN").textContent = Math.round(pctObj.v); } }, 26.0);
-      word("#pctNote", 28.54);
-
-      /* ---------- S7 ---------- */
-      gsap.set(["#s7 .stamp", "#vCrack", "#vSift", "#vGrind", "#lb7a", "#lb7b", "#lb7c", "#rsL", "#rsR", "#pile"], { opacity: 0 });
-      tl.fromTo("#s7 .cam", { scale: 1.0 }, { scale: 1.025, duration: 8.4, ease: "none" }, 37.2);
-      word("#s7 .stamp", 37.24);
-      tl.fromTo("#vCrack", { opacity: 0, scale: 1.3, filter: "blur(14px)" }, { opacity: 1, scale: 1, filter: "blur(0px)", duration: 0.2, ease: "expo.out" }, 38.2);
-      out("#vCrack", 39.9, 0.1);
-      tl.fromTo("#vSift", { opacity: 0, scale: 1.3, filter: "blur(14px)" }, { opacity: 1, scale: 1, filter: "blur(0px)", duration: 0.2, ease: "expo.out" }, 40.0);
-      out("#vSift", 42.3, 0.1);
-      tl.fromTo("#vGrind", { opacity: 0, scale: 1.3, filter: "blur(14px)" }, { opacity: 1, scale: 1, filter: "blur(0px)", duration: 0.2, ease: "expo.out" }, 42.48);
-      word("#lb7a", 37.32, { x: 20 });
-      tl.fromTo("#rbL", { rotation: 0, svgOrigin: "362 700" }, { rotation: 900, svgOrigin: "362 700", duration: 8.4, ease: "none" }, 37.2);
-      tl.fromTo("#rbR", { rotation: 0, svgOrigin: "538 700" }, { rotation: -900, svgOrigin: "538 700", duration: 8.4, ease: "none" }, 37.2);
-      // grains fall from hopper into the nip, then cracked bits fall to the sifter
+      const $ = (s) => document.querySelector(s);
+      const $$ = (s) => Array.from(document.querySelectorAll(s));
       const NS = "http://www.w3.org/2000/svg";
-      const gIn = document.getElementById("grainsIn"), gBits = document.getElementById("bits"), gFl = document.getElementById("flakes"), gDust = document.getElementById("dust");
-      for (let i = 0; i < 12; i++) {
-        const t0 = 37.3 + i * 0.22, x = 430 + rnd() * 40;
-        const e = document.createElementNS(NS, "ellipse"); e.setAttribute("cx", x); e.setAttribute("cy", 600); e.setAttribute("rx", 11); e.setAttribute("ry", 16); e.setAttribute("fill", "#d4a23c"); e.setAttribute("stroke", "#2b2016"); e.setAttribute("stroke-width", 3); gIn.appendChild(e);
-        tl.fromTo(e, { opacity: 0, y: -10 }, { opacity: 1, y: 90, duration: 0.42, ease: "power2.in" }, t0);
-        tl.to(e, { opacity: 0, duration: 0.02 }, t0 + 0.42);
-        for (let j = 0; j < 3; j++) {
-          const b = document.createElementNS(NS, "path"); const bx = 450 + (rnd() - 0.5) * 30;
-          const bran = j === 0;
-          b.setAttribute("d", bran ? `M${bx} 790 l14 -4 l-4 12 z` : `M${bx} 790 l8 -6 l6 8 l-9 5 z`);
-          b.setAttribute("fill", bran ? "#8a5a2b" : "#f6ecd3"); b.setAttribute("stroke", "#2b2016"); b.setAttribute("stroke-width", 2); gBits.appendChild(b);
-          tl.fromTo(b, { opacity: 0, x: 0, y: 0, rotation: 0 }, { opacity: 1, x: (rnd() - 0.5) * 90, y: 78, rotation: (rnd() - 0.5) * 200, duration: 0.5, ease: "power1.in" }, t0 + 0.44);
-          tl.to(b, { opacity: 0, duration: 0.05 }, t0 + 0.94);
+      const mk = (tag, attrs, parent, ns = NS) => { const e = ns ? document.createElementNS(ns, tag) : document.createElement(tag); for (const k in attrs) e.setAttribute(k, attrs[k]); parent.appendChild(e); return e; };
+      let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+
+      const pop = (s, t, d = 0.45) => tl.fromTo(s, { opacity: 0, scale: 0.86, y: 18 }, { opacity: 1, scale: 1, y: 0, duration: d, ease: "back.out(1.8)" }, t);
+      const fade = (s, t, d = 0.3) => tl.fromTo(s, { opacity: 0 }, { opacity: 1, duration: d, ease: "power2.out" }, t);
+      const grow = (s, t, d = 0.5, ease = "power3.inOut") => tl.fromTo(s, { scaleX: 0 }, { scaleX: 1, duration: d, ease }, t);
+      function draw(sel, t, d, ease = "power2.inOut") {
+        $$(sel).forEach((p) => { const L = p.getTotalLength(); gsap.set(p, { strokeDasharray: L + " " + L, strokeDashoffset: L }); tl.to(p, { strokeDashoffset: 0, duration: d, ease }, t); });
+      }
+      function count(sel, t, d, to, fmt = (v) => Math.round(v)) {
+        const el = $(sel), o = { v: 0 };
+        el.textContent = fmt(0);
+        tl.to(o, { v: to, duration: d, ease: "power2.out", onUpdate: () => { el.textContent = fmt(o.v); } }, t);
+      }
+      function ringTo(sel, t, d, frac) {
+        const c = $(sel), L = 2 * Math.PI * +c.getAttribute("r");
+        gsap.set(c, { strokeDasharray: L + " " + L, strokeDashoffset: L });
+        tl.to(c, { strokeDashoffset: L * (1 - frac), duration: d, ease: "power2.out" }, t);
+      }
+      function check(sel, t) {
+        tl.fromTo(sel, { opacity: 0, x: -24 }, { opacity: 1, x: 0, duration: 0.4, ease: "expo.out" }, t);
+        tl.fromTo(sel + " .stat", { scale: 0.4 }, { scale: 1, duration: 0.4, ease: "back.out(2.4)" }, t);
+        draw(sel + " .ck", t + 0.12, 0.28, "power2.out");
+      }
+      // SVG transforms as explicit attribute strings (GSAP origin maths breaks inside hidden scenes)
+      function X(sel, t, d, ease, cx, cy, a, b, extra = {}) {
+        const f = (o) => `translate(${cx + (o.x || 0)} ${cy + (o.y || 0)}) rotate(${o.r || 0}) scale(${o.sx ?? o.s ?? 1} ${o.sy ?? o.s ?? 1}) translate(${-cx} ${-cy})`;
+        return tl.fromTo(sel, { attr: { transform: f(a) } }, { attr: { transform: f(b) }, duration: d, ease, ...extra }, t);
+      }
+      function slideIn(sel, t) { tl.fromTo(sel, { opacity: 0, x: -20 }, { opacity: 1, x: 0, duration: 0.4, ease: "expo.out" }, t); }
+      function sceneIn(id, t) {
+        tl.fromTo(`#${id} .hl`, { opacity: 0, y: 30, filter: "blur(10px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.55, ease: "expo.out" }, t);
+        grow(`#${id} .hl .bar`, t + 0.28, 0.5);
+        tl.fromTo(`#${id} .bignum`, { opacity: 0, scale: 0.92, x: 40 }, { opacity: 1, scale: 1, x: 0, duration: 0.9, ease: "power3.out" }, t);
+        tl.fromTo(`#${id} .bignum text`, { y: 0 }, { y: -40, duration: 6, ease: "none" }, t);
+        if ($(`#${id} .card`)) tl.fromTo(`#${id} .card`, { opacity: 0, y: 90, scale: 0.95 }, { opacity: 1, y: 0, scale: 1, duration: 0.65, ease: "expo.out" }, t + 0.06);
+      }
+      function sceneOut(id, end) {
+        tl.to(`#${id} .wrap`, { opacity: 0, filter: "blur(14px)", scale: 1.03, duration: 0.3, ease: "power2.in" }, end - 0.32);
+      }
+
+      // ---------- ground drift ----------
+      tl.fromTo("#b1", { x: 0, y: 0 }, { x: 160, y: 260, duration: 62.6, ease: "sine.inOut" }, 0);
+      tl.fromTo("#b2", { x: 0, y: 0 }, { x: -220, y: -160, duration: 62.6, ease: "sine.inOut" }, 0);
+      tl.fromTo("#b3", { x: 0, y: 0 }, { x: -260, y: 120, duration: 62.6, ease: "sine.inOut" }, 0);
+
+      // ---------- step furniture ----------
+      const STEPS = [4.6, 10.9, 15.5, 20.6, 29.7, 37.2, 45.6, 51.3];
+      const nums = $$("#pill .ns b"), dots = $$("#dots i");
+      gsap.set(nums, { opacity: 0 });
+      tl.fromTo("#pill", { opacity: 0, x: -30 }, { opacity: 1, x: 0, duration: 0.5, ease: "expo.out" }, 4.6);
+      tl.fromTo("#dots", { opacity: 0, x: 30 }, { opacity: 1, x: 0, duration: 0.5, ease: "expo.out" }, 4.65);
+      STEPS.forEach((t, i) => {
+        if (i > 0) tl.to(nums[i - 1], { opacity: 0, y: -22, duration: 0.2, ease: "power2.in" }, t);
+        tl.fromTo(nums[i], { opacity: 0, y: 22 }, { opacity: 1, y: 0, duration: 0.3, ease: "expo.out" }, t + 0.12);
+        tl.to(dots[i], { backgroundColor: "#de7148", duration: 0.25 }, t + 0.15);
+        tl.fromTo(dots[i], { scale: 1.8 }, { scale: 1, duration: 0.4, ease: "back.out(3)" }, t + 0.15);
+      });
+      tl.to(["#pill", "#dots"], { opacity: 0, y: -16, duration: 0.3, ease: "power2.in" }, 56.0);
+
+      // ---------- captions (VO word timings) ----------
+      const CAPS = [{"t":-0.02,"e":0.8,"w":[["Every",0],["roti,",1]]},{"t":0.8,"e":1.64,"w":[["every",0],["loaf,",1]]},{"t":1.64,"e":3.04,"w":[["every",0],["spoon",0],["of",0],["flour",1],["starts",0]]},{"t":3.04,"e":4.58,"w":[["as",0],["one",0],["tiny",0],["seed.",1]]},{"t":4.58,"e":6.1,"w":[["Plant",0],["it",0],["in",0],["cool",0],["soil,",1]]},{"t":6.1,"e":7.18,"w":[["and",0],["within",0],["days",0],["it",0],["drinks",0]]},{"t":7.18,"e":7.78,"w":[["water,",1]]},{"t":7.78,"e":8.68,"w":[["splits",0],["open,",0]]},{"t":8.68,"e":9.7,"w":[["and",0],["sends",0],["a",0],["root",1],["down",0]]},{"t":9.7,"e":10.88,"w":[["and",0],["a",0],["shoot",1],["up.",0]]},{"t":10.88,"e":11.7,"w":[["Months",0],["later,",0]]},{"t":11.7,"e":13.46,"w":[["it",0],["stands",0],["tall",1],["and",0],["golden,",0]]},{"t":13.46,"e":15.52,"w":[["carrying",0],["dozens",0],["of",0],["new",0],["kernels.",1]]},{"t":15.52,"e":17.12,"w":[["A",0],["combine",1],["harvester",0],["cuts",0],["the",0]]},{"t":17.12,"e":17.86,"w":[["stalks,",0]]},{"t":17.86,"e":18.94,"w":[["beats",0],["out",0],["the",0],["grain,",1]]},{"t":18.94,"e":20.64,"w":[["and",0],["blows",0],["the",0],["straw",1],["away.",0]]},{"t":20.64,"e":22.44,"w":[["Now",0],["look",0],["inside",0],["one",0],["kernel:",1]]},{"t":22.44,"e":23.76,"w":[["a",0],["tough",1],["outer",0],["bran,",0]]},{"t":23.76,"e":24.96,"w":[["a",0],["tiny",0],["germ,",1]]},{"t":24.96,"e":25.98,"w":[["and",0],["the",0],["endosperm,",1]]},{"t":25.98,"e":27.6,"w":[["83%",1],["of",0],["the",0],["seed,",0]]},{"t":27.6,"e":28.8,"w":[["the",0],["part",0],["that",0],["becomes",0],["white",0]]},{"t":28.8,"e":29.68,"w":[["flour.",1]]},{"t":29.68,"e":30.22,"w":[["At",0],["the",0],["mill,",1]]},{"t":30.22,"e":31.34,"w":[["the",0],["grain",1],["is",0],["cleaned",0],["of",0]]},{"t":31.34,"e":32.6,"w":[["stones",1],["and",0],["dust,",0]]},{"t":32.6,"e":33.66,"w":[["then",0],["rested",1],["with",0],["a",0],["little",0]]},{"t":33.66,"e":34.28,"w":[["water",1]]},{"t":34.28,"e":35.58,"w":[["so",0],["the",0],["bran",1],["turns",0],["tough",0]]},{"t":35.58,"e":37.26,"w":[["and",0],["peels",0],["away",0],["clean.",1]]},{"t":37.26,"e":39.2,"w":[["Ridged",0],["rollers",1],["crack",0],["each",0],["kernel",0]]},{"t":39.2,"e":39.94,"w":[["open.",0]]},{"t":39.94,"e":41.7,"w":[["Sifters",1],["shake",0],["out",0],["the",0],["bran.",0]]},{"t":41.7,"e":43.38,"w":[["Smooth",0],["rollers",1],["grind",0],["the",0],["rest,",0]]},{"t":43.38,"e":44.3,"w":[["again",0],["and",0],["again,",0]]},{"t":44.3,"e":45.64,"w":[["finer",1],["and",0],["finer.",0]]},{"t":45.64,"e":47.14,"w":[["Keep",0],["only",0],["the",0],["endosperm",1],["and",0]]},{"t":47.14,"e":48.5,"w":[["you",0],["get",0],["white",0],["flour.",1]]},{"t":48.5,"e":49.96,"w":[["Keep",0],["all",0],["three",0],["parts",0],["and",0]]},{"t":49.96,"e":51.34,"w":[["you",0],["get",0],["whole",1],["wheat.",0]]},{"t":51.34,"e":52.1,"w":[["One",0],["bushel,",1]]},{"t":52.1,"e":53.54,"w":[["about",0],["a",0],["million",1],["kernels,",0]]},{"t":53.54,"e":55.1,"w":[["makes",0],["around",0],["42",1],["pounds",0],["of",0]]},{"t":55.1,"e":56.1,"w":[["white",0],["flour.",1]]}];
+      const capWrap = $("#caps");
+      CAPS.forEach((c) => {
+        const d = mk("div", { class: "cap" }, capWrap, null);
+        d.innerHTML = c.w.map(([w, k]) => (k ? `<span class="k">${w}</span>` : w)).join(" ");
+        tl.fromTo(d, { opacity: 0, y: 16, filter: "blur(6px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.2, ease: "power3.out" }, Math.max(0, c.t));
+        tl.set(d, { opacity: 0 }, c.e);
+      });
+
+      // ================= S1 hook =================
+      tl.fromTo("#s1 .lead", { opacity: 0.35, y: 14 }, { opacity: 1, y: 0, duration: 0.5, ease: "expo.out" }, 0);
+      tl.fromTo("#s1 .giant", { opacity: 0.6, y: 24, filter: "blur(4px)", scale: 1.06 }, { opacity: 1, y: 0, filter: "blur(0px)", scale: 1, duration: 0.6, ease: "expo.out" }, 0.08);
+      [["#fanA", 0.26, -10, 30], ["#fanB", 1.08, 0, 0], ["#fanC", 1.94, 10, 30]].forEach(([s, t, r, dy]) => {
+        tl.fromTo(s, { opacity: 0, y: 260 + dy, rotation: 0, scale: 0.8 }, { opacity: 1, y: dy, rotation: r, scale: 1, duration: 0.6, ease: "back.out(1.4)" }, t);
+      });
+      tl.to("#fanA", { x: 280, y: 40, rotation: 0, scale: 0.3, opacity: 0, duration: 0.5, ease: "power3.in" }, 2.72);
+      tl.to("#fanB", { y: 40, scale: 0.3, opacity: 0, duration: 0.5, ease: "power3.in" }, 2.76);
+      tl.to("#fanC", { x: -280, y: 40, rotation: 0, scale: 0.3, opacity: 0, duration: 0.5, ease: "power3.in" }, 2.8);
+      tl.fromTo("#seedGlow", { opacity: 0, scale: 0.4 }, { opacity: 1, scale: 1, duration: 0.6, ease: "power2.out" }, 3.2);
+      tl.fromTo("#seedHero", { opacity: 0, scale: 0.2, rotation: -30 }, { opacity: 1, scale: 1, rotation: 0, duration: 0.6, ease: "back.out(1.7)", transformOrigin: "50% 50%" }, 3.26);
+      tl.fromTo("#seedRing", { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 0.6, duration: 0.01 }, 3.8);
+      tl.to("#seedRing", { opacity: 0, scale: 1.5, duration: 0.9, ease: "power2.out" }, 3.82);
+      tl.fromTo("#seedTag", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.35, ease: "expo.out" }, 3.86);
+      sceneOut("s1", 4.6);
+
+      // ================= S2 plant =================
+      sceneIn("s2", 4.6);
+      X("#seed2", 4.75, 0.55, "bounce.out", 430, 372, { y: -260 }, { y: 0 }); fade("#seed2", 4.75, 0.15);
+      pop("#cSoil", 5.12);
+      count("#day", 6.22, 0.8, 7);
+      $$(".dr").forEach((e, i) => { X(e, 6.8 + i * 0.09, 0.45, "power2.in", 0, 0, { y: -30 }, { y: 250 }); fade(e, 6.8 + i * 0.09, 0.1); });
+      tl.to(".dr", { opacity: 0, duration: 0.12 }, 7.45);
+      tl.to("#wet", { opacity: 0.22, duration: 0.6, ease: "power2.out" }, 7.25);
+      pop("#cWater", 7.2);
+      X("#seed2", 7.8, 0.25, "back.out(3)", 430, 372, { s: 1 }, { s: 1.12 }, { immediateRender: false });
+      draw("#crack", 7.84, 0.25, "power3.out");
+      draw("#root1", 9.16, 0.7);
+      draw(".rootl", 9.55, 0.45);
+      draw(".ld", 9.4, 0.3); fade("#tRoot", 9.5);
+      draw("#shoot", 9.98, 0.5, "power3.out");
+      X("#leaf1", 10.28, 0.4, "back.out(2)", 430, 196, { s: 0 }, { s: 1 });
+      X("#leaf2", 10.36, 0.4, "back.out(2)", 430, 226, { s: 0 }, { s: 1 });
+      draw(".ld2", 10.3, 0.3); fade("#tShoot", 10.4);
+      sceneOut("s2", 10.9);
+
+      // ================= S3 grow =================
+      const f3 = $("#field3");
+      [110, 200, 290, 380, 470, 560, 650, 740].forEach((x, i) => {
+        const g = mk("g", { class: "st3" }, f3);
+        const top = 330 + (i % 3) * 16;
+        mk("path", { class: "stem", d: `M${x} 562 C ${x + 6} 480 ${x - 8} 400 ${x} ${top}`, stroke: "#79a352", "stroke-width": 8, fill: "none", "stroke-linecap": "round" }, g);
+        mk("path", { class: "lf", d: `M${x} 480 C ${x + 30} 460 ${x + 46} 440 ${x + 56} 410 C ${x + 30} 420 ${x + 10} 440 ${x} 480Z`, fill: "#86b05e" }, g);
+        X(g, 11.0 + i * 0.05, 1.5, "power2.out", x, 562, { sy: 0.12 }, { sy: 1 });
+        X(g, 12.6, 1.2, "sine.inOut", x, 562, { r: 0 }, { r: 2.5 }, { immediateRender: false, yoyo: true, repeat: 1 });
+        const h = mk("g", { class: "head" }, g);
+        X(h, 12.0 + i * 0.04, 0.45, "back.out(2)", x, top, { s: 0 }, { s: 1 });
+        for (let k = 0; k < 6; k++) {
+          const y = top - 14 - k * 17, side = k % 2 ? 1 : -1;
+          mk("ellipse", { cx: x + side * 9, cy: y, rx: 9, ry: 15, fill: "#d9a646", transform: `rotate(${side * 24} ${x + side * 9} ${y})` }, h);
         }
+        mk("path", { d: `M${x - 9} ${top - 100} L${x - 20} ${top - 140} M${x + 9} ${top - 100} L${x + 20} ${top - 142} M${x} ${top - 110} L${x} ${top - 150}`, stroke: "#d9a646", "stroke-width": 3, "stroke-linecap": "round" }, h);
+      });
+      sceneIn("s3", 10.9);
+      grow("#gbar", 10.94, 1.9, "power1.inOut");
+      count("#mon", 10.94, 1.9, 7, (v) => Math.max(1, Math.round(v)));
+      tl.to(".stem", { stroke: "#d2a14a", duration: 0.7 }, 12.7);
+      tl.to(".lf", { fill: "#d8ad5a", duration: 0.7 }, 12.7);
+      pop("#cKern", 13.86);
+      count("#kc", 14.1, 0.8, 40);
+      sceneOut("s3", 15.6);
+
+      // ================= S4 harvest =================
+      const sg = $("#stalks4"), CX0 = 900, CX1 = -340, T0 = 15.66, T1 = 20.45;
+      for (let x = 30; x <= 840; x += 27) {
+        const g = mk("g", { class: "hs" }, sg);
+        const top = 150 + Math.round(rnd() * 26);
+        mk("line", { x1: x, y1: 302, x2: x + 2, y2: top, stroke: "#d2a14a", "stroke-width": 5, "stroke-linecap": "round" }, g);
+        mk("ellipse", { cx: x + 2, cy: top - 12, rx: 7, ry: 18, fill: "#c9952f" }, g);
+        const tc = T0 + ((CX0 - x) / (CX0 - CX1)) * (T1 - T0);
+        X(g, tc, 0.14, "power2.in", x + 1, 302, { sy: 1 }, { sy: 0.14 });
       }
-      // sifter shakes from 40.0; bran flakes slide to the bin
-      tl.set(["#lb7b"], { opacity: 0 }, 37.2);
-      for (let k = 0; k < 9; k++) tl.to("#sifter", { x: k % 2 ? -14 : 14, duration: 0.09, ease: "sine.inOut" }, 40.0 + k * 0.09);
-      tl.to("#sifter", { x: 0, duration: 0.09 }, 40.81);
-      for (let i = 0; i < 8; i++) {
-        const f = document.createElementNS(NS, "path"); const fx = 300 + i * 40;
-        f.setAttribute("d", `M${fx} 876 l18 -5 l-5 13 z`); f.setAttribute("fill", "#8a5a2b"); f.setAttribute("stroke", "#2b2016"); f.setAttribute("stroke-width", 2); gFl.appendChild(f);
-        tl.fromTo(f, { opacity: 0 }, { opacity: 1, duration: 0.1 }, 39.4 + i * 0.05);
-        tl.to(f, { x: 745 - fx, y: 120, rotation: 160, duration: 0.6, ease: "power2.in" }, 40.5 + i * 0.07);
-        tl.to(f, { opacity: 0, duration: 0.05 }, 41.12 + i * 0.07);
+      const sw = $("#straw");
+      for (let i = 0; i < 26; i++) {
+        const tc = T0 + 0.5 + i * 0.16, cx = CX0 + ((CX1 - CX0) * (tc - T0)) / (T1 - T0) + 300;
+        const p = mk("rect", { x: cx, y: 150, width: 18, height: 4, rx: 2, fill: "#e6c98a", transform: `rotate(${Math.round(rnd() * 180)} ${cx + 9} 152)` }, sw);
+        const dx = 40 + rnd() * 70, dy = -40 - rnd() * 60;
+        tl.fromTo(p, { opacity: 0, attr: { x: cx, y: 150 } }, { opacity: 1, attr: { x: cx + dx, y: 150 + dy }, duration: 0.25, ease: "power2.out" }, tc);
+        tl.to(p, { opacity: 0, attr: { x: cx + dx + 40, y: 180 + dy }, duration: 0.6, ease: "power1.in" }, tc + 0.25);
       }
-      word("#lb7b", 40.44, { x: 20 });
-      // smooth rolls appear and grind; dust gets finer
-      tl.fromTo(["#rsL", "#rsR"], { opacity: 0 }, { opacity: 1, duration: 0.2, ease: "power2.out" }, 41.7);
-      word("#lb7c", 41.76, { x: 20 });
-      tl.fromTo("#rsL", { rotation: 0, svgOrigin: "372 1060" }, { rotation: 700, svgOrigin: "372 1060", duration: 3.9, ease: "none" }, 41.7);
-      tl.fromTo("#rsR", { rotation: 0, svgOrigin: "528 1060" }, { rotation: -700, svgOrigin: "528 1060", duration: 3.9, ease: "none" }, 41.7);
-      for (let i = 0; i < 40; i++) {
-        const t0 = 42.0 + i * 0.085, r = Math.max(2, 9 - i * 0.18);
-        const c = document.createElementNS(NS, "circle"); c.setAttribute("cx", 450 + (rnd() - 0.5) * 24); c.setAttribute("cy", 1130); c.setAttribute("r", r); c.setAttribute("fill", "#fbf8f0"); c.setAttribute("stroke", "#2b2016"); c.setAttribute("stroke-width", r > 4 ? 2 : 1); gDust.appendChild(c);
-        tl.fromTo(c, { opacity: 0, y: 0, x: 0 }, { opacity: 1, y: 92, x: (rnd() - 0.5) * 120, duration: 0.45, ease: "power1.in" }, t0);
-        tl.to(c, { opacity: 0, duration: 0.05 }, t0 + 0.45);
+      sceneIn("s4", 15.5);
+      tl.fromTo("#comb", { attr: { transform: `translate(${CX0} 0)` } }, { attr: { transform: `translate(${CX1} 0)` }, duration: T1 - T0, ease: "none" }, T0);
+      const whs = $$(".wh"); X(whs[0], T0, T1 - T0, "none", 232, 284, { r: 0 }, { r: -1080 }); X(whs[1], T0, T1 - T0, "none", 112, 292, { r: 0 }, { r: -1440 });
+      X("#reel", T0, T1 - T0, "none", 44, 206, { r: 0 }, { r: -1440 });
+      check("#h1", 16.66);
+      check("#h2", 17.88);
+      check("#h3", 19.12);
+      sceneOut("s4", 20.6);
+
+      // ================= S5 inside a kernel =================
+      const de = $("#dotsE");
+      for (let i = 0; i < 46; i++) {
+        const a = rnd() * Math.PI * 2, r = Math.sqrt(rnd());
+        mk("circle", { cx: 200 + Math.cos(a) * r * 76, cy: 180 + Math.sin(a) * r * 120, r: 3 + rnd() * 2.5 }, de);
       }
-      tl.set("#pile", { opacity: 1 }, 42.3);
-      tl.fromTo("#pile", { attr: { rx: 20, ry: 6 } }, { attr: { rx: 150, ry: 34 }, duration: 3.2, ease: "power1.out" }, 42.3);
+      sceneIn("s5", 20.6);
+      X("#kx", 21.7, 0.8, "back.out(1.4)", 200, 196, { s: 0.2, r: -20 }, { s: 1, r: 0 }); fade("#kx", 21.7, 0.3);
+      tl.fromTo("#ringT", { opacity: 0, scale: 0.8 }, { opacity: 1, scale: 1, duration: 0.4, ease: "back.out(2)" }, 21.9);
+      gsap.set(["#lk1", "#lk2", "#lk3", "#lBran", "#lGerm", "#lEndo"], { opacity: 0 });
+      tl.to("#bran", { stroke: "#de7148", strokeWidth: 24, duration: 0.25, ease: "power2.out" }, 23.1);
+      tl.to("#bran", { stroke: "#b06d34", strokeWidth: 16, duration: 0.4 }, 23.9);
+      tl.set("#lk1", { opacity: 1 }, 23.12); draw("#lk1", 23.12, 0.25);
+      fade("#lBran", 23.2);
+      slideIn("#p1", 23.14);
+      tl.fromTo("#p1 .bar2 i", { scaleX: 0 }, { scaleX: 0.14, duration: 0.6, ease: "power3.out" }, 23.3);
+      X("#germ", 24.3, 0.22, "power2.out", 200, 316, { s: 1 }, { s: 1.35 }, { yoyo: true, repeat: 1 });
+      tl.set("#lk2", { opacity: 1 }, 24.3); draw("#lk2", 24.3, 0.25);
+      fade("#lGerm", 24.38);
+      slideIn("#p2", 24.32);
+      tl.fromTo("#p2 .bar2 i", { scaleX: 0 }, { scaleX: 0.03, duration: 0.5, ease: "power3.out" }, 24.5);
+      tl.to("#endo", { fill: "#fbdcc9", duration: 0.35 }, 25.2);
+      tl.set("#lk3", { opacity: 1 }, 25.2); draw("#lk3", 25.2, 0.25);
+      fade("#lEndo", 25.28);
+      slideIn("#p3", 25.22);
+      tl.fromTo("#p3 .bar2 i", { scaleX: 0 }, { scaleX: 0.83, duration: 0.9, ease: "power3.out" }, 25.98);
+      ringTo("#ring", 25.98, 0.95, 0.83);
+      count("#pct", 25.98, 0.95, 83);
+      pop("#cWhite", 28.5);
+      sceneOut("s5", 29.7);
 
+      // ================= S6 clean & rest =================
+      sceneIn("s6", 29.7);
+      ["#pk", "#brL", "#brR"].forEach((e) => X(e, 30.0, 0.6, "back.out(1.6)", 690, 210, { s: 0.5 }, { s: 1 })); fade(["#pk", "#brL", "#brR"], 30.0, 0.3);
+      check("#m1", 30.86);
+      X("#peb", 31.2, 0.4, "bounce.out", 0, 0, { y: -60 }, { y: 0 }); fade("#peb", 31.2, 0.15);
+      slideIn("#m2", 31.36);
+      grow("#m2 .strike", 31.56, 0.3, "power2.out");
+      slideIn("#m3", 31.98);
+      grow("#m3 .strike", 32.16, 0.3, "power2.out");
+      X("#peb", 32.3, 0.5, "power2.in", 0, 0, { x: 0 }, { x: 220 }, { immediateRender: false }); tl.to("#peb", { opacity: 0, duration: 0.5 }, 32.3);
+      slideIn("#m4", 32.82);
+      fade("#m4b", 32.9, 0.2);
+      tl.fromTo("#m4b i", { scaleX: 0 }, { scaleX: 1, duration: 1.6, ease: "power1.inOut" }, 32.96);
+      X("#m6drop", 33.4, 0.7, "power2.in", 0, 0, { y: -40 }, { y: 60 }); fade("#m6drop", 33.4, 0.2); tl.to("#m6drop", { opacity: 0, duration: 0.2 }, 33.9);
+      tl.to("#pk", { fill: "#e3eef4", duration: 0.3, yoyo: true, repeat: 1 }, 33.8);
+      check("#m5", 35.28);
+      tl.to(["#brL", "#brR"], { stroke: "#8f5322", strokeWidth: 22, duration: 0.3 }, 35.3);
+      X("#brL", 35.8, 0.7, "power2.in", 690, 348, { s: 1 }, { x: -70, r: -18 }, { immediateRender: false }); tl.to("#brL", { opacity: 0, duration: 0.7, ease: "power2.in" }, 35.8);
+      X("#brR", 35.8, 0.7, "power2.in", 690, 348, { s: 1 }, { x: 70, r: 18 }, { immediateRender: false }); tl.to("#brR", { opacity: 0, duration: 0.7, ease: "power2.in" }, 35.8);
+      tl.to("#pk", { fill: "#fdf6ea", duration: 0.4 }, 36.2);
+      check("#m6", 36.44);
+      sceneOut("s6", 37.2);
 
-      /* ---------- shared for new scenes ---------- */
-      const mk = (tag, attrs, parent) => { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); parent.appendChild(e); return e; };
-      const len = (sel, t, d, L) => tl.fromTo(sel, { strokeDasharray: L, strokeDashoffset: L }, { strokeDashoffset: 0, duration: d, ease: "power2.inOut" }, t);
-      const slam = (sel, t) => tl.fromTo(sel, { opacity: 0, scale: 1.3, filter: "blur(14px)" }, { opacity: 1, scale: 1, filter: "blur(0px)", duration: 0.2, ease: "expo.out" }, t);
-      const sceneIn = (id, t) => tl.fromTo(id, { opacity: 0, y: 60, filter: "blur(10px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.3, ease: "expo.out" }, t);
-      const sceneOut = (id, t) => tl.to(id, { opacity: 0, y: -50, filter: "blur(8px)", duration: 0.2, ease: "power2.in" }, t - 0.2);
-      const kern = (p, cx, cy, rx, ry, fill, sw = 4) => mk("ellipse", { cx, cy, rx, ry, fill, stroke: "#2b2016", "stroke-width": sw }, p);
-      const stalk = (p, x, ground, h, stem, headFill, sw = 9) => {
-        const g = mk("g", {}, p);
-        mk("path", { d: `M${x} ${ground} C${x - 6} ${ground - h * 0.4} ${x + 6} ${ground - h * 0.7} ${x} ${ground - h}`, fill: "none", stroke: "#2b2016", "stroke-width": sw + 8, "stroke-linecap": "round" }, g);
-        mk("path", { d: `M${x} ${ground} C${x - 6} ${ground - h * 0.4} ${x + 6} ${ground - h * 0.7} ${x} ${ground - h}`, fill: "none", stroke: stem, "stroke-width": sw, "stroke-linecap": "round" }, g);
-        for (let r = 0; r < 5; r++) for (let s = -1; s <= 1; s += 2) {
-          const ky = ground - h - 14 - r * 22;
-          mk("line", { x1: x + s * 10, y1: ky, x2: x + s * 26, y2: ky - 34, stroke: "#2b2016", "stroke-width": 2.5 }, g);
-          kern(g, x + s * 9, ky, 9, 14, headFill, 3);
-        }
-        return g;
-      };
-
-      /* ---------- S1 out ---------- */
-      sceneOut("#s1", 4.6);
-
-      /* ---------- S2 germination ---------- */
-      sceneIn("#s2", 4.6); sceneOut("#s2", 10.9);
-      tl.fromTo("#s2 .cam", { scale: 1 }, { scale: 1.05, duration: 6.3, ease: "none" }, 4.6);
-      { const sp = document.getElementById("specks2"); for (let i = 0; i < 70; i++) mk("ellipse", { cx: rnd() * 1080, cy: 930 + rnd() * 980, rx: 4 + rnd() * 9, ry: 3 + rnd() * 6, fill: rnd() > 0.5 ? "#4f3520" : "#8a6440" }, sp);
-        const gr = document.getElementById("grass2"); for (let x = 20; x < 1080; x += 38) { if (Math.abs(x - 540) < 80) continue; const h = 18 + rnd() * 22; mk("path", { d: `M${x} 900 L${x - 8} ${900 - h} M${x} 900 L${x + 7} ${900 - h * 0.8}`, stroke: "#4c7a34", "stroke-width": 6, "stroke-linecap": "round" }, gr); } }
-      gsap.set(["#lk2a .w", "#lk2b .w", "#lk2c .w", "#lk2d .w", "#lk2e .w", "#lbRoot", "#lbShoot", "#leaf2"], { opacity: 0 });
-      tl.fromTo("#seed2", { opacity: 0, y: -460, rotation: -20, transformOrigin: "50% 50%" }, { opacity: 1, y: 0, rotation: 0, duration: 0.42, ease: "power2.in" }, 4.62);
-      tl.to("#seed2", { scaleY: 0.9, scaleX: 1.08, duration: 0.08, yoyo: true, repeat: 1, transformOrigin: "50% 100%" }, 5.04);
-      { const d = document.getElementById("dirt2"); for (let i = 0; i < 9; i++) { const c = mk("ellipse", { cx: 540 + (rnd() - 0.5) * 60, cy: 900, rx: 7, ry: 5, fill: "#6b4a2e", stroke: "#2b2016", "stroke-width": 2 }, d);
-          tl.fromTo(c, { opacity: 0, x: 0, y: 0 }, { opacity: 1, x: (rnd() - 0.5) * 220, y: -60 - rnd() * 80, duration: 0.25, ease: "power2.out" }, 5.04);
-          tl.to(c, { y: 10, opacity: 0, duration: 0.3, ease: "power2.in" }, 5.29); } }
-      word("#lk2a .w:nth-of-type(1)", 5.14); slam("#lk2a .w:nth-of-type(2)", 5.5); out("#lk2a", 6.1, 0.12);
-      word("#lk2b .w:nth-of-type(1)", 6.24); slam("#lk2b .w:nth-of-type(2)", 6.52); out("#lk2b", 7.66, 0.12);
-      { const w = document.getElementById("water2"); for (let i = 0; i < 6; i++) { const x = 470 + i * 28, dr = mk("path", { d: `M${x} 700 C${x - 14} 724 ${x - 12} 744 ${x} 746 C${x + 12} 744 ${x + 14} 724 ${x} 700 Z`, fill: "#9fc3cf", stroke: "#2b2016", "stroke-width": 4 }, w);
-          tl.fromTo(dr, { opacity: 0, y: -60 }, { opacity: 1, y: 250 + (i % 2) * 20, duration: 0.42, ease: "power2.in" }, 6.88 + i * 0.07); tl.to(dr, { opacity: 0, duration: 0.08 }, 7.3 + i * 0.07); } }
-      tl.to("#seed2", { scale: 1.14, duration: 0.3, ease: "back.out(2)", transformOrigin: "50% 50%" }, 7.22);
-      tl.to("#sL", { rotation: -10, x: -10, transformOrigin: "100% 100%", duration: 0.3, ease: "back.out(2)" }, 7.84);
-      tl.to("#sR", { rotation: 10, x: 10, transformOrigin: "0% 100%", duration: 0.3, ease: "back.out(2)" }, 7.84);
-      slam("#lk2c .w", 7.82); out("#lk2c", 9.1, 0.12);
-      gsap.set(["#rootInk", "#rootFill", "#shootInk", "#shootFill"], { strokeDasharray: 1400, strokeDashoffset: 1400 });
-      len("#rootInk", 9.18, 0.8, 1400); len("#rootFill", 9.18, 0.8, 1400);
-      word("#lk2d .w", 9.18); word("#lbRoot", 9.3, { x: 20 }); out("#lk2d", 9.95, 0.1);
-      len("#shootInk", 10.0, 0.5, 1400); len("#shootFill", 10.0, 0.5, 1400);
-      tl.fromTo("#leaf2", { opacity: 0, scale: 0, transformOrigin: "0% 100%" }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2)" }, 10.36);
-      slam("#lk2e .w", 10.0); word("#lbShoot", 10.1, { x: 20 });
-
-      /* ---------- S3 growth ---------- */
-      sceneIn("#s3", 10.9); sceneOut("#s3", 15.5);
-      tl.fromTo("#s3 .cam", { y: -520 }, { y: 0, duration: 1.9, ease: "sine.inOut" }, 10.9);
-      { const side = document.getElementById("side3"); [[170, 600], [300, 520], [430, 640], [560, 560], [660, 500], [930, 620]].forEach(([x, h], i) => {
-          const g = stalk(side, x, 1480, h, "#b9c98a", "#c9d6a0", 7); g.setAttribute("opacity", ".55");
-          tl.fromTo(g, { scaleY: 0, transformOrigin: "50% 100%" }, { scaleY: 1, duration: 1.3, ease: "power2.out" }, 11.7 + i * 0.08); }); }
-      gsap.set(["#stemInk", "#stem3"], { strokeDasharray: 900, strokeDashoffset: 900 });
-      len("#stemInk", 10.94, 1.1, 900); len("#stem3", 10.94, 1.1, 900);
-      tl.fromTo("#head3", { opacity: 0 }, { opacity: 1, duration: 0.2 }, 12.0);
-      document.querySelectorAll("#s3 .leaf3").forEach((l, i) => tl.fromTo(l, { opacity: 0, scale: 0, transformOrigin: i ? "0% 100%" : "100% 100%" }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2)" }, 11.5 + i * 0.4));
-      const head = document.getElementById("head3"), heads = [];
-      for (let r = 0; r < 9; r++) for (let s = -1; s <= 1; s += 2) {
-        const ky = 735 - r * 42 - (s > 0 ? 18 : 0);
-        mk("line", { x1: 780 + s * 12, y1: ky, x2: 780 + s * 40, y2: ky - 56, stroke: "#2b2016", "stroke-width": 3 }, head);
-        heads.push(kern(head, 780 + s * 15, ky, 16, 24, "#8fb35a", 5));
+      // ================= S7 roll & sift =================
+      const fr = $("#frags");
+      for (let i = 0; i < 9; i++) {
+        const p = mk("path", { d: `M430 270 l${6 + rnd() * 8} ${-4 - rnd() * 6} l${4 + rnd() * 6} ${8 + rnd() * 6} l${-10 - rnd() * 6} 4z`, fill: i % 3 ? "#d9a646" : "#f4e7cc" }, fr);
+        X(p, 38.24 + i * 0.05, 0.6, "power2.in", 0, 0, {}, { x: (rnd() - 0.5) * 30, y: 210 + rnd() * 60 }); fade(p, 38.24 + i * 0.05, 0.1);
       }
-      heads.push(kern(head, 780, 735 - 9 * 42, 15, 23, "#8fb35a", 5));
-      tl.fromTo(heads, { opacity: 0, scale: 0.3, transformOrigin: "50% 50%" }, { opacity: 1, scale: 1, duration: 0.25, ease: "back.out(2)", stagger: 0.02 }, 12.1);
-      tl.to(["#stem3"], { stroke: "#d4a23c", duration: 0.5 }, 12.76);
-      tl.to("#s3 .leaf3", { fill: "#c9a04a", duration: 0.5 }, 12.76);
-      tl.to(heads, { attr: { fill: "#d4a23c" }, duration: 0.4, stagger: 0.01 }, 12.76);
-      tl.to(heads, { scale: 1.3, duration: 0.12, yoyo: true, repeat: 1, ease: "power2.out", stagger: 0.035 }, 13.9);
-      gsap.set(["#s3 .lk1 .w", "#s3 .lk2", "#s3 .lk3 .w", "#s3 .lk4"], { opacity: 0 });
-      word("#s3 .lk1 .w:nth-of-type(1)", 10.94); word("#s3 .lk1 .w:nth-of-type(2)", 11.26); out("#s3 .lk1", 12.6, 0.12);
-      slam("#s3 .lk2", 12.76); out("#s3 .lk2", 13.45, 0.12);
-      word("#s3 .lk3 .w", 13.9); slam("#s3 .lk4", 14.42);
+      const ms = $("#mesh");
+      for (let x = 200; x < 690; x += 26) mk("line", { x1: x, y1: 262, x2: x, y2: 368 }, ms);
+      for (let y = 274; y < 380; y += 26) mk("line", { x1: 182, y1: y, x2: 678, y2: y }, ms);
+      const fl = $("#flakes");
+      for (let i = 0; i < 7; i++) {
+        const x = 230 + i * 62, p = mk("path", { d: `M${x} 244 q 14 -12 30 -2 q -14 4 -30 2z` }, fl);
+        X(p, 40.9 + i * 0.05, 0.7, "power2.in", x + 15, 240, {}, { x: 520 - i * 30, y: -30 - i * 4, r: 40 }); tl.to(p, { opacity: 0, duration: 0.7, ease: "power2.in" }, 40.9 + i * 0.05);
+      }
+      const du = $("#dust");
+      for (let i = 0; i < 22; i++) {
+        const c = mk("circle", { cx: 200 + rnd() * 460, cy: 384, r: 3 + rnd() * 3 }, du);
+        const t0 = 40.3 + rnd() * 1.2; tl.fromTo(c, { opacity: 0, attr: { cy: 384 } }, { opacity: 1, attr: { cy: 494 + rnd() * 40 }, duration: 0.7, ease: "power1.in" }, t0);
+      }
+      const fn = $("#fine");
+      for (let i = 0; i < 24; i++) {
+        const pass = Math.floor(i / 6), c = mk("circle", { cx: 422 + rnd() * 16, cy: 300, r: 9 - pass * 2 }, fn);
+        const cx0 = +c.getAttribute("cx"); tl.fromTo(c, { opacity: 0, attr: { cy: 300, cx: cx0 } }, { opacity: 1, attr: { cy: 450 + rnd() * 40, cx: cx0 + (rnd() - 0.5) * 80 }, duration: 0.6, ease: "power1.in" }, 42.3 + i * 0.12);
+        tl.to(c, { opacity: 0, duration: 0.2 }, 42.9 + i * 0.12);
+      }
+      const segs = $("#segs"), segEls = [];
+      for (let i = 0; i < 5; i++) {
+        const d = mk("div", { class: "bar2", style: "position:relative;flex:1;height:26px;border-radius:8px" }, segs, null);
+        const f = mk("i", { style: "border-radius:8px" }, d, null); segEls.push(f); gsap.set(f, { scaleX: 0 });
+      }
+      sceneIn("s7", 37.2);
+      X("#rA1", 37.2, 3, "none", 330, 360, { r: 0 }, { r: 720 });
+      X("#rA2", 37.2, 3, "none", 530, 360, { r: 0 }, { r: -720 });
+      X("#kA", 37.5, 0.7, "power2.in", 0, 0, { y: -40 }, { y: 70 }); fade("#kA", 37.5, 0.2);
+      tl.to("#kA", { opacity: 0, duration: 0.1 }, 38.22);
+      tl.to("#tabs .act", { x: 259, duration: 0.45, ease: "expo.inOut" }, 39.92);
+      tl.to("#tb1", { color: "#9c938a", duration: 0.2 }, 40.0); tl.to("#tb2", { color: "#1d1a17", duration: 0.2 }, 40.0);
+      tl.to("#phA", { opacity: 0, duration: 0.25 }, 39.9);
+      fade("#phB", 40.0, 0.35);
+      X("#sieve", 40.4, 0.11, "sine.inOut", 0, 0, { x: -14 }, { x: 14 }, { yoyo: true, repeat: 13 });
+      tl.to("#tabs .act", { x: 518, duration: 0.45, ease: "expo.inOut" }, 41.7);
+      tl.to("#tb2", { color: "#9c938a", duration: 0.2 }, 41.78); tl.to("#tb3", { color: "#1d1a17", duration: 0.2 }, 41.78);
+      tl.to("#phB", { opacity: 0, duration: 0.25 }, 41.7);
+      fade("#phC", 41.8, 0.35);
+      X("#rC1", 41.8, 3.8, "none", 330, 330, { r: 0 }, { r: 1080 });
+      X("#rC2", 41.8, 3.8, "none", 530, 330, { r: 0 }, { r: -1080 });
+      [38.22, 40.46, 42.5, 44.36, 44.94].forEach((t, i) => tl.to(segEls[i], { scaleX: 1, duration: 0.35, ease: "power3.out" }, t));
+      count("#pass", 42.5, 2.4, 5, (v) => Math.max(1, Math.round(v)));
+      sceneOut("s7", 45.6);
 
-      /* ---------- S4 harvest ---------- */
-      sceneIn("#s4", 15.5); sceneOut("#s4", 20.6);
-      gsap.set(["#s4 .stamp", "#v4a", "#v4b", "#v4c", "#lbGrain"], { opacity: 0 });
-      gsap.set("#lbGrain", { top: 560 });
-      word("#s4 .stamp", 15.6);
-      const X0 = 1180, X1 = -760, T0 = 15.6, TD = 4.9, Xat = (t) => X0 + (X1 - X0) * (t - T0) / TD;
-      gsap.set("#combine", { x: X0, y: 1180 });
-      tl.to("#combine", { x: X1, duration: TD, ease: "none" }, T0);
-      tl.fromTo("#reel", { rotation: 0, transformOrigin: "50% 50%" }, { rotation: -900, duration: TD, ease: "none" }, T0);
-      tl.fromTo("#whF", { rotation: 0, transformOrigin: "50% 50%" }, { rotation: -1737, duration: TD, ease: "none" }, T0);
-      tl.fromTo("#whR", { rotation: 0, transformOrigin: "50% 50%" }, { rotation: -1282, duration: TD, ease: "none" }, T0);
-      { const st = document.getElementById("stalks4"); for (let i = 0; i < 14; i++) {
-          const x = 110 + i * 64, h = 300 + (i * 37) % 70;
-          mk("path", { d: `M${x} 1180 L${x} 1150`, stroke: "#a8741f", "stroke-width": 9, "stroke-linecap": "round" }, st);
-          const g = stalk(st, x, 1180, h, "#d4a23c", "#d4a23c", 8);
-          const tc = T0 + (X0 - x - 70) / (X0 - X1) * TD;
-          tl.to(g, { rotation: 35, opacity: 0, transformOrigin: "50% 100%", duration: 0.16, ease: "power2.in" }, tc); } }
-      { const tk = document.getElementById("tankK"); for (let i = 0; i < 26; i++) { const c = i % 9, r = Math.floor(i / 9);
-          const k = kern(tk, 322 + c * 25 + (r % 2) * 12, -350 - r * 26, 11, 15, "#d4a23c", 3);
-          tl.fromTo(k, { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.18, ease: "back.out(2)" }, 17.92 + i * 0.07); } }
-      { const sw = document.getElementById("straw4"); for (let i = 0; i < 22; i++) { const t = 19.12 + i * 0.055, bx = Xat(t) + 640, by = 1000;
-          const s = mk("line", { x1: bx, y1: by, x2: bx + 26, y2: by - 8, stroke: "#a8741f", "stroke-width": 6, "stroke-linecap": "round" }, sw);
-          tl.fromTo(s, { opacity: 0 }, { opacity: 1, x: 80 + rnd() * 160, y: -60 + rnd() * 200, rotation: (rnd() - 0.5) * 300, transformOrigin: "50% 50%", duration: 0.6, ease: "power2.out" }, t);
-          tl.to(s, { opacity: 0, duration: 0.2 }, t + 0.8); } }
-      slam("#v4a", 16.68); out("#v4a", 17.8, 0.1);
-      slam("#v4b", 17.9); out("#v4b", 19.04, 0.1);
-      slam("#v4c", 19.14);
-      word("#lbGrain", 18.2, { x: -20 }); out("#lbGrain", 19.04, 0.1);
+      // ================= S8 two flours =================
+      sceneIn("s8", 45.6);
+      tl.fromTo("#oA", { opacity: 0, y: 100, rotation: -6 }, { opacity: 1, y: 0, rotation: -2, duration: 0.65, ease: "back.out(1.3)" }, 45.66);
+      tl.to(["#oA .xgA", "#oA .xbA"], { opacity: 0.15, duration: 0.3 }, 46.2);
+      tl.fromTo("#oA .sub", { scale: 0.7, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.35, ease: "back.out(2)" }, 46.24);
+      tl.to("#oA .tt", { color: "#de7148", duration: 0.25, yoyo: true, repeat: 1, repeatDelay: 0.5 }, 47.5);
+      pop("#vs", 48.2, 0.4);
+      tl.fromTo("#oB", { opacity: 0, y: 100, rotation: 6 }, { opacity: 1, y: 0, rotation: 2, duration: 0.65, ease: "back.out(1.3)" }, 48.5);
+      tl.fromTo("#oB .sub", { scale: 0.7, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.35, ease: "back.out(2)" }, 49.2);
+      tl.to("#oB .tt", { color: "#de7148", duration: 0.25, yoyo: true, repeat: 1, repeatDelay: 0.5 }, 50.3);
+      sceneOut("s8", 51.3);
 
-      /* ---------- S5 / S7 scene transitions ---------- */
-      sceneIn("#s5", 20.6); sceneOut("#s5", 29.7);
-      sceneIn("#s7", 37.2); sceneOut("#s7", 45.6);
+      // ================= S9 numbers =================
+      sceneIn("s9", 51.3);
+      pop("#n1", 51.38);
+      tl.fromTo("#n2", { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.4, ease: "expo.out" }, 52.2);
+      count("#mil", 52.3, 1.1, 1000000, (v) => (Math.round(v / 1000) * 1000).toLocaleString("en-US"));
+      fade("#ndiv", 53.4);
+      X("#n3r", 53.9, 0.45, "back.out(2)", 134, 494, { s: 0.6 }, { s: 1 }); fade("#n3r", 53.9, 0.2); pop("#n3t", 53.9);
+      ringTo("#ring2", 54.1, 0.9, 0.7);
+      count("#lb", 54.1, 0.9, 42);
+      tl.fromTo("#n3a", { opacity: 0, x: -20 }, { opacity: 1, x: 0, duration: 0.4, ease: "expo.out" }, 54.66);
+      grow("#n3a .bar", 55.14, 0.45);
+      sceneOut("s9", 56.4);
 
-      /* ---------- S6 clean · temper · peel ---------- */
-      sceneIn("#s6", 29.7); sceneOut("#s6", 37.2);
-      gsap.set(["#s6 .stamp", "#v6a", "#v6b", "#v6c", "#lbStones", "#lbDust", "#lbHours", "#lbWater", "#lbTough", "#partB", "#partC"], { opacity: 0 });
-      word("#s6 .stamp", 29.9);
-      for (let k = 0; k < 34; k++) tl.to("#sieve6", { x: k % 2 ? -6 : 6, duration: 0.08, ease: "sine.inOut" }, 29.8 + k * 0.08);
-      { const f = document.getElementById("flow6"), sy = (x) => 700 + (x - 170) * 90 / 740 - 14;
-        for (let k = 0; k < 16; k++) { const t0 = 29.75 + k * 0.17, e = kern(f, 190, sy(190), 11, 15, "#d4a23c", 3);
-          tl.fromTo(e, { opacity: 0, x: 0, y: 0 }, { opacity: 1, x: 700, y: sy(890) - sy(190), duration: 1.6, ease: "none" }, t0);
-          tl.to(e, { y: "+=220", x: "+=60", opacity: 0, duration: 0.4, ease: "power2.in" }, t0 + 1.6); }
-        [[250, 0], [320, 1], [390, 2]].forEach(([x, i]) => { const s = mk("path", { d: `M${x} ${sy(x) - 6} l16 -10 l18 6 l-4 16 l-22 4 z`, fill: "#9b9488", stroke: "#2b2016", "stroke-width": 4 }, f);
-          tl.fromTo(s, { opacity: 0, x: -60 }, { opacity: 1, x: 0, duration: 0.5, ease: "none" }, 30.7 + i * 0.1);
-          tl.to(s, { x: 360 - x, y: 1010 - sy(x), rotation: 120, transformOrigin: "50% 50%", duration: 0.4, ease: "power2.in" }, 31.4 + i * 0.08); });
-        for (let i = 0; i < 7; i++) { const c = mk("circle", { cx: 600 + (rnd() - 0.5) * 160, cy: 760, r: 14 + rnd() * 12, fill: "#d8cfbe", stroke: "#2b2016", "stroke-width": 3, opacity: 0 }, f);
-          tl.fromTo(c, { opacity: 0, x: 0, y: 0 }, { opacity: 0.9, x: 770 - 600 + (rnd() - 0.5) * 40, y: -180, duration: 0.5, ease: "power2.in" }, 32.0 + i * 0.06);
-          tl.to(c, { opacity: 0, y: -260, duration: 0.15 }, 32.5 + i * 0.06); } }
-      slam("#v6a", 30.88); out("#v6a", 32.7, 0.1);
-      word("#lbStones", 31.42); word("#lbDust", 32.02);
-      tl.to(["#partA", "#lbStones", "#lbDust"], { opacity: 0, duration: 0.2 }, 32.6);
-      tl.fromTo("#partB", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.3, ease: "expo.out" }, 32.72);
-      { const tk = document.getElementById("tank6"); for (let i = 0; i < 48; i++) { const c = i % 12, r = Math.floor(i / 12);
-          kern(tk, 370 + c * 30 + (r % 2) * 14, 1110 - r * 40 - (c % 3) * 4, 13, 18, "#d4a23c", 3); } }
-      slam("#v6b", 32.86); out("#v6b", 35.7, 0.1);
-      word("#lbHours", 32.95, { x: 20 });
-      tl.fromTo("#hand6", { rotation: 0, transformOrigin: "0% 50%" }, { rotation: 720, duration: 1.5, ease: "power1.inOut" }, 32.9);
-      { const dp = document.getElementById("drops6"); for (let i = 0; i < 8; i++) { const x = 596 + (i % 3) * 6, dr = mk("path", { d: `M${x} 580 C${x - 10} 598 ${x - 9} 612 ${x} 614 C${x + 9} 612 ${x + 10} 598 ${x} 580 Z`, fill: "#9fc3cf", stroke: "#2b2016", "stroke-width": 3 }, dp);
-          tl.fromTo(dr, { opacity: 0, y: 0 }, { opacity: 1, y: 300, duration: 0.35, ease: "power2.in" }, 33.68 + i * 0.08); tl.to(dr, { opacity: 0, duration: 0.05 }, 34.03 + i * 0.08); } }
-      tl.to("#water6", { attr: { y: 900, height: 230 }, duration: 0.6, ease: "power2.out" }, 33.75);
-      word("#lbWater", 33.24, { x: -20 });
-      tl.to(["#partB", "#lbHours", "#lbWater"], { opacity: 0, duration: 0.2 }, 34.3);
-      tl.fromTo("#partC", { opacity: 0, scale: 0.8, transformOrigin: "50% 50%" }, { opacity: 1, scale: 1, duration: 0.35, ease: "expo.out" }, 34.42);
-      tl.to(["#brL", "#brR"], { attr: { fill: "#5e3a1c", "stroke-width": 11 }, duration: 0.3 }, 34.92);
-      word("#lbTough", 35.3, { x: -20 });
-      slam("#v6c", 35.8);
-      tl.to("#brL", { x: -180, rotation: -22, transformOrigin: "50% 50%", duration: 0.55, ease: "power3.out" }, 35.82);
-      tl.to("#brR", { x: 180, rotation: 22, transformOrigin: "50% 50%", duration: 0.55, ease: "power3.out" }, 35.82);
-      tl.to("#lbTough", { opacity: 0, duration: 0.15 }, 36.4);
-
-      /* ---------- S8 two flours ---------- */
-      sceneIn("#s8", 45.6); sceneOut("#s8", 51.3);
-      gsap.set(["#lk8a .w", "#lk8b .w", "#lk8c .w", "#lk8d .w", "#slA", "#slB", "#icEndoA", "#icBran", "#icGerm", "#icEndoB"], { opacity: 0 });
-      tl.fromTo(["#sackA", "#sackB"], { opacity: 0, scale: 0.7, transformOrigin: "50% 100%" }, { opacity: 1, scale: 1, duration: 0.35, ease: "back.out(1.8)", stagger: 0.1 }, 45.62);
-      word("#lk8a .w", 45.7); slam("#lk8b .w", 46.24);
-      tl.fromTo("#icEndoA", { opacity: 0, y: -60 }, { opacity: 1, y: 0, duration: 0.2, ease: "back.out(2)" }, 46.3);
-      tl.to("#icEndoA", { y: 240, opacity: 0, duration: 0.4, ease: "power2.in" }, 46.8);
-      tl.to("#sackA", { scaleY: 0.93, scaleX: 1.04, transformOrigin: "50% 100%", duration: 0.09, yoyo: true, repeat: 1 }, 47.2);
-      tl.fromTo("#slA", { opacity: 0, scale: 1.5, rotation: -6 }, { opacity: 1, scale: 1, rotation: -3, duration: 0.18, ease: "expo.out" }, 47.52);
-      out(["#lk8a", "#lk8b"], 48.42, 0.12);
-      word("#lk8c .w", 48.54); slam("#lk8d .w", 49.0);
-      [["#icBran", 48.84], ["#icGerm", 49.02], ["#icEndoB", 49.3]].forEach(([s, t]) => {
-        tl.fromTo(s, { opacity: 0, y: -60 }, { opacity: 1, y: 0, duration: 0.2, ease: "back.out(2)" }, t);
-        tl.to(s, { y: 230, opacity: 0, duration: 0.4, ease: "power2.in" }, t + 0.5); });
-      tl.to("#sackB", { scaleY: 0.93, scaleX: 1.04, transformOrigin: "50% 100%", duration: 0.09, yoyo: true, repeat: 1 }, 50.2);
-      tl.fromTo("#slB", { opacity: 0, scale: 1.5, rotation: 6 }, { opacity: 1, scale: 1, rotation: 3, duration: 0.18, ease: "expo.out" }, 50.3);
-
-      /* ---------- S9 numbers ---------- */
-      sceneIn("#s9", 51.3); sceneOut("#s9", 56.4);
-      gsap.set(["#s9 .n1", "#bsk", "#cnt", "#cntNote", "#s9 .n2", "#lb42", "#s9 .n3"], { opacity: 0 });
-      slam("#s9 .n1", 51.38);
-      tl.fromTo("#bsk", { opacity: 0, y: 60 }, { opacity: 1, y: 0, duration: 0.35, ease: "back.out(1.6)" }, 51.5);
-      tl.fromTo("#mound9", { scaleY: 0.2, transformOrigin: "50% 100%" }, { scaleY: 1.6, duration: 1.3, ease: "power1.out" }, 51.7);
-      { const p = document.getElementById("pour9"); for (let i = 0; i < 26; i++) { const k = kern(p, 450 + rnd() * 180, 560, 9, 13, "#d4a23c", 3);
-          tl.fromTo(k, { opacity: 0, y: -30 }, { opacity: 1, y: 100, duration: 0.3, ease: "power2.in" }, 51.6 + i * 0.05); tl.to(k, { opacity: 0, duration: 0.05 }, 51.9 + i * 0.05); } }
-      const cn = { v: 0 }; tl.set("#cnt", { opacity: 1 }, 52.42); slam("#cnt", 52.42);
-      tl.to(cn, { v: 1000000, duration: 0.7, ease: "power2.out", onUpdate: () => { document.getElementById("cntN").textContent = Math.round(cn.v).toLocaleString("en-US"); } }, 52.42);
-      word("#cntNote", 52.82);
-      tl.to(["#s9 .n1", "#bsk", "#cnt", "#cntNote"], { opacity: 0, x: -140, filter: "blur(8px)", duration: 0.25, ease: "power2.in" }, 53.42);
-      word("#s9 .n2", 53.6);
-      const n42 = { v: 0 }; slam("#lb42", 54.18);
-      tl.to(n42, { v: 42, duration: 0.5, ease: "power2.out", onUpdate: () => { document.getElementById("n42").textContent = Math.round(n42.v); } }, 54.18);
-      word("#s9 .n3", 55.0);
-
-      /* ---------- S10 kitchen + CTA ---------- */
-      sceneIn("#s10", 56.4);
-      gsap.set(["#s10 .k1", "#s10 .k2", "#roti10", "#cta", "#ctaNote", "#seed10"], { opacity: 0 });
-      tl.fromTo("#s10 .cam", { scale: 1.04 }, { scale: 1, duration: 6.2, ease: "power1.out" }, 56.4);
-      word("#s10 .k1", 56.42);
-      gsap.set("#trail10", { strokeDasharray: "10 10" });
-      const path10 = document.getElementById("trail10"), L10 = path10.getTotalLength(), sp10 = { p: 0 };
-      const place10 = () => { const pt = path10.getPointAtLength(sp10.p * L10); document.getElementById("seed10").setAttribute("transform", `translate(${pt.x} ${pt.y}) rotate(${sp10.p * 360})`); };
-      tl.set("#seed10", { opacity: 1 }, 56.45);
-      tl.fromTo(sp10, { p: 0 }, { p: 1, duration: 1.3, ease: "power1.inOut", onUpdate: place10, onStart: place10 }, 56.45);
-      tl.fromTo("#trail10", { opacity: 0 }, { opacity: 0.5, duration: 0.3 }, 56.45);
-      tl.to(["#seed10", "#trail10"], { opacity: 0, duration: 0.12 }, 57.76);
-      slam("#s10 .k2", 57.48);
-      tl.fromTo("#roti10", { opacity: 0, scale: 0.2, transformOrigin: "50% 50%" }, { opacity: 1, scale: 1, duration: 0.4, ease: "back.out(2)" }, 57.78);
-      tl.to("#roti10", { scaleY: 1.6, transformOrigin: "50% 100%", duration: 0.7, yoyo: true, repeat: 3, ease: "sine.inOut" }, 58.3);
-      ["#st1", "#st2", "#st3"].forEach((s, i) => tl.fromTo(s, { opacity: 0, y: 30 }, { opacity: 0.6, y: -50, duration: 1.2, ease: "none", repeat: 3 }, 58.1 + i * 0.3));
-      tl.fromTo("#cta", { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.35, ease: "back.out(2.2)" }, 58.62);
-      word("#ctaNote", 59.0);
+      // ================= S10 finale =================
+      tl.fromTo("#s10 .l1", { opacity: 0, y: 24, filter: "blur(10px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.5, ease: "expo.out" }, 56.2);
+      tl.fromTo("#s10 .l2", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.45, ease: "expo.out" }, 57.44);
+      tl.fromTo("#s10 .l3", { opacity: 0, y: 50, scale: 1.08, filter: "blur(16px)" }, { opacity: 1, y: 0, scale: 1, filter: "blur(0px)", duration: 0.55, ease: "expo.out", transformOrigin: "0% 100%" }, 57.6);
+      grow("#s10 .l3 .bar", 57.95, 0.5);
+      tl.fromTo("#follow", { opacity: 0, y: 40, scale: 0.8 }, { opacity: 1, y: 0, scale: 1, duration: 0.5, ease: "back.out(2)" }, 58.6);
+      tl.fromTo("#follow svg", { rotation: -90 }, { rotation: 0, duration: 0.5, ease: "back.out(2)", transformOrigin: "50% 50%" }, 58.65);
+      tl.fromTo("#fpill", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.45, ease: "expo.out" }, 59.0);
+      tl.to("#follow", { scale: 1.06, duration: 0.18, ease: "power2.out", yoyo: true, repeat: 1 }, 60.2);
 
       window.__timelines["main"] = tl;
       tl.seek(0);
