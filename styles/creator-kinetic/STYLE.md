@@ -76,7 +76,11 @@ Real footage of one person talking to camera, made premium by typography. The pe
 - No insert longer than 2 s; no more than one accent colour.
 
 ## Proven — test clip 2026-12-04
-Built on an outdoor CC BY vlog (`projects/test-creator-kinetic`, 11.2 s). Measured: −14.1 LUFS, motion energy 13.8 (refs 15.1), check clean. Lessons:
+Built on an outdoor CC BY travel vlog shot in Pakistan (`projects/test-creator-kinetic`, 15.2 s). Measured: −13.8 LUFS, motion energy 17.7 (refs 15.1), check clean. Lessons:
+- **Depth lockup needs a medium shot.** With selfie/close-up footage (head fills ~60 % of the width) the head hides the word — put the big word *in front*, over the cap/forehead band (y ≈ 440–650), eyes always clear. With a medium shot use the matte (`remove-background`).
+- **16:9 source → 9:16**: scale the plate to 1920 tall (3413 wide) and pan `x = 540 − faceX × 1.778` with `sine.inOut` keyframes to follow whoever is speaking; a handheld swing to a second person needs no cut.
+- **Name card** for a second person: small tracked caps label + heavy name + accent italic second line, chest band.
+- **Loudness**: phone/vlog voice needs compression before the limiter (`highpass 80, acompressor −26 dB 3:1, makeup 8`), or the limiter flattens it short of −14.
 - **Depth lockup needs an unobstructed head.** When the speaker holds an object up to the lens, the person matte fails (it keys the phone as background). Instead: put the lockup in the top band and **digitally zoom onto the shown object on the spoken word** (scale 1.3, 0.18 s `power3.out`, slow drift, release on the next sentence). This reads as strong as a depth lockup.
 - **Lockup line + huge word**: when the hero word lands, lift the lead-in line ~90 px so the two stack as one block (grotesk 64 · italic serif 84 accent · League Gothic 330).
 - **Inserts go in the chest band** (y ≈ 870–1240), never across the face — the speaker leans and looks down, so check the insert at 3 timestamps, not 1.

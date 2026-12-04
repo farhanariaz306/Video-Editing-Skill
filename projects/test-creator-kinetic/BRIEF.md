@@ -2,6 +2,7 @@
 
 Goal: prove `styles/creator-kinetic` on real talking-head footage the style was not learned from.
 
-- Footage: Telugu travel vlog, Guangzhou, by **Ontari Prayanikudu** — Wikimedia Commons, **CC BY 3.0** (attribution required). Segment 38.9–50.3 s, cropped 9:16, regraded. Media is git-ignored; re-fetch from Commons.
-- Words on screen are only English words the speaker actually says ("first time Chinese cab book", "Alipay setup", "Didi app") plus a factual location pill.
-- Output: `review/test-creator-kinetic.mp4` (11.2 s, 1080×1920, −14.1 LUFS, −2.2 dBTP, motion energy 13.8 vs refs 15.1).
+- Footage: "SHOCKING Pakistan First Impression (Faisalabad)" by **Peace Travels** — Wikimedia Commons, **CC BY 3.0** (attribution required). Source 118.6–133.9 s, 16:9 → 9:16 with a crop that pans to follow the faces; regraded warm. Media is git-ignored; re-fetch from Commons.
+- Line used (spoken, unedited): "it's not only my first time in Pakistan, but it's a beautiful time to be here with a great friend of mine … his name is Muhammad Bin Qurban." Friend: "Hello, people of the internet."
+- On screen only words that are spoken, plus a factual location pill (Faisalabad · Pakistan, from the video title).
+- Output: `review/test-creator-kinetic.mp4` (15.2 s, 1080×1920, −13.8 LUFS, −1.9 dBTP, motion energy 17.7 vs refs 15.1).
