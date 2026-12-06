@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      /* Look: the brand's own poster — the user's Nova Money artwork, split into a clean plate and its text layers */
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: #0f1012; }
+      #root { position: relative; width: 1080px; height: 1920px; overflow: hidden; background: #0f1012; }
+      .abs { position: absolute; }
+      #cam { left: 0; top: 0; width: 1080px; height: 1920px; transform-origin: 600px 960px; }
+      #plate { left: 0; top: 0; width: 1080px; height: 1920px; }
+      #sun { left: -420px; top: 330px; width: 1100px; height: 1100px; border-radius: 50%; mix-blend-mode: screen;
+             background: radial-gradient(circle, rgba(255,214,160,.55) 0%, rgba(255,190,130,.22) 35%, rgba(255,180,120,0) 68%); }
+      #sweep { left: -900px; top: -200px; width: 700px; height: 2400px; transform: rotate(16deg); mix-blend-mode: screen;
+               background: linear-gradient(90deg, rgba(255,230,200,0) 0%, rgba(255,230,200,.28) 50%, rgba(255,230,200,0) 100%); }
+      .lay { position: absolute; display: block; }
+      .clip { overflow: hidden; }
+      #frame { left: 0; top: 0; width: 1080px; height: 1920px; overflow: visible; }
+      #shine { mask-size: 100% 100%; -webkit-mask-size: 100% 100%; mask-repeat: no-repeat; -webkit-mask-repeat: no-repeat;
+               background: linear-gradient(100deg, rgba(255,255,255,0) 42%, rgba(255,226,170,.95) 50%, rgba(255,255,255,0) 58%); background-size: 300% 100%; background-position: 100% 0; }
+      .dust { position: absolute; border-radius: 50%; background: rgba(255,236,205,.8); filter: blur(1.5px); }
+      #vig { inset: 0; background: radial-gradient(ellipse 80% 70% at 50% 45%, rgba(0,0,0,0) 55%, rgba(0,0,0,.28) 100%); }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="8" data-width="1080" data-height="1920">
+      <audio id="mix" class="clip" src="assets/audio/mix.wav" data-start="0" data-duration="8" data-media-start="0"></audio>
+      <div id="cam" class="abs"><div id="cam2" class="abs" style="left:0;top:0;width:1080px;height:1920px;transform-origin:540px 1700px">
+        <img id="plate" class="abs" src="assets/media/plate.jpg" alt="" />
+        <div id="sun" class="abs"></div>
+        <div id="dustL" class="abs" style="inset:0"></div>
+        <svg id="frame" class="abs" viewBox="0 0 1080 1920" data-layout-ignore aria-hidden="true">
+          <defs><linearGradient id="fl" x1="0" y1="105" x2="0" y2="1520" gradientUnits="userSpaceOnUse">
+            <stop offset="0" stop-color="#fff" stop-opacity=".62"/><stop offset=".55" stop-color="#fff" stop-opacity=".5"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient></defs>
+          <path id="fL" d="M438 105 H71 A40 40 0 0 0 31 145 V1520" fill="none" stroke="url(#fl)" stroke-width="2.4"/>
+          <path id="fR" d="M642 105 H1009 A40 40 0 0 1 1049 145 V1520" fill="none" stroke="url(#fl)" stroke-width="2.4"/>
+          <path id="fB" d="M634 1884 H1080" fill="none" stroke="#fff" stroke-opacity=".45" stroke-width="2.4"/>
+        </svg>
+        <div id="layers" class="abs" style="inset:0"></div>
+        <div id="sweep" class="abs"></div>
+      </div></div>
+      <div id="vig" class="abs"></div>
+    </div>
+    <script>
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true });
+      const L = {"line1": [216.0, 192.0, 648, 74], "pkr": [426.0, 297.6, 228, 92], "book1": [297.6, 1684.8, 485, 50], "book2": [307.2, 1741.2, 467, 52], "soc": [204.0, 1857.6, 434, 55], "w0": [220.8, 192.0, 49, 74], "w1": [279.6, 192.0, 180, 74], "w2": [474.0, 192.0, 121, 74], "w3": [608.4, 192.0, 72, 74], "w4": [692.4, 192.0, 84, 74], "w5": [784.8, 192.0, 73, 74], "s0": [212.4, 1857.6, 23, 55], "s1": [249.6, 1857.6, 36, 55], "s2": [296.4, 1857.6, 30, 55], "s3": [333.6, 1857.6, 37, 55], "s4": [373.2, 1857.6, 269, 55], "d0": [46.8, 408.0, 133, 216], "d1": [188.4, 408.0, 136, 216], "d2": [325.2, 408.0, 156, 216], "d3": [487.2, 408.0, 55, 216], "d4": [552.0, 408.0, 156, 216], "d5": [714.0, 408.0, 157, 216], "d6": [877.2, 408.0, 149, 216], "logo": [432.0, 43.2, 216, 118], "num": [46.8, 408.0, 979, 216]};
+      const box = document.getElementById("layers");
+      const lay = (name, wrapClip = false) => {
+        const [x, y, w, h] = L[name];
+        const img = document.createElement("img");
+        img.src = `assets/media/${name}.png`; img.alt = ""; img.className = "lay";
+        if (!wrapClip) { Object.assign(img.style, { left: x + "px", top: y + "px", width: w + "px", height: h + "px" }); img.id = name; box.appendChild(img); return img; }
+        const d = document.createElement("div"); d.className = "lay clip"; d.id = name + "W";
+        Object.assign(d.style, { left: x + "px", top: y - 6 + "px", width: w + "px", height: h + 12 + "px" });
+        Object.assign(img.style, { left: 0, top: "6px", width: w + "px", height: h + "px" }); img.id = name;
+        d.appendChild(img); box.appendChild(d); return img;
+      };
+      let seed = 11; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+
+      // ---- layers ----
+      const logo = lay("logo");
+      const words = [0, 1, 2, 3, 4, 5].map((i) => lay("w" + i));
+      const pkr = lay("pkr");
+      const digits = [0, 1, 2, 3, 4, 5, 6].map((i) => lay("d" + i, true));
+      const [nx, ny, nw, nh] = L.num;
+      const shine = document.createElement("div"); shine.id = "shine"; shine.className = "lay";
+      Object.assign(shine.style, { left: nx + "px", top: ny + "px", width: nw + "px", height: nh + "px", maskImage: "url(assets/media/num.png)", webkitMaskImage: "url(assets/media/num.png)" });
+      box.appendChild(shine);
+      const b1 = lay("book1", true), b2 = lay("book2", true);
+      const soc = [0, 1, 2, 3].map((i) => lay("s" + i));
+      const handle = lay("s4");
+
+      // ---- sun dust ----
+      const dl = document.getElementById("dustL");
+      for (let i = 0; i < 26; i++) {
+        const d = document.createElement("i"); d.className = "dust";
+        const s = 3 + rnd() * 6, x = 20 + rnd() * 520, y = 700 + rnd() * 700;
+        Object.assign(d.style, { left: x + "px", top: y + "px", width: s + "px", height: s + "px", opacity: 0 });
+        dl.appendChild(d);
+        const t0 = rnd() * 1.5;
+        tl.fromTo(d, { opacity: 0, x: 0, y: 0 }, { opacity: 0.35 + rnd() * 0.5, duration: 0.8, ease: "sine.out" }, t0);
+        tl.to(d, { x: 40 + rnd() * 80, y: -120 - rnd() * 160, duration: 8 - t0, ease: "none" }, t0);
+      }
+
+      // ---- camera + light ----
+      tl.fromTo("#cam", { scale: 1.16 }, { scale: 1.0, duration: 2.1, ease: "expo.out" }, 0);
+      tl.to("#cam2", { scale: 1.02, duration: 5.6, ease: "none" }, 2.4);
+      tl.fromTo("#plate", { filter: "blur(8px) brightness(.82)" }, { filter: "blur(0px) brightness(1)", duration: 1.0, ease: "power2.out" }, 0);
+      tl.fromTo("#sun", { opacity: 0.4, scale: 0.9 }, { opacity: 1, scale: 1.08, duration: 4, ease: "sine.inOut", yoyo: true, repeat: 1 }, 0);
+      tl.fromTo("#sweep", { x: 0 }, { x: 2300, duration: 1.3, ease: "power2.inOut" }, 1.55);
+
+      // ---- frame lines draw out from the logo ----
+      ["#fL", "#fR"].forEach((s) => { const p = document.querySelector(s), n = p.getTotalLength(); gsap.set(p, { strokeDasharray: n + " " + n, strokeDashoffset: n }); tl.to(p, { strokeDashoffset: 0, duration: 1.4, ease: "power2.inOut" }, 0.35); });
+      { const p = document.querySelector("#fB"), n = p.getTotalLength(); gsap.set(p, { strokeDasharray: n + " " + n, strokeDashoffset: n }); tl.to(p, { strokeDashoffset: 0, duration: 0.7, ease: "power2.out" }, 3.95); }
+
+      // ---- logo ----
+      tl.fromTo(logo, { opacity: 0, y: -24, scale: 0.9, filter: "blur(6px)" }, { opacity: 1, y: 0, scale: 1, filter: "blur(0px)", duration: 0.7, ease: "expo.out" }, 0.2);
+
+      // ---- headline words ----
+      words.forEach((w, i) => tl.fromTo(w, { opacity: 0, y: 26, filter: "blur(8px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.5, ease: "expo.out" }, 0.7 + i * 0.07));
+
+      // ---- PKR ----
+      tl.fromTo(pkr, { opacity: 0, scale: 1.5, filter: "blur(10px)" }, { opacity: 1, scale: 1, filter: "blur(0px)", duration: 0.45, ease: "expo.out" }, 1.3);
+
+      // ---- 250,000: each character rises into place ----
+      digits.forEach((d, i) => tl.fromTo(d, { yPercent: 105 }, { yPercent: 0, duration: 0.55, ease: "back.out(1.6)" }, 1.62 + i * 0.065));
+      tl.fromTo("#cam2", { scale: 1.0 }, { scale: 1.015, duration: 0.12, ease: "power2.out", yoyo: true, repeat: 1 }, 2.12);
+      tl.fromTo(shine, { backgroundPosition: "100% 0" }, { backgroundPosition: "0% 0", duration: 0.9, ease: "power2.inOut" }, 2.25);
+      tl.fromTo(shine, { backgroundPosition: "100% 0" }, { backgroundPosition: "0% 0", duration: 0.9, ease: "power2.inOut", immediateRender: false }, 5.6);
+
+      // ---- tagline ----
+      tl.fromTo(b1, { yPercent: 110 }, { yPercent: 0, duration: 0.6, ease: "expo.out" }, 2.95);
+      tl.fromTo(b2, { yPercent: 110 }, { yPercent: 0, duration: 0.6, ease: "expo.out" }, 3.12);
+
+      // ---- socials ----
+      soc.forEach((s, i) => tl.fromTo(s, { opacity: 0, scale: 0.3 }, { opacity: 1, scale: 1, duration: 0.4, ease: "back.out(2.5)" }, 3.7 + i * 0.08));
+      tl.fromTo(handle, { clipPath: "inset(0 100% 0 0)" }, { clipPath: "inset(0 0% 0 0)", duration: 0.6, ease: "power2.out" }, 4.0);
+
+      window.__timelines["main"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>
