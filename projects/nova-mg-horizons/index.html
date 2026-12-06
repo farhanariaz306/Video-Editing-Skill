@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      /* Nova Money poster, cut into layers and rebuilt as motion graphics:
+         slot-roll number on a dark blurred plate -> photo reveal -> big kinetic copy that shrinks into
+         the poster's own tagline -> number punch with red underline -> frame, socials, shine. Brand red #c8141b. */
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: #171211; }
+      #root { position: relative; width: 1080px; height: 1920px; overflow: hidden; background: #171211; font-family: "Inter", sans-serif; }
+      .full { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+      #cam { transform-origin: 540px 700px; }
+      .lay { position: absolute; display: block; }
+      .clipw { position: absolute; overflow: hidden; }
+      .shine { position: absolute; mask-size: 100% 100%; -webkit-mask-size: 100% 100%; mask-repeat: no-repeat; -webkit-mask-repeat: no-repeat;
+               background: linear-gradient(100deg, rgba(255,255,255,0) 42%, rgba(255,226,170,.95) 50%, rgba(255,255,255,0) 58%); background-size: 300% 100%; background-position: 100% 0; }
+      .slot { position: absolute; overflow: hidden; }
+      .strip { position: absolute; left: 0; top: 0; width: 100%; color: #fff; font-weight: 800; letter-spacing: -.04em; text-align: center; }
+      .strip b { display: block; font-weight: 800; }
+      #scrim { background: linear-gradient(180deg, rgba(12,9,8,0) 38%, rgba(12,9,8,.62) 56%, rgba(12,9,8,.62) 70%, rgba(12,9,8,.25) 100%); opacity: 0; }
+      .kl { position: absolute; left: 0; width: 1080px; text-align: center; color: #fff; font-weight: 800; letter-spacing: -.035em; white-space: nowrap; line-height: 1.1; text-shadow: 0 6px 34px rgba(0,0,0,.45); }
+      .kl .in { position: relative; display: inline-block; }
+      .kl .w { display: inline-block; }
+      .kl .bar { left: 0; right: 0; bottom: -14px; }
+      .bar { position: absolute; height: 12px; border-radius: 6px; background: #c8141b; transform-origin: 0 50%; box-shadow: 0 4px 18px rgba(200,20,27,.5); }
+      #sun { position: absolute; width: 1100px; height: 1100px; top: 500px; border-radius: 50%; mix-blend-mode: screen; opacity: 0;
+             background: radial-gradient(circle, rgba(255,200,140,.35) 0%, rgba(255,170,110,.12) 35%, rgba(255,170,110,0) 65%); }
+      .ring { position: absolute; left: 966px; top: 990px; width: 36px; height: 36px; border-radius: 50%; border: 3px solid #1ea6dc; opacity: 0; }
+      .dust { position: absolute; border-radius: 50%; background: rgba(255,236,205,.8); filter: blur(1.5px); }
+      #flash { background: radial-gradient(ellipse at 50% 28%, rgba(255,240,220,.55), rgba(255,240,220,0) 70%); opacity: 0; }
+      #vig { background: radial-gradient(ellipse 85% 70% at 50% 45%, rgba(0,0,0,0) 55%, rgba(0,0,0,.35) 100%); }
+      #frame { overflow: visible; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="12" data-width="1080" data-height="1920">
+      <audio id="mix" class="clip" src="assets/audio/mix.wav" data-start="0" data-duration="12" data-media-start="0"></audio>
+      <div id="sc" class="full clip" data-start="0" data-duration="12">
+        <div id="cam" class="full">
+          <img id="plate" class="full" src="assets/media/p/plate.jpg" alt="" />
+          <div id="sun"></div>
+          <i id="kn1" class="ring"></i><i id="kn2" class="ring"></i>
+          <div id="scrim" class="full"></div>
+          <div id="vig" class="full"></div>
+          <div id="dustL" class="full"></div>
+          <svg id="frame" class="full" viewBox="0 0 1080 1920" data-layout-ignore aria-hidden="true">
+            <defs><linearGradient id="fl" x1="0" y1="105" x2="0" y2="1600" gradientUnits="userSpaceOnUse">
+              <stop offset="0" stop-color="#fff" stop-opacity=".6"/><stop offset=".6" stop-color="#fff" stop-opacity=".4"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient></defs>
+            <path id="fL" d="M438 105 H71 A40 40 0 0 0 31 145 V1600" fill="none" stroke="url(#fl)" stroke-width="2.4"/>
+            <path id="fR" d="M642 105 H1009 A40 40 0 0 1 1049 145 V1600" fill="none" stroke="url(#fl)" stroke-width="2.4"/>
+            <path id="fB" d="M634 1884 H1080" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="2.4"/>
+          </svg>
+          <div id="L" class="full"><div id="numG" class="full"></div></div>
+          <div id="K" class="full"></div>
+        </div>
+        <div id="flash" class="full"></div>
+      </div>
+    </div>
+    <script>
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true });
+      const L = {"line1": [216.0, 362.4, 648, 65], "pkr": [426.0, 477.6, 228, 89], "tag1": [201.6, 1632.0, 677, 53], "tag2": [232.8, 1692.0, 614, 55], "soc": [204.0, 1857.6, 434, 55], "w0": [220.8, 362.4, 49, 65], "w1": [279.6, 362.4, 180, 65], "w2": [474.0, 362.4, 121, 65], "w3": [608.4, 362.4, 72, 65], "w4": [693.6, 362.4, 83, 65], "w5": [784.8, 362.4, 73, 65], "s0": [212.4, 1857.6, 23, 55], "s1": [249.6, 1857.6, 36, 55], "s2": [296.4, 1857.6, 30, 55], "s3": [333.6, 1857.6, 37, 55], "s4": [373.2, 1857.6, 269, 55], "d0": [84.0, 580.8, 124, 204], "d1": [214.8, 580.8, 126, 204], "d2": [340.8, 580.8, 145, 204], "d3": [490.8, 580.8, 52, 204], "d4": [550.8, 580.8, 145, 204], "d5": [700.8, 580.8, 145, 204], "d6": [846.0, 580.8, 151, 204], "logo": [432.0, 43.2, 216, 118], "a0": [208.8, 1632.0, 86, 53], "a1": [300.0, 1632.0, 170, 53], "a2": [477.6, 1632.0, 55, 53], "a3": [537.6, 1632.0, 143, 53], "a4": [685.2, 1632.0, 187, 53], "b0": [240.0, 1692.0, 90, 55], "b1": [334.8, 1692.0, 198, 55], "b2": [540.0, 1692.0, 55, 55], "b3": [601.2, 1692.0, 133, 55], "b4": [742.8, 1692.0, 97, 55], "num": [84.0, 580.8, 913, 204]}, C = {"words": 6, "phases": [{"t": 3.5, "settle": 5.4, "lines": [["New Horizons.", ["a0", "a1"], 0.6], ["No Second Thoughts.", ["a2", "a3", "a4"], 0.6]]}, {"t": 6.1, "settle": 8.0, "lines": [["Fully Regulated.", ["b0", "b1"], 0.6], ["No Hidden Fees.", ["b2", "b3", "b4"], 0.6]]}], "punch": 8.7, "frame": 9.0, "soc": 9.5, "shine": 10.2, "knob": [], "sunx": 500}, D = 12;
+      const $ = (s) => document.querySelector(s);
+      let seed = 11; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+      function lay(name, parent, clip) {
+        const [x, y, w, h] = L[name], img = document.createElement("img");
+        img.src = "assets/media/p/" + name + ".png"; img.alt = ""; img.className = "lay";
+        if (!clip) { Object.assign(img.style, { left: x + "px", top: y + "px", width: w + "px", height: h + "px" }); parent.appendChild(img); return img; }
+        const d = document.createElement("div"); d.className = "clipw";
+        Object.assign(d.style, { left: x + "px", top: y - 6 + "px", width: w + "px", height: h + 12 + "px" });
+        Object.assign(img.style, { left: 0, top: "6px", width: w + "px", height: h + "px" });
+        d.appendChild(img); parent.appendChild(d); return img;
+      }
+      const sweep = (el, t) => tl.fromTo(el, { backgroundPosition: "100% 0" }, { backgroundPosition: "0% 0", duration: 0.9, ease: "power2.inOut", immediateRender: false }, t);
+      const rise = (els, t, st, d) => els.forEach((w, i) => tl.fromTo(w, { opacity: 0, y: 30, filter: "blur(8px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: d || 0.45, ease: "expo.out" }, t + i * (st || 0.07)));
+      const box = (keys) => { const r = keys.map((k) => L[k]); const x0 = Math.min(...r.map((b) => b[0])), y0 = Math.min(...r.map((b) => b[1])), x1 = Math.max(...r.map((b) => b[0] + b[2])), y1 = Math.max(...r.map((b) => b[1] + b[3])); return [x0, y0, x1 - x0, y1 - y0]; };
+
+      // ---- ambience: dust, warm light, slow camera ----
+      const dl = $("#dustL");
+      for (let i = 0; i < 28; i++) {
+        const d = document.createElement("i"); d.className = "dust"; const s = 3 + rnd() * 6;
+        Object.assign(d.style, { left: 40 + rnd() * 1000 + "px", top: 600 + rnd() * 1200 + "px", width: s + "px", height: s + "px", opacity: 0 });
+        dl.appendChild(d);
+        tl.fromTo(d, { opacity: 0 }, { opacity: 0.25 + rnd() * 0.45, duration: 1, ease: "sine.out" }, 2.4 + rnd() * 1.5);
+        tl.fromTo(d, { x: 0, y: 0 }, { x: 30 + rnd() * 80, y: -160 - rnd() * 200, duration: D, ease: "none" }, 0);
+      }
+      gsap.set("#sun", { left: C.sunx - 550 });
+      tl.fromTo("#sun", { opacity: 0, x: -60 }, { opacity: 1, x: 60, duration: D - 2.6, ease: "sine.inOut" }, 2.6);
+
+      // ---- 0–2.6 headline + slot-roll number on a dark blurred plate ----
+      const Lr = $("#L"), G = $("#numG");
+      const logo = lay("logo", Lr);
+      const ws = []; for (let i = 0; i < C.words; i++) ws.push(lay("w" + i, Lr));
+      const pkr = lay("pkr", G);
+      const dg = [0, 1, 2, 3, 4, 5, 6].map((i) => lay("d" + i, G, true));
+      const [nx, ny, nw, nh] = L.num;
+      const sh = document.createElement("div"); sh.className = "shine";
+      Object.assign(sh.style, { left: nx + "px", top: ny + "px", width: nw + "px", height: nh + "px", maskImage: "url(assets/media/p/num.png)", webkitMaskImage: "url(assets/media/p/num.png)" });
+      G.appendChild(sh);
+      gsap.set(G, { transformOrigin: nx + nw / 2 + "px " + (ny + nh / 2) + "px" });
+      tl.fromTo("#plate", { filter: "blur(26px) brightness(.36)", scale: 1.3 }, { filter: "blur(26px) brightness(.42)", scale: 1.22, duration: 2.6, ease: "none" }, 0);
+      tl.fromTo(logo, { opacity: 0, scale: 1.7, filter: "blur(10px)" }, { opacity: 1, scale: 1, filter: "blur(0px)", duration: 0.6, ease: "expo.out" }, 0.05);
+      rise(ws, 0.3, 0.06);
+      tl.fromTo(pkr, { opacity: 0, scale: 1.6, filter: "blur(10px)" }, { opacity: 1, scale: 1, filter: "blur(0px)", duration: 0.45, ease: "expo.out" }, 0.85);
+      const target = { 0: 2, 1: 5, 2: 0, 4: 0, 5: 0, 6: 0 };
+      let j = 0;
+      dg.forEach((d, i) => {
+        if (i === 3) { gsap.set(d, { yPercent: 105 }); tl.to(d, { yPercent: 0, duration: 0.35, ease: "back.out(2)" }, 1.85); return; }
+        const [x, y, w, h] = L["d" + i];
+        const slot = document.createElement("div"); slot.className = "slot"; slot.setAttribute("aria-hidden", "true"); slot.setAttribute("data-layout-ignore", "");
+        Object.assign(slot.style, { left: x + "px", top: y + "px", width: w + "px", height: h + "px" });
+        const strip = document.createElement("div"); strip.className = "strip"; strip.style.fontSize = Math.round(h * 1.09) + "px";
+        const seq = []; for (let c = 0; c < 3; c++) for (let n = 0; n < 10; n++) seq.push(n); seq.push(target[i]);
+        strip.innerHTML = seq.map((n) => '<b style="height:' + h + "px;line-height:" + h + 'px">' + n + "</b>").join("");
+        slot.appendChild(strip); G.insertBefore(slot, sh);
+        const land = 1.55 + j * 0.09; j++;
+        gsap.set(d, { opacity: 0 });
+        tl.fromTo(slot, { opacity: 0 }, { opacity: 1, duration: 0.12 }, 1.1);
+        tl.fromTo(strip, { y: 0, filter: "blur(6px)" }, { y: -(seq.length - 1) * h, filter: "blur(0px)", duration: land - 1.1, ease: "power3.out" }, 1.1);
+        tl.to(slot, { opacity: 0, duration: 0.08 }, land);
+        tl.fromTo(d, { opacity: 0, scale: 1.12 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2.5)" }, land);
+      });
+      tl.fromTo("#flash", { opacity: 0 }, { opacity: 1, duration: 0.08, yoyo: true, repeat: 1 }, 2.02);
+      sweep(sh, 2.12);
+
+      // ---- 2.6 reveal: the photo comes into focus behind the number ----
+      tl.to("#plate", { filter: "blur(0px) brightness(1)", scale: 1.05, duration: 1.3, ease: "expo.out" }, 2.6);
+      tl.to("#plate", { scale: 1.0, duration: D - 3.9, ease: "none" }, 3.9);
+
+      // ---- kinetic copy that shrinks into the poster's own tagline ----
+      const K = $("#K");
+      tl.to("#scrim", { opacity: 1, duration: 0.5, ease: "sine.out" }, C.phases[0].t - 0.3);
+      tl.to("#scrim", { opacity: 0, duration: 0.6, ease: "sine.inOut" }, C.phases[C.phases.length - 1].settle + 0.3);
+      C.phases.forEach((ph) => {
+        const n = ph.lines.length;
+        ph.lines.forEach(([txt, keys, k], li) => {
+          const F = Math.min(104, Math.round(760 / (txt.length * k)));
+          const top = 1150 - (n * F * 1.15) / 2 + li * F * 1.15;
+          const el = document.createElement("div"); el.className = "kl";
+          Object.assign(el.style, { top: top + "px", fontSize: F + "px" });
+          el.innerHTML = '<span class="in">' + txt.split(" ").map((w) => '<span class="w">' + w + "</span>").join(" ") + "</span>";
+          K.appendChild(el);
+          const lineCy = top + (F * 1.1) / 2;
+          const inn = el.querySelector(".in");
+          if (li === n - 1) {
+            const b = document.createElement("i"); b.className = "bar"; inn.appendChild(b);
+            tl.fromTo(b, { scaleX: 0 }, { scaleX: 1, duration: 0.55, ease: "power3.inOut" }, ph.t + 0.45 * li + 0.35);
+            tl.to(b, { opacity: 0, duration: 0.2, ease: "power2.in" }, ph.settle - 0.2);
+          }
+          const words = Array.from(el.querySelectorAll(".w"));
+          words.forEach((w, wi) => tl.fromTo(w, { opacity: 0, y: 70, rotationX: -70, filter: "blur(10px)" }, { opacity: 1, y: 0, rotationX: 0, filter: "blur(0px)", duration: 0.55, ease: "expo.out" }, ph.t + li * 0.45 + wi * 0.08));
+          // settle: fly to the tagline's real box and hand over to the poster's lettering
+          // width is measured when the tween first renders (fonts are loaded by then)
+          const [bx, by, bw, bh] = box(keys);
+          gsap.set(el, { transformOrigin: "540px " + (F * 0.55) + "px" });
+          tl.to(el, { x: bx + bw / 2 - 540, y: by + bh / 2 - lineCy, scale: () => bw / inn.offsetWidth, duration: 0.55, ease: "power3.inOut" }, ph.settle);
+          tl.to(el, { opacity: 0, duration: 0.2, ease: "power1.in" }, ph.settle + 0.33);
+          keys.forEach((kk) => { const im = lay(kk, Lr); tl.fromTo(im, { opacity: 0 }, { opacity: 1, duration: 0.22, ease: "power1.out" }, ph.settle + 0.33); });
+        });
+      });
+      C.knob.forEach((t) => {
+        tl.fromTo("#kn1", { opacity: 0.95, scale: 1 }, { opacity: 0, scale: 2.8, duration: 0.8, ease: "power2.out", immediateRender: false }, t);
+        tl.fromTo("#kn2", { opacity: 0.95, scale: 1 }, { opacity: 0, scale: 2.8, duration: 0.8, ease: "power2.out", immediateRender: false }, t + 0.22);
+      });
+
+      // ---- number punch with a red underline ----
+      const ub = document.createElement("i"); ub.className = "bar";
+      Object.assign(ub.style, { left: nx + nw * 0.18 + "px", width: nw * 0.64 + "px", top: ny + nh + 6 + "px" });
+      G.appendChild(ub);
+      tl.fromTo(G, { scale: 1 }, { scale: 1.06, duration: 0.18, ease: "power2.out", yoyo: true, repeat: 1, immediateRender: false }, C.punch);
+      tl.fromTo(ub, { scaleX: 0 }, { scaleX: 1, duration: 0.6, ease: "power3.inOut" }, C.punch + 0.05);
+      sweep(sh, C.punch + 0.15);
+
+      // ---- frame, socials, final shine ----
+      ["#fL", "#fR"].forEach((s) => { const p = $(s), n = p.getTotalLength(); gsap.set(p, { strokeDasharray: n + " " + n, strokeDashoffset: n }); tl.to(p, { strokeDashoffset: 0, duration: 1.2, ease: "power2.inOut" }, C.frame); });
+      { const p = $("#fB"), n = p.getTotalLength(); gsap.set(p, { strokeDasharray: n + " " + n, strokeDashoffset: n }); tl.to(p, { strokeDashoffset: 0, duration: 0.6, ease: "power2.out" }, C.soc + 0.3); }
+      const so = [0, 1, 2, 3].map((i) => lay("s" + i, Lr)), hd = lay("s4", Lr);
+      so.forEach((s, i) => tl.fromTo(s, { opacity: 0, scale: 0.3 }, { opacity: 1, scale: 1, duration: 0.35, ease: "back.out(2.5)" }, C.soc + i * 0.06));
+      tl.fromTo(hd, { clipPath: "inset(0 100% 0 0)" }, { clipPath: "inset(0 0% 0 0)", duration: 0.5, ease: "power2.out" }, C.soc + 0.25);
+      sweep(sh, C.shine);
+
+      window.__timelines["main"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>
